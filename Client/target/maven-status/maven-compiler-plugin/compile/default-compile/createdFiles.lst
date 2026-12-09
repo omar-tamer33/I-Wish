@@ -1,0 +1,4 @@
+com\iwish\client\SecondaryController.class
+module-info.class
+com\iwish\client\PrimaryController.class
+com\iwish\client\App.class
