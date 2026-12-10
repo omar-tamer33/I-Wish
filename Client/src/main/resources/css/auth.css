@@ -1,0 +1,29 @@
+
+.eye-button,
+.eye-button:hover,
+.eye-button:pressed,
+.eye-button:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.auth-link,
+.auth-link:visited {
+    -fx-text-fill: #B9002B;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.auth-link-dark,
+.auth-link-dark:visited {
+    -fx-text-fill: #063C26;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
