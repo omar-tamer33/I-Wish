@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.text.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.image.*?>
 <?import java.lang.*?>
@@ -9,16 +12,25 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1200.0" spacing="20.0" styleClass="app-shell" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="700.0" prefWidth="1200.0" spacing="20.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox maxWidth="350.0" minWidth="280.0" prefHeight="200.0" prefWidth="320.0" spacing="16.0" styleClass="glass-panel">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="400.0" minWidth="280.0" prefHeight="200.0" prefWidth="400.0" spacing="16.0" styleClass="glass-panel" HBox.hgrow="NEVER">
          <children>
-            <Label styleClass="section-title" text="Messages" />
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label styleClass="section-title" text="Inbox" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="error-text" text="Direct messages">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
             <TextField promptText="Search conversations" styleClass="search-field" />
-            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" styleClass="chat-scroll" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" />
+                  <VBox fx:id="conversationsContainer" maxWidth="1.7976931348623157E308" spacing="8" />
                </content>
             </ScrollPane>
          </children>
@@ -26,47 +38,66 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
       </VBox>
-      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" styleClass="chat-panel" HBox.hgrow="ALWAYS">
+      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0" styleClass="chat-panel" HBox.hgrow="ALWAYS">
          <top>
             <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="200.0" spacing="12.0" styleClass="chat-header" BorderPane.alignment="CENTER_LEFT">
                <children>
-                  <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true" />
-                  <VBox prefHeight="200.0" prefWidth="100.0">
+                  <ImageView id="friendImage" fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../../../../Downloads/Omar%20Tamer%20Mohamed.jpg" />
+                     </image></ImageView>
+                  <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="4.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <Label text="Omar Tamer" />
-                        <Label text="Online" />
+                        <Label styleClass="card-title" text="Omar Tamer" />
+                        <Label styleClass="success-text" text="● Online" />
                      </children>
                   </VBox>
-                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" text="View wish list" />
+                  <Button mnemonicParsing="false" prefHeight="40.0" styleClass="secondary-button" text="View wish list" />
                </children>
             </HBox>
          </top>
          <center>
-            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" styleClass="chat-scroll" BorderPane.alignment="CENTER">
                <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0">
-                     <padding>
-                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                     </padding>
+                  <VBox alignment="CENTER_LEFT" prefHeight="52.0" prefWidth="100.0" spacing="12.0">
+                     <children>
+                        <Separator prefWidth="200.0" />
+                     </children>
                   </VBox>
                </content>
             </ScrollPane>
          </center>
-         <bottom>
-            <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="200.0" spacing="12.0" styleClass="chat-composer" BorderPane.alignment="CENTER_LEFT">
-               <children>
-                  <TextField maxWidth="1.7976931348623157E308" prefHeight="44.0" promptText="Type a message..." HBox.hgrow="ALWAYS" />
-                  <Button minWidth="90.0" mnemonicParsing="false" prefHeight="44.0" styleClass="primary-button" text="Send" />
-               </children>
-            </HBox>
-         </bottom>
          <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
+         <bottom>
+            <VBox prefWidth="100.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Separator prefWidth="200.0" />
+                  <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="12.0" styleClass="chat-composer">
+                     <children>
+                        <TextField maxWidth="1.7976931348623157E308" prefHeight="44.0" promptText="Type a message..." HBox.hgrow="ALWAYS" />
+                        <Button minWidth="90.0" mnemonicParsing="false" prefHeight="44.0" styleClass="primary-button" text="Send">
+                           <graphic>
+                              <ImageView fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../icons/Icon.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </bottom>
       </BorderPane>
    </children>
    <padding>
-      <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+      <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
    </padding>
+   <stylesheets>
+      <URL value="@../../css/winter.css" />
+      <URL value="@../../css/iwish.css" />
+   </stylesheets>
 </HBox>

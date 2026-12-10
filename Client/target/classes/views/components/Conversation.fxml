@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
 <?import java.lang.*?>
 <?import java.net.*?>
 <?import java.util.*?>
@@ -7,8 +9,27 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.chat.ConversationController">
-    <stylesheets>
-        <URL value="@/css/iwish.css"/>
-    </stylesheets>
-</AnchorPane>
+<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="0.0" prefHeight="76.0" spacing="10.0" styleClass="conversation-item" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <ImageView fitHeight="44.0" fitWidth="44.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../../../../../../Downloads/Omar%20Tamer%20Mohamed.jpg" />
+         </image>
+      </ImageView>
+      <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" spacing="4.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="card-title" text="Omar Tamer" />
+            <Label maxWidth="1.7976931348623157E308" minWidth="0.0" styleClass="muted-text" text="Let's get her a gift" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER_RIGHT" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="200.0" spacing="6.0" HBox.hgrow="NEVER">
+         <children>
+            <Label styleClass="chat-time" text="10:35 PM" />
+            <Label styleClass="unread-badge" text="2" />
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+</HBox>
