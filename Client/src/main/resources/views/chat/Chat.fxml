@@ -12,9 +12,9 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1200.0" spacing="20.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="0.0" minWidth="0.0" prefHeight="700.0" prefWidth="1200.0" spacing="20.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox maxWidth="400.0" minWidth="280.0" prefHeight="200.0" prefWidth="400.0" spacing="16.0" styleClass="glass-panel">
+      <VBox maxHeight="1.7976931348623157E308" maxWidth="400.0" minWidth="280.0" prefHeight="200.0" prefWidth="400.0" spacing="16.0" styleClass="glass-panel" HBox.hgrow="NEVER">
          <children>
             <HBox alignment="CENTER_LEFT">
                <children>
@@ -38,7 +38,7 @@
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </padding>
       </VBox>
-      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" styleClass="chat-panel" HBox.hgrow="ALWAYS">
+      <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0" styleClass="chat-panel" HBox.hgrow="ALWAYS">
          <top>
             <HBox alignment="CENTER_LEFT" prefHeight="70.0" prefWidth="200.0" spacing="12.0" styleClass="chat-header" BorderPane.alignment="CENTER_LEFT">
                <children>
@@ -94,10 +94,10 @@
       </BorderPane>
    </children>
    <padding>
-      <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+      <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
    </padding>
    <stylesheets>
-      <URL value="@../../css/iwish.css" />
       <URL value="@../../css/winter.css" />
+      <URL value="@../../css/iwish.css" />
    </stylesheets>
 </HBox>

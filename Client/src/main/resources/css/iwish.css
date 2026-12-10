@@ -428,3 +428,70 @@
     -fx-text-fill: #D5E8DF;
     -fx-font-size: 11px;
 }
+
+.profile-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.profile-menu > .label {
+    -fx-text-fill: #063C26;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.profile-menu:hover,
+.profile-menu:showing {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+}
+
+.profile-menu > .arrow-button > .arrow {
+    -fx-background-color: #063C26;
+}
+
+/* My wishes */
+.heart-icon {
+    -fx-image: url("../icons/heart.png");
+}
+
+.nav-button:selected .heart-icon {
+    -fx-image: url("../icons/heart-red.png");
+}
+
+/* Gift catalog */
+.catalog-icon {
+    -fx-image: url("../icons/catalog.png");
+}
+
+.nav-button:selected .catalog-icon {
+    -fx-image: url("../icons/catalog-red.png");
+}
+
+/* Friends */
+.friends-icon {
+    -fx-image: url("../icons/friends.png");
+}
+
+.nav-button:selected .friends-icon {
+    -fx-image: url("../icons/friends-red.png");
+}
+
+/* Messages */
+.message-icon {
+    -fx-image: url("../icons/message.png");
+}
+
+.nav-button:selected .message-icon {
+    -fx-image: url("../icons/message-red.png");
+}
+
+/* Notifications */
+.notification-icon {
+    -fx-image: url("../icons/notification.png");
+}
+
+.nav-button:selected .notification-icon {
+    -fx-image: url("../icons/notification-red.png");
+}
