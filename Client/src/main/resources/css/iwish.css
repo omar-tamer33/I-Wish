@@ -495,3 +495,146 @@
 .nav-button:selected .notification-icon {
     -fx-image: url("../icons/notification-red.png");
 }
+
+/* =====================================
+   FRIEND CARD
+   ===================================== */
+
+.friend-card {
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 26;
+    -fx-border-width: 1;
+    -fx-padding: 16 20;
+    -fx-spacing: 12;
+}
+
+.friend-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Friend information */
+
+.friend-name {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #063C26;
+}
+
+.friend-details {
+    -fx-font-size: 14px;
+    -fx-text-fill: #355D4B;
+}
+
+/* Wishlist and message buttons */
+
+.friend-wish-btn,
+.friend-chat-btn {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+
+.friend-wish-btn:hover,
+.friend-chat-btn:hover {
+    -fx-background-color: #D5E8DF;
+}
+
+/* Remove friend button */
+
+.friend-remove-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-padding: 8;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+
+.friend-remove-btn:hover {
+    -fx-background-color: #FCE5EB;
+}
+
+
+/* =====================================
+   FRIEND REQUEST CARD
+   ===================================== */
+
+.request-card {
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-background-radius: 24;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 24;
+    -fx-padding: 14 16;
+    -fx-spacing: 10;
+}
+
+.request-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+.request-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #063C26;
+}
+
+.request-details {
+    -fx-font-size: 14px;
+    -fx-text-fill: #355D4B;
+}
+
+/* Accept button */
+
+.accept-btn {
+    -fx-background-color: #087F35;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+
+.accept-btn:hover {
+    -fx-background-color: #066B2C;
+}
+
+/* Decline button */
+
+.decline-btn {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+
+.decline-btn:hover {
+    -fx-background-color: #FCE5EB;
+    -fx-text-fill: #B9002B;
+}
+
+/* Pending badge */
+
+.pending-badge {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 20;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+}

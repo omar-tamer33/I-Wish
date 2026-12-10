@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.paint.ImagePattern?>
+
+<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="0.0" prefHeight="84.0" prefWidth="700.0" spacing="12.0" styleClass="friend-card" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Circle radius="20" stroke="#ffffff00" strokeWidth="1.5">
+        <fill>
+            <ImagePattern>
+                <image>
+                    <Image url="@../../../../../../../../../Downloads/profile.png" />
+                </image>
+            </ImagePattern>
+        </fill>
+    </Circle>
+      <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0" spacing="5.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label maxWidth="1.7976931348623157E308" styleClass="friend-name" text="Omar Tamer" />
+            <Label maxWidth="1.7976931348623157E308" styleClass="friend-details" text="April 1 · 4 wishes active" />
+         </children>
+      </VBox>
+      <Button minWidth="-Infinity" mnemonicParsing="false" prefHeight="40.0" prefWidth="95.0" styleClass="friend-wish-btn" text="Wish list" />
+      <Button minWidth="-Infinity" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" styleClass="friend-chat-btn">
+         <graphic>
+            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../icons/message.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button minWidth="-Infinity" mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" styleClass="friend-remove-btn">
+         <graphic>
+            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../icons/remove-friend.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+   </children>
+   <padding>
+      <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+   </padding>
+</HBox>

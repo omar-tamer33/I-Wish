@@ -1,7 +1,12 @@
+com\iwish\client\utils\HeaderController.class
+com\iwish\client\SecondaryController.class
+com\iwish\client\controllers\friends\FriendRequestController.class
+com\iwish\client\MainLayoutController.class
+com\iwish\client\controllers\friends\FriendsController.class
+com\iwish\client\controllers\chat\ChatController.class
 com\iwish\client\controllers\chat\MessageController.class
+com\iwish\client\controllers\friends\FriendCardController.class
 module-info.class
 com\iwish\client\PrimaryController.class
 com\iwish\client\App.class
-com\iwish\client\SecondaryController.class
-com\iwish\client\controllers\chat\ChatController.class
 com\iwish\client\controllers\chat\ConversationController.class

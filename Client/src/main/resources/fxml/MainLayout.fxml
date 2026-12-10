@@ -22,9 +22,9 @@
         </VBox>
     </top>
 
-    <center>
-        <fx:include source="../views/chat/Chat.fxml" />
-    </center>
+   <center>
+    <fx:include source="../views/friends/Friends.fxml"/>
+</center>
    <stylesheets>
       <URL value="@../css/iwish.css" />
       <URL value="@../css/winter.css" />
