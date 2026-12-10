@@ -19,7 +19,7 @@
          <children>
             <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../../../../../../../Downloads/W-shaped%20gift%20box%20emblem.png" />
+                  <Image url="@../../images/i-wish-logo.png" />
                </image>
             </ImageView>
             <Label styleClass="brand-name" text="i-Wish" />
