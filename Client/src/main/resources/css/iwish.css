@@ -325,3 +325,316 @@
 .menu-item:focused { -fx-background-color: -iw-mint; }
 .menu-item:focused .label { -fx-text-fill: -iw-forest; }
 .tooltip { -fx-background-color: #063C26; -fx-background-radius: 10px; -fx-text-fill: white; -fx-padding: 9px 12px; }
+/* Conversation item */
+
+.conversation-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: transparent;
+    -fx-padding: 10;
+    -fx-spacing: 10;
+    -fx-cursor: hand;
+}
+
+.conversation-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.45);
+    -fx-border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* Selected conversation */
+
+.conversation-item.conversation-selected {
+    -fx-background-color: rgba(255, 255, 255, 0.75);
+    -fx-border-color: rgba(255, 255, 255, 0.95);
+    -fx-effect: dropshadow(
+        gaussian, rgba(6, 60, 38, 0.12), 12, 0, 0, 3
+    );
+}
+
+/* Friend name */
+
+.conversation-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #063C26;
+}
+
+/* Last message */
+
+.conversation-preview {
+    -fx-font-size: 13px;
+    -fx-text-fill: #49675B;
+}
+
+/* Message time */
+
+.conversation-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: #49675B;
+}
+
+/* Unread messages */
+
+.unread-badge {
+    -fx-background-color: #B9002B;
+    -fx-background-radius: 100;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 21;
+    -fx-pref-height: 21;
+    -fx-min-height: 21;
+    -fx-padding: 2 6 2 6;
+}
+
+/* Incoming message */
+.chat-message-in {
+    -fx-background-color: rgba(213, 232, 223, 0.95);
+    -fx-background-radius: 18 18 18 4;
+    -fx-border-color: rgba(255, 255, 255, 0.8);
+    -fx-border-radius: 18 18 18 4;
+    -fx-padding: 10 16 8 16;
+}
+
+/* Outgoing message */
+.chat-message-out {
+    -fx-background-color: #063C26;
+    -fx-background-radius: 18 18 4 18;
+    -fx-border-color: rgba(255, 255, 255, 0.4);
+    -fx-border-radius: 18 18 4 18;
+    -fx-padding: 10 16 8 16;
+}
+
+/* Message text */
+.chat-message-in .message-text {
+    -fx-text-fill: #063C26;
+    -fx-font-size: 15px;
+}
+
+.chat-message-out .message-text {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+}
+
+/* Message timestamp */
+.chat-message-in .chat-time {
+    -fx-text-fill: #49675B;
+    -fx-font-size: 11px;
+}
+
+.chat-message-out .chat-time {
+    -fx-text-fill: #D5E8DF;
+    -fx-font-size: 11px;
+}
+
+.profile-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.profile-menu > .label {
+    -fx-text-fill: #063C26;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.profile-menu:hover,
+.profile-menu:showing {
+    -fx-background-color: rgba(255, 255, 255, 0.55);
+}
+
+.profile-menu > .arrow-button > .arrow {
+    -fx-background-color: #063C26;
+}
+
+/* My wishes */
+.heart-icon {
+    -fx-image: url("../icons/heart.png");
+}
+
+.nav-button:selected .heart-icon {
+    -fx-image: url("../icons/heart-red.png");
+}
+
+/* Gift catalog */
+.catalog-icon {
+    -fx-image: url("../icons/catalog.png");
+}
+
+.nav-button:selected .catalog-icon {
+    -fx-image: url("../icons/catalog-red.png");
+}
+
+/* Friends */
+.friends-icon {
+    -fx-image: url("../icons/friends.png");
+}
+
+.nav-button:selected .friends-icon {
+    -fx-image: url("../icons/friends-red.png");
+}
+
+/* Messages */
+.message-icon {
+    -fx-image: url("../icons/message.png");
+}
+
+.nav-button:selected .message-icon {
+    -fx-image: url("../icons/message-red.png");
+}
+
+/* Notifications */
+.notification-icon {
+    -fx-image: url("../icons/notification.png");
+}
+
+.nav-button:selected .notification-icon {
+    -fx-image: url("../icons/notification-red.png");
+}
+
+/* =====================================
+   FRIEND CARD
+   ===================================== */
+
+.friend-card {
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-background-radius: 26;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 26;
+    -fx-border-width: 1;
+    -fx-padding: 16 20;
+    -fx-spacing: 12;
+}
+
+.friend-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+/* Friend information */
+
+.friend-name {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #063C26;
+}
+
+.friend-details {
+    -fx-font-size: 14px;
+    -fx-text-fill: #355D4B;
+}
+
+/* Wishlist and message buttons */
+
+.friend-wish-btn,
+.friend-chat-btn {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+
+.friend-wish-btn:hover,
+.friend-chat-btn:hover {
+    -fx-background-color: #D5E8DF;
+}
+
+/* Remove friend button */
+
+.friend-remove-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 22;
+    -fx-border-color: transparent;
+    -fx-padding: 8;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+
+.friend-remove-btn:hover {
+    -fx-background-color: #FCE5EB;
+}
+
+
+/* =====================================
+   FRIEND REQUEST CARD
+   ===================================== */
+
+.request-card {
+    -fx-background-color: rgba(255, 255, 255, 0.78);
+    -fx-background-radius: 24;
+    -fx-border-color: rgba(255, 255, 255, 0.9);
+    -fx-border-radius: 24;
+    -fx-padding: 14 16;
+    -fx-spacing: 10;
+}
+
+.request-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+}
+
+.request-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #063C26;
+}
+
+.request-details {
+    -fx-font-size: 14px;
+    -fx-text-fill: #355D4B;
+}
+
+/* Accept button */
+
+.accept-btn {
+    -fx-background-color: #087F35;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+
+.accept-btn:hover {
+    -fx-background-color: #066B2C;
+}
+
+/* Decline button */
+
+.decline-btn {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 20;
+    -fx-border-color: transparent;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+
+.decline-btn:hover {
+    -fx-background-color: #FCE5EB;
+    -fx-text-fill: #B9002B;
+}
+
+/* Pending badge */
+
+.pending-badge {
+    -fx-background-color: #EAF3F2;
+    -fx-background-radius: 20;
+    -fx-text-fill: #063C26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+}
