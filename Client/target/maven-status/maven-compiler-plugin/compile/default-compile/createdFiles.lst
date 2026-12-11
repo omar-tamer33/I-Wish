@@ -1,6 +1,0 @@
-module-info.class
-com\iwish\client\controllers\catalog\ProductCardController.class
-com\iwish\client\PrimaryController.class
-com\iwish\client\App.class
-com\iwish\client\SecondaryController.class
-com\iwish\client\controllers\catalog\GiftCatalogController.class

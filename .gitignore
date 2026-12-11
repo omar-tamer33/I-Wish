@@ -10,4 +10,4 @@ nb-configuration.xml
 *.iml
 .vscode/
 *.log
-Thumbs.db
+Thumbs.dbtarget/ 
