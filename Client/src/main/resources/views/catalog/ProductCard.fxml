@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxWidth="280.0" minWidth="280.0" prefWidth="280.0" style="-fx-spacing: 12;" styleClass="glass-card" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.catalog.ProductCardController">
+   <children>
+      <StackPane fx:id="imageBox" maxHeight="-Infinity" minHeight="-Infinity" prefHeight="120.0" prefWidth="120.0" styleClass="product-image" stylesheets="@../../css/iwish.css">
+         <children>
+            <ImageView fx:id="productImage" fitHeight="120.0" fitWidth="200.0" pickOnBounds="true" />
+         </children>
+      </StackPane>
+      <HBox alignment="CENTER_LEFT">
+         <children>
+            <Label fx:id="nameLabel" styleClass="card-title" stylesheets="@../../css/iwish.css" text="name" />
+            <Region prefHeight="35.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+            <Label fx:id="priceLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="50$" />
+         </children>
+      </HBox>
+      <Label fx:id="descriptionLabel" maxHeight="-Infinity" minHeight="40.0" prefHeight="40.0" styleClass="muted-text" stylesheets="@../../css/iwish.css" text="description" wrapText="true" />
+      <Button fx:id="addButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddToList" styleClass="primary-button" stylesheets="@../../css/iwish.css" text="Add to list" />
+   </children>
+</VBox>

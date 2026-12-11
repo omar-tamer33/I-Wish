@@ -4,4 +4,5 @@ module com.iwish.client {
 
     opens com.iwish.client to javafx.fxml;
     exports com.iwish.client;
+    requires Shared;
 }
