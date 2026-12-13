@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" prefHeight="640.0" prefWidth="960.0" styleClass="app-shell" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.catalog.GiftCatalogController">
+   <content>
+      <VBox style="-fx-spacing: 20; -fx-padding: 20;" styleClass="page-content" stylesheets="@../../css/winter.css">
+         <children>
+            <HBox alignment="CENTER_LEFT" style="-fx-spacing: 24;" styleClass="glass-panel" stylesheets="@../../css/iwish.css">
+               <children>
+                  <VBox style="-fx-spacing: 4;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="caption" stylesheets="@../../css/iwish.css" text="CURATED COLLECTION" />
+                        <Label styleClass="page-title" stylesheets="@../../css/iwish.css" text="Gift catalog" />
+                        <Label styleClass="subtitle" stylesheets="@../../css/iwish.css" text="Browse seasonal picks and add them directly to your wish list." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="BOTTOM_LEFT" prefWidth="300.0" style="-fx-spacing: 6;" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="field-label" stylesheets="@../../css/iwish.css" text="Search catalog" />
+                        <TextField fx:id="searchField" styleClass="search-field" stylesheets="@../../css/iwish.css" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <FlowPane fx:id="productGrid" hgap="16.0" prefWrapLength="900.0" styleClass="page-section" stylesheets="@../../css/iwish.css" vgap="16.0" />
+         </children>
+      </VBox>
+   </content>
+</ScrollPane>

@@ -1,0 +1,13 @@
+# Maven build output
+target/
+
+# NetBeans
+nbproject/private/
+nb-configuration.xml
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+*.log
+Thumbs.dbtarget/ 

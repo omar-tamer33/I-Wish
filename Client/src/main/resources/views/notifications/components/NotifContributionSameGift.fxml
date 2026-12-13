@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="213.0" prefWidth="600.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="155.0" prefWidth="175.0" styleClass="product-image">
+         <children>
+            <ImageView fx:id="contributionGiftImage" fitHeight="145.0" fitWidth="166.0" pickOnBounds="true" preserveRatio="true" styleClass="product-image">
+               <image>
+                  <Image url="@../../../../../../../../../../../76bd7bc2876ec2e8f124b141f341d071ac7e5777.jpg" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="6.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label styleClass="status-funded" text="New contribution" textFill="#063c26" />
+            <Label fx:id="contributionGiftTitle" styleClass="card-title" text="friend's gift" />
+            <Label fx:id="contributionGiftCaption" styleClass="caption" text="maya contributed!" />
+            <ProgressBar fx:id="contributionProgress" prefWidth="200.0" progress="0.59" />
+            <HBox prefHeight="19.0" prefWidth="249.0">
+               <children>
+                  <Label fx:id="contributionAmount" prefHeight="14.0" prefWidth="63.0" styleClass="caption" text="50$ funded" />
+                  <Region prefHeight="20.0" prefWidth="102.0" />
+                  <Label fx:id="contributionPercentage" alignment="CENTER_RIGHT" styleClass="caption" text="45%" textAlignment="RIGHT" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <Button mnemonicParsing="false" onAction="#onViewWish" styleClass="secondary-button" text="View wish" />
+   </children>
+</HBox>
