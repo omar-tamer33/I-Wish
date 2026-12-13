@@ -70,7 +70,7 @@
         <fill>
             <ImagePattern>
                 <image>
-                    <Image url="@../../../../../../../../../Downloads/profile.png" />
+                    <Image url="@../../css/winter.jpg" />
                 </image>
             </ImagePattern>
         </fill>
