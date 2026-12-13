@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxWidth="400.0" minWidth="400.0" prefWidth="400.0" style="-fx-spacing: 16; -fx-padding: 24;" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.EditWishController">
+   <styleClass>
+      <String fx:value="root" />
+      <String fx:value="glass-card" />
+   </styleClass>
+   <children>
+      <HBox>
+         <children>
+            <VBox style="-fx-spacing: 2;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="page-title" text="Edit wish" />
+                  <Label styleClass="subtitle" text="Rename or move this wish to another list" wrapText="true" />
+               </children>
+            </VBox>
+            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" text="✕" />
+         </children>
+      </HBox>
+      <VBox style="-fx-spacing: 6;">
+         <children>
+            <Label styleClass="field-label" text="Wish name" />
+            <TextField fx:id="nameField" promptText="Wish name" />
+         </children>
+      </VBox>
+      <VBox style="-fx-spacing: 6;">
+         <children>
+            <Label styleClass="field-label" text="Move to list" />
+            <ComboBox fx:id="listCombo" maxWidth="1.7976931348623157E308" promptText="Select a list" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" style="-fx-padding: 12;" styleClass="summary-card">
+         <children>
+            <Label fx:id="contributionsLabel" styleClass="muted-text" text="Contributions" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="removeButton" mnemonicParsing="false" styleClass="danger-button" text="Remove wish" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_RIGHT" style="-fx-spacing: 8;">
+         <children>
+            <Button fx:id="cancelButton" mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="saveButton" mnemonicParsing="false" styleClass="primary-button" text="Save wish" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
