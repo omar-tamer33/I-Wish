@@ -1,0 +1,13 @@
+
+.page-scroll,
+.page-scroll > .viewport,
+.page-scroll > .corner {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.page-scroll .scroll-bar:vertical { -fx-background-color: transparent; -fx-pref-width: 10; }
+.page-scroll .scroll-bar .track { -fx-background-color: transparent; }
+.page-scroll .scroll-bar .thumb { -fx-background-color: rgba(6,60,38,0.28); -fx-background-radius: 8; }
+.page-scroll .scroll-bar .increment-button,
+.page-scroll .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; }

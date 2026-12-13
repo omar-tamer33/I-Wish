@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane prefHeight="800.0" stylesheets="@../../css/wishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.wishlist.MyWishesController">
+   <children>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+         <content>
+            <VBox spacing="24.0">
+               <padding>
+                  <Insets bottom="32.0" left="32.0" right="32.0" top="24.0" />
+               </padding>
+               <children>
+                  <HBox styleClass="summary-card">
+                     <children>
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="eyebrow" text="MY WISH LIST" />
+                              <Label styleClass="hero-title" text="Christmas wishes" />
+                              <HBox spacing="12.0">
+                                 <children>
+                                    <Button focusTraversable="false" mnemonicParsing="false" text="Edit list" />
+                                    <Button focusTraversable="false" mnemonicParsing="false" text="+ New list" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <HBox alignment="CENTER" spacing="20.0">
+                           <children>
+                              <StackPane maxHeight="96.0" maxWidth="96.0" minHeight="96.0" minWidth="96.0" prefHeight="96.0" prefWidth="96.0">
+                                 <children>
+                                    <Pane prefHeight="20.0" prefWidth="20.0">
+                                       <children>
+                                          <Circle centerX="48.0" centerY="48.0" fill="#ffffff05" radius="44.0" stroke="#e8c25a" strokeWidth="1.5" />
+                                          <Circle centerX="48.0" centerY="48.0" fill="TRANSPARENT" radius="39.0" stroke="#D5E8DF" strokeWidth="7.0" />
+                                          <Arc centerX="48.0" centerY="48.0" fill="TRANSPARENT" length="-115.2" radiusX="39.0" radiusY="39.0" startAngle="90.0" stroke="#087F35" strokeWidth="7.0" style="-fx-stroke-line-cap: round;" type="OPEN" />
+                                       </children>
+                                    </Pane>
+                                    <Label fx:id="percentLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;" styleClass="metric-value" text="32%" />
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" minWidth="-Infinity" spacing="4.0">
+                                 <children>
+                                    <Label minWidth="-Infinity" styleClass="caption" text="Total funded" />
+                                    <Label minWidth="-Infinity" styleClass="metric-value" text="\$135" />
+                                    <Label minWidth="-Infinity" styleClass="caption" text="of $417 across 3 wishes" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox>
+                     <children>
+                        <Label maxWidth="1.7976931348623157E308" styleClass="section-title" text="My wishes" HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" styleClass="primary-button" text="+ Add a wish" />
+                     </children>
+                  </HBox>
+                  <FlowPane fx:id="wishesPane" hgap="20.0" vgap="20.0">
+                     <children>
+          <fx:include fx:id="card1" source="../../fxml/WishCard.fxml" />
+<fx:include fx:id="card2" source="../../fxml/WishCard.fxml" />
+<fx:include fx:id="card3" source="../../fxml/WishCard.fxml" />
+                     </children></FlowPane>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+</StackPane>
