@@ -25,7 +25,12 @@
                      <children>
                         <VBox spacing="12.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label styleClass="eyebrow" text="MY WISH LIST" />
+                               <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" prefWidth="200.0" spacing="8.0" VBox.vgrow="NEVER">
+                     <children>
+                        <Circle fill="#d4af37" radius="4.0" stroke="#d4af37" strokeType="INSIDE" />
+                        <Label maxWidth="1.7976931348623157E308" styleClass="eyebrow" text="MY WISH LIST" />
+                     </children>
+                  </HBox>
                               <Label styleClass="hero-title" text="Christmas wishes" />
                               <HBox spacing="12.0">
                                  <children>
