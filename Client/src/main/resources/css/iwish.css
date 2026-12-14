@@ -47,11 +47,8 @@
 }
 .root { -fx-background-color: -iw-ice; }
 .app-shell {
-    -fx-background-color:
-        linear-gradient(to bottom right, #BAD9D8, #F5FAFA 44%, #BDDADF),
-        radial-gradient(center 92% 12%, radius 55%, rgba(164,205,211,0.82), transparent),
-        radial-gradient(center 12% 95%, radius 52%, rgba(135,189,177,0.50), transparent);
-    -fx-padding: 24px 32px;
+    -fx-background-color: transparent;
+    -fx-background-image: null;
 }
 .page-content { -fx-padding: 24px 0 0 0; }
 .page-section { -fx-spacing: 24px; }
@@ -283,9 +280,9 @@
 .tab-pane .tab:selected { -fx-background-color: white; }
 .tab-pane .tab-label { -fx-text-fill: -iw-forest; -fx-font-weight: bold; }
 .tab-pane .tab:selected .tab-label { -fx-text-fill: -iw-cranberry; }
-.scroll-pane, .scroll-pane > .viewport, .scroll-pane .corner, .table-view .corner {
+.scroll-pane,
+.scroll-pane > .viewport {
     -fx-background-color: transparent;
-    -fx-background-insets: 0;
 }
 .scroll-bar, .scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button {
     -fx-background-color: transparent;
@@ -637,4 +634,15 @@
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-padding: 6 14;
+}
+
+.catalog-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.catalog-scroll > .viewport {
+    -fx-background-color: transparent;
 }

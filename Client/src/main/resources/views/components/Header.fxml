@@ -13,7 +13,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.paint.ImagePattern?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="74.0" minWidth="-Infinity" prefHeight="74.0" prefWidth="1200.0" spacing="16.0" styleClass="nav-bar" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<HBox fx:controller="com.iwish.client.controllers.components.HeaderController" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="74.0" minWidth="-Infinity" prefHeight="74.0" prefWidth="1200.0" spacing="16.0" styleClass="nav-bar" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="200.0" spacing="10.0" HBox.hgrow="NEVER">
          <children>
@@ -28,7 +28,7 @@
       <Region maxWidth="1.7976931348623157E308" minWidth="0.0" mouseTransparent="true" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
       <HBox alignment="CENTER" minWidth="-Infinity" prefHeight="100.0" prefWidth="200.0" spacing="6.0" HBox.hgrow="NEVER">
          <children>
-            <ToggleButton graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" selected="true" styleClass="nav-button" text="My wishes">
+            <ToggleButton fx:id="myWishesBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" selected="true" styleClass="nav-button" text="My wishes">
                <toggleGroup>
                   <ToggleGroup fx:id="navigationGroup" />
                </toggleGroup>
@@ -36,21 +36,21 @@
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="heart-icon" />
                </graphic>
             </ToggleButton>
-            <ToggleButton graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Gift catalog" toggleGroup="$navigationGroup">
+            <ToggleButton fx:id="giftCatalogBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Gift catalog" toggleGroup="$navigationGroup">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="catalog-icon" />
                </graphic>
             </ToggleButton>
-            <ToggleButton graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Friends" toggleGroup="$navigationGroup">
+            <ToggleButton fx:id="friendsBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Friends" toggleGroup="$navigationGroup">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="friends-icon" />
                </graphic>
             </ToggleButton>
-            <ToggleButton graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Messages" toggleGroup="$navigationGroup">
+            <ToggleButton fx:id="messagesBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Messages" toggleGroup="$navigationGroup">
               <graphic>
     <ImageView fx:id="profileImage" fitHeight="20.0" fitWidth="20.0" preserveRatio="true" smooth="true" styleClass="message-icon" />
 </graphic>            </ToggleButton>
-            <ToggleButton graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Notifications" toggleGroup="$navigationGroup">
+            <ToggleButton fx:id="notificationsBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Notifications" toggleGroup="$navigationGroup">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="notification-icon" />
                </graphic>

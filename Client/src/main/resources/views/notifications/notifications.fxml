@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
+<?import java.lang.*?>
+<?import java.net.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 <?import java.net.URL?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -10,9 +17,9 @@
 <?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Text?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
@@ -24,39 +31,30 @@
                   </VBox>
                </children>
             </HBox>
-            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="817.0" prefWidth="1450.0">
-              <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="352.0" prefWidth="519.0">
+            <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="817.0" prefWidth="1450.0" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox alignment="TOP_CENTER" maxWidth="1.7976931348623157E308" prefHeight="257.0" styleClass="page-content">
                      <children>
-                        <VBox alignment="TOP_CENTER" prefHeight="257.0" prefWidth="522.0" styleClass="page-content">
+                        <VBox fx:id="notificationList" prefHeight="38.0" prefWidth="522.0" styleClass="card-stack" />
+                        <VBox fx:id="emptyState" alignment="CENTER" maxWidth="600.0" prefHeight="200.0" prefWidth="483.0" spacing="12.0" styleClass="empty-state">
                            <children>
-                              <VBox fx:id="notificationList" prefHeight="38.0" prefWidth="522.0" styleClass="card-stack" />
-                              <VBox fx:id="emptyState" prefHeight="164.0" prefWidth="483.0" styleClass="empty-state">
-                                 <children>
-                                    <AnchorPane prefHeight="200.0" prefWidth="200.0">
-                                       <children>
-                                          <Label layoutX="126.0" layoutY="14.0" styleClass="card-title" text="No notifications yet !" textFill="#063c26">
-                                             <graphic>
-                                                <SVGPath content="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#d2dc0a" />
-                                             </graphic>
-                                          </Label>
-                                          <Text fill="#063c26" layoutX="69.0" layoutY="60.0" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="caption" text="When a friend sends a request, contributes to your gift,or a gift is completed, it will show up here." textAlignment="CENTER" wrappingWidth="317.68157958984375" />
-                                       </children>
-                                    </AnchorPane>
-                                 </children>
-                              </VBox>
+                              <Label alignment="CENTER" maxWidth="400.0" styleClass="card-title" text="No notifications yet !" textAlignment="CENTER" textFill="#063c26" wrapText="true">
+                                 <graphic>
+                                    <SVGPath content="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#d2dc0a" />
+                                 </graphic>
+                              </Label>
                            </children>
                         </VBox>
                      </children>
-                  </AnchorPane>
-              </content>
+                  </VBox>
+               </content>
             </ScrollPane>
          </children>
+         <padding>
+            <Insets bottom="24.0" left="32.0" right="32.0" top="24.0" />
+         </padding>
       </VBox>
    </center>
-   <top>
-      <VBox prefHeight="62.0" prefWidth="530.0" BorderPane.alignment="CENTER" />
-   </top>
    <stylesheets>
       <URL value="@../../css/winter.css" />
       <URL value="@../../css/iwish.css" />
