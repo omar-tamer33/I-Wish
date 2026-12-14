@@ -4,6 +4,8 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
@@ -26,7 +28,7 @@
                         <VBox spacing="12.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label styleClass="eyebrow" text="MY WISH LIST" />
-                              <Label styleClass="hero-title" text="Christmas wishes" />
+                              <Label fx:id="listTitleLabel" styleClass="hero-title" text="Christmas wishes" />
                               <HBox spacing="12.0">
                                  <children>
                                     <Button focusTraversable="false" mnemonicParsing="false" text="Edit list" />
@@ -43,7 +45,7 @@
                                        <children>
                                           <Circle centerX="48.0" centerY="48.0" fill="#ffffff05" radius="44.0" stroke="#e8c25a" strokeWidth="1.5" />
                                           <Circle centerX="48.0" centerY="48.0" fill="TRANSPARENT" radius="39.0" stroke="#D5E8DF" strokeWidth="7.0" />
-                                          <Arc centerX="48.0" centerY="48.0" fill="TRANSPARENT" length="-115.2" radiusX="39.0" radiusY="39.0" startAngle="90.0" stroke="#087F35" strokeWidth="7.0" style="-fx-stroke-line-cap: round;" type="OPEN" />
+                                          <Arc fx:id="progressArc" centerX="48.0" centerY="48.0" fill="TRANSPARENT" length="-115.2" radiusX="39.0" radiusY="39.0" startAngle="90.0" stroke="#087F35" strokeWidth="7.0" style="-fx-stroke-line-cap: round;" type="OPEN" />
                                        </children>
                                     </Pane>
                                     <Label fx:id="percentLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;" styleClass="metric-value" text="32%" />
@@ -52,8 +54,8 @@
                               <VBox alignment="CENTER_LEFT" minWidth="-Infinity" spacing="4.0">
                                  <children>
                                     <Label minWidth="-Infinity" styleClass="caption" text="Total funded" />
-                                    <Label minWidth="-Infinity" styleClass="metric-value" text="\$135" />
-                                    <Label minWidth="-Infinity" styleClass="caption" text="of $417 across 3 wishes" />
+                                    <Label fx:id="totalFundedLabel" minWidth="-Infinity" styleClass="metric-value" text="\$135" />
+                                    <Label fx:id="totalOfLabel" minWidth="-Infinity" styleClass="caption" text="of $417 across 3 wishes" />
                                  </children>
                               </VBox>
                            </children>
@@ -72,6 +74,30 @@
 <fx:include fx:id="card2" source="../../fxml/WishCard.fxml" />
 <fx:include fx:id="card3" source="../../fxml/WishCard.fxml" />
                      </children></FlowPane>
+                  <VBox fx:id="emptyState" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="300.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0" styleClass="glass-card">
+                     <children>
+                        <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0">
+                           <children>
+                              <Circle fill="#d5e8df" radius="24.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                              <ImageView fitHeight="22.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../icons/icon_gift.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </StackPane>
+                        <Label styleClass="card-title" text="Your new wish list is empty" />
+                        <Label maxWidth="360.0" styleClass="caption" text="Browse the seasonal gift catalog to add your first wish and share it with friends." textAlignment="CENTER" wrapText="true" />
+                        <Button fx:id="browseCatalogButton" graphicTextGap="8.0" mnemonicParsing="false" styleClass="primary-button" text="Browse gift catalog">
+                           <graphic>
+                              <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../icons/icon_grid.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic></Button>
+                     </children>
+                  </VBox>
                </children>
             </VBox>
          </content>

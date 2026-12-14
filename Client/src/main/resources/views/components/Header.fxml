@@ -19,7 +19,7 @@
          <children>
             <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../images/i-wish-logo.png" />
+                 <Image url="file:/D:/flut.%20video%20lec/ITI/JAVA/JAVA_PROJECT/I_WISH-PROJECT/I-Wish-clone/Client/src/main/resources/css/winter.jpg" />
                </image>
             </ImageView>
             <Label styleClass="brand-name" text="i-Wish" />
@@ -70,7 +70,7 @@
         <fill>
             <ImagePattern>
                 <image>
-                    <Image url="@../../../../../../../../../Downloads/profile.png" />
+                    <Image url="" />
                 </image>
             </ImagePattern>
         </fill>

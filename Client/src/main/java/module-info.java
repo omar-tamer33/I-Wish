@@ -8,6 +8,8 @@ module com.iwish.client {
     opens com.iwish.client.controllers.authentication to javafx.fxml;
 
     opens com.iwish.client.controllers.wishlist to javafx.fxml;
+    
+   opens com.iwish.client.controllers.friends to javafx.fxml;
 
     exports com.iwish.client;
     requires Shared;
