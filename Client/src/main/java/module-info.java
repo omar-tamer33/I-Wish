@@ -10,7 +10,11 @@ module com.iwish.client {
 
     opens com.iwish.client.controllers.wishlist to javafx.fxml;
     
+
+   opens com.iwish.client.controllers.friends to javafx.fxml;
+
     opens com.iwish.client.controllers.components to javafx.fxml;
+
 
     opens com.iwish.client.controllers.catalog to javafx.fxml;
     exports com.iwish.client;
