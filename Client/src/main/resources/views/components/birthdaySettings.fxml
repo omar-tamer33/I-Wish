@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox maxWidth="400.0" minWidth="400.0" prefWidth="400.0" style="-fx-spacing: 16; -fx-padding: 24;" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.BirthdaySettingsController">
+   <children>
+      <HBox>
+         <children>
+            <VBox style="-fx-spacing: 2;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="page-title" text="Birthday settings" />
+                  <Label styleClass="subtitle" text="Accepted friends can see your birthday month and day for countdowns." wrapText="true" />
+               </children>
+            </VBox>
+            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" text="✕" />
+         </children>
+      </HBox>
+      <HBox style="-fx-spacing: 12;">
+         <children>
+            <VBox style="-fx-spacing: 6;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="field-label" text="Month" />
+                  <ComboBox fx:id="monthCombo" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Month" />
+               </children>
+            </VBox>
+            <VBox prefWidth="120.0" style="-fx-spacing: 6;" HBox.hgrow="NEVER">
+               <children>
+                  <Label styleClass="field-label" text="Day" />
+                  <TextField fx:id="dayField" promptText="Day" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" style="-fx-spacing: 8;">
+         <children>
+            <Button fx:id="clearButton" mnemonicParsing="false" styleClass="ghost-button" text="Clear birthday" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="saveButton" mnemonicParsing="false" styleClass="primary-button" text="Save date" />
+         </children>
+      </HBox>
+   </children>
+   <styleClass>
+      <String fx:value="root" />
+      <String fx:value="glass-card" />
+   </styleClass>
+</VBox>

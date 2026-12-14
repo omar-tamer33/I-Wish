@@ -23,11 +23,18 @@
                   <Insets bottom="32.0" left="32.0" right="32.0" top="24.0" />
                </padding>
                <children>
+
+                  <!-- ===== Summary card ===== -->
                   <HBox styleClass="summary-card">
                      <children>
                         <VBox spacing="12.0" HBox.hgrow="ALWAYS">
                            <children>
-                              <Label styleClass="eyebrow" text="MY WISH LIST" />
+                              <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" prefWidth="200.0" spacing="8.0" VBox.vgrow="NEVER">
+                                 <children>
+                                    <Circle fill="#d4af37" radius="4.0" stroke="#d4af37" strokeType="INSIDE" />
+                                    <Label maxWidth="1.7976931348623157E308" styleClass="eyebrow" text="MY WISH LIST" />
+                                 </children>
+                              </HBox>
                               <Label fx:id="listTitleLabel" styleClass="hero-title" text="Christmas wishes" />
                               <HBox spacing="12.0">
                                  <children>
@@ -41,7 +48,7 @@
                            <children>
                               <StackPane maxHeight="96.0" maxWidth="96.0" minHeight="96.0" minWidth="96.0" prefHeight="96.0" prefWidth="96.0">
                                  <children>
-                                    <Pane prefHeight="20.0" prefWidth="20.0">
+                                    <Pane maxHeight="96.0" maxWidth="96.0" minHeight="96.0" minWidth="96.0" prefHeight="96.0" prefWidth="96.0">
                                        <children>
                                           <Circle centerX="48.0" centerY="48.0" fill="#ffffff05" radius="44.0" stroke="#e8c25a" strokeWidth="1.5" />
                                           <Circle centerX="48.0" centerY="48.0" fill="TRANSPARENT" radius="39.0" stroke="#D5E8DF" strokeWidth="7.0" />
@@ -62,18 +69,25 @@
                         </HBox>
                      </children>
                   </HBox>
+
+                  <!-- ===== Section header ===== -->
                   <HBox>
                      <children>
                         <Label maxWidth="1.7976931348623157E308" styleClass="section-title" text="My wishes" HBox.hgrow="ALWAYS" />
                         <Button mnemonicParsing="false" styleClass="primary-button" text="+ Add a wish" />
                      </children>
                   </HBox>
+
+                  <!-- ===== Wish cards ===== -->
                   <FlowPane fx:id="wishesPane" hgap="20.0" vgap="20.0">
                      <children>
-          <fx:include fx:id="card1" source="../../fxml/WishCard.fxml" />
-<fx:include fx:id="card2" source="../../fxml/WishCard.fxml" />
-<fx:include fx:id="card3" source="../../fxml/WishCard.fxml" />
-                     </children></FlowPane>
+                        <fx:include fx:id="card1" source="../../fxml/WishCard.fxml" />
+                        <fx:include fx:id="card2" source="../../fxml/WishCard.fxml" />
+                        <fx:include fx:id="card3" source="../../fxml/WishCard.fxml" />
+                     </children>
+                  </FlowPane>
+
+                  <!-- ===== Empty state (visibility handled by the controller) ===== -->
                   <VBox fx:id="emptyState" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="300.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0" styleClass="glass-card">
                      <children>
                         <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0">
@@ -95,9 +109,11 @@
                                     <Image url="@../../icons/icon_grid.png" />
                                  </image>
                               </ImageView>
-                           </graphic></Button>
+                           </graphic>
+                        </Button>
                      </children>
                   </VBox>
+
                </children>
             </VBox>
          </content>

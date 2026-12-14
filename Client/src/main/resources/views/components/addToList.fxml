@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" style="-fx-spacing: 16; -fx-padding: 24;" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.AddToListController">
+   <styleClass>
+      <String fx:value="root" />
+      <String fx:value="glass-card" />
+   </styleClass>
+   <children>
+      <HBox>
+         <children>
+            <VBox style="-fx-spacing: 2;" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="page-title" text="Add to wish list" />
+                  <Label styleClass="subtitle" text="Confirm the item and choose a destination list." wrapText="true" />
+               </children>
+            </VBox>
+            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" text="✕" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" style="-fx-spacing: 12; -fx-padding: 12;" styleClass="summary-card">
+         <children>
+            <StackPane fx:id="thumbBox" maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0">
+               <children>
+                  <ImageView fx:id="thumbImage" fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" />
+               </children>
+            </StackPane>
+            <Label fx:id="nameLabel" maxWidth="1.7976931348623157E308" styleClass="card-title" text="Name" HBox.hgrow="ALWAYS" />
+            <Label fx:id="priceLabel" styleClass="section-title" text="Price" />
+         </children>
+      </HBox>
+      <VBox style="-fx-spacing: 6;">
+         <children>
+            <Label styleClass="field-label" text="Destination list" />
+            <ComboBox fx:id="listCombo" maxWidth="1.7976931348623157E308" promptText="Select a list" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" style="-fx-spacing: 8;">
+         <children>
+            <Button fx:id="cancelButton" mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="confirmButton" mnemonicParsing="false" styleClass="primary-button" text="Add to list" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
