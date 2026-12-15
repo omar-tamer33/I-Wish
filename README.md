@@ -90,3 +90,88 @@ The application follows a **Client-Server Architecture**, where all client reque
 - **Git & GitHub** – Version control and collaborative development.
 - **Trello** – Task management and team coordination.
 - **Figma** – UI/UX design and prototyping.
+
+
+## 🏗️ System Architecture
+
+i-Wish follows a **Centralized Client-Server Architecture**, where all communication between users is managed through a central server.
+
+The system consists of three main components:
+
+### 1. Client (JavaFX)
+- Provides the graphical user interface.
+- Allows users to interact with application features.
+- Sends requests to the server through socket connections.
+- Receives responses and real-time updates from the server.
+- Handles UI updates without blocking the JavaFX Application Thread.
+
+### 2. Server (Java)
+- Acts as the central communication and processing layer.
+- Handles multiple client connections using a separate thread for each client.
+- Processes incoming requests through request handlers, services, and DAOs.
+- Applies business logic and validates user operations.
+- Manages online users and pushes notifications and chat messages.
+- Communicates with the database using JDBC.
+
+### 3. Database (MySQL)
+- Stores application data, including users, friendships, wishlists, contributions, and notifications.
+- Maintains chat membership and other relational data.
+- Ensures data consistency through database transactions.
+
+### Communication Flow
+
+All client requests follow this flow:
+
+**Client → Socket Connection → Server → Request Handler → Service → DAO → MySQL Database**
+
+The server processes the request and sends the appropriate response back to the client.
+
+**Important Design Principle:** Clients never communicate directly with each other or access the database. All requests and data operations are handled exclusively by the central server.
+
+## 🗄️ Database Design
+
+i-Wish uses **MySQL** as its relational database management system.
+
+### Database Tables
+
+| Table | Description |
+|---|---|
+| `users` | Stores user accounts, full names, email addresses, hashed passwords, avatar references, and birthday information. |
+| `friend_requests` | Manages friend requests and friendship relationships. |
+| `catalog_products` | Stores available gift catalog products. |
+| `wishlist_items` | Stores wishlist items with snapshots of product information. |
+| `contributions` | Records financial contributions toward wishlist items. |
+| `notifications` | Stores user notifications and gift funding progress. |
+| `chats` | Stores private conversations and secret gift chats. |
+| `chat_participants` | Defines the users participating in each chat. |
+
+### Database Design Considerations
+
+- **Calculated Funding:** Collected amounts and funding percentages are calculated from contribution records.
+- **Data Integrity:** Transactions prevent simultaneous contributions from exceeding the target price.
+- **Password Security:** Passwords are hashed on the server before storage.
+- **Product Snapshots:** Wishlist items preserve product information even if the catalog changes.
+- **Avatar Requirement:** The `avatar_url` column in the `users` table is `NOT NULL`.
+- **Birthday Privacy:** Birthdays are visible only to accepted friends.
+- **Chat Privacy:** Secret gift chats are accessible only to contributors, excluding the gift owner.
+
+### Entity Relationship Diagram (ERD)
+
+The ERD illustrates the relationships between the eight database tables.
+
+![i-Wish Database ERD](ERD_IWISH.png)
+
+## 👩‍💻 Team Contributions
+
+### UI Development Contributions
+
+The following table highlights each team member's contribution to the JavaFX user interface development.
+
+| Team Member | UI Contributions |
+|---|---|
+| **Heba Abdelhady** | Register Screen, Login Screen, My Wishlist Dashboard, Friend's Wishlist Screen |
+| **Shaimaa** | Notifications Screen, Contribution Screen, Video Notification Screen |
+| **Omar Tamer** | Chat Screen, Navigation Bar, Profile Screen |
+| **Hossam** | Gift Catalog Screen, Edit Screen, Wishlist CRUD (FXML), Catalog CRUD (FXML) |
+
+*This section documents the UI development responsibilities of each team member.*
