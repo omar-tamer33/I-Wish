@@ -159,7 +159,7 @@ i-Wish uses **MySQL** as its relational database management system.
 
 The ERD illustrates the relationships between the eight database tables.
 
-![i-Wish Database ERD](ERD_IWISH.png)
+![i-Wish Database ERD](ERD_IWISH_updated.png)
 
 ## 👩‍💻 Team Contributions
 
@@ -174,4 +174,59 @@ The following table highlights each team member's contribution to the JavaFX use
 | **Omar Tamer** | Chat Screen, Navigation Bar, Profile Screen |
 | **Hossam** | Gift Catalog Screen, Edit Screen, Wishlist CRUD (FXML), Catalog CRUD (FXML) |
 
-*This section documents the UI development responsibilities of each team member.*
+## 📂 Project Structure
+
+The project is organized into separate modules to maintain a clear separation of responsibilities between the client, server, shared components, and database.
+
+```text
+I-Wish/
+│
+├── Client/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   │       ├── fxml/
+│   │   │       ├── css/
+│   │   │       ├── images/
+│   │   │       ├── icons/
+│   │   │       └── fonts/
+│
+├── Server/
+│   └── src/
+│
+├── Shared/
+│   └── src/
+│
+├── Database/
+│   └── schema.sql
+│
+├── Documentation/
+│   ├── ERD_IWISH.png
+│   └── Implementation-Plan.md
+│
+└── README.md
+```
+
+## 🔄 Core Application Workflows
+
+### 1. User Registration & Authentication
+Users create accounts and log in securely. The server validates credentials and manages authenticated client connections.
+
+### 2. Friend Request Workflow
+Users can browse other registered users, send friend requests, and accept or decline incoming requests.
+
+### 3. Wishlist Management
+Users browse the gift catalog and add products to their personal wishlists. They can also update or remove wishlist items.
+
+### 4. Gift Contribution Workflow
+Friends can contribute toward wishlist items. The server validates each contribution, records it in the database, and calculates the funding progress.
+
+### 5. Gift Completion Workflow
+When the total contributions reach the target price:
+- The server marks the wishlist item as completed.
+- Contributors receive completion notifications.
+- The gift owner receives a special notification containing a celebration video.
+
+### 6. Chat Workflow
+Users communicate through private chats. Contributors can also join secret gift chats associated with specific wishlist items to coordinate surprise gifts.
