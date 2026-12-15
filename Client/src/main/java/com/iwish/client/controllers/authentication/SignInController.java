@@ -8,6 +8,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.control.Alert;
 
 public class SignInController implements Initializable {
 
@@ -35,7 +36,15 @@ public class SignInController implements Initializable {
                 : passwordField.getText();
 
         if (email.isEmpty() || password.isEmpty()) {
-            System.out.println("Email and password are required.");
+           
+            ِAlert alert= new Alert(Alert.AlertType.WARNING);
+            
+            alert.setTitle("Missing Information");
+            alert.setHeaderText("Login information is required");
+            alert.setContentText("please enter your email and password .");
+            
+            alert.showAndWait();
+            
             return;
         }
 
