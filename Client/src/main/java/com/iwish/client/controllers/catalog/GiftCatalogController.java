@@ -33,8 +33,7 @@ public class GiftCatalogController {
     
     @FXML
     private void initialize(){
-        productGrid.prefWrapLengthProperty().bind(
-                scrollPane.widthProperty().subtract(48));
+        productGrid.setPrefWrapLength(scrollPane.getWidth() - 48);
         searchField.textProperty().addListener(
                 (obs, oldText, newText) -> applyFilter(newText));
         loadCatalog();
