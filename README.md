@@ -171,7 +171,7 @@ The following table highlights each team member's contribution to the JavaFX use
 |---|---|
 | **Heba Abdelhady** | Register Screen, Login Screen, My Wishlist Dashboard, Friend's Wishlist Screen |
 | **Shaimaa** | Notifications Screen, Contribution Screen, Video Notification Screen |
-| **Omar Tamer** | Chat Screen, Navigation Bar, Profile Screen |
+| **Omar Tamer** | Chat Screen, Navigation Bar, Profile Screen, Friends Screen |
 | **Hossam** | Gift Catalog Screen, Edit Screen, Wishlist CRUD (FXML), Catalog CRUD (FXML) |
 
 ## 📂 Project Structure
