@@ -21,3 +21,42 @@ Users can:
 - Celebrate fully funded gifts through a special video notification.
 
 The application follows a **Client-Server Architecture**, where all client requests are processed by the central server, which handles business logic and database operations.
+
+
+## ✨ Key Features
+
+### 🔐 User Authentication
+- User registration and login.
+- Secure password hashing.
+- Profile management.
+
+### 👥 Friends Management
+- Search for users.
+- Send, accept, and decline friend requests.
+- View and manage friends.
+
+### 🎁 Wishlist Management
+- Browse the gift catalog.
+- Add gifts to personal wishlists.
+- Edit and delete wishlist items.
+- View friends' wishlists.
+
+### 💰 Gift Contributions
+- Contribute money toward friends' desired gifts.
+- Track gift funding progress.
+- Notify contributors when funding milestones are reached.
+- Automatically detect when a gift is fully funded.
+
+### 💬 Chat System
+- Private one-to-one messaging.
+- Secret group chats for gift contributors.
+- Persistent local chat history.
+
+### 🔔 Notifications & Celebrations
+- Receive notifications about gift contributions.
+- Get notified when a gift is fully funded.
+- Watch a celebration video when a gift is completed.
+
+### 🎂 Birthday Feature
+- Set birthday information.
+- Allow accepted friends to view birthdays.
