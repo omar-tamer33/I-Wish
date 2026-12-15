@@ -60,3 +60,33 @@ The application follows a **Client-Server Architecture**, where all client reque
 ### 🎂 Birthday Feature
 - Set birthday information.
 - Allow accepted friends to view birthdays.
+
+## 🛠️ Technologies & Tools
+
+### Programming Language
+- **Java** – Core programming language used for client-side and server-side development.
+
+### Frontend Development
+- **JavaFX** – Building the desktop application's graphical user interface.
+- **FXML** – Defining UI layouts and screen structures.
+- **CSS** – Styling and customizing the application's interface.
+- **Scene Builder** – Designing and editing JavaFX interfaces visually.
+
+### Backend Development
+- **Java Sockets** – Enabling communication between clients and the central server.
+- **Multithreading** – Handling multiple client connections simultaneously.
+- **JDBC** – Connecting the server to the database and executing SQL queries.
+
+### Database
+- **MySQL** – Storing user accounts, friendships, wishlists, contributions, notifications, and chat information.
+
+### File Handling & Multimedia
+- **Java I/O** – Saving and loading local chat history.
+- **JavaFX MediaPlayer** – Playing gift-completion celebration videos.
+
+### Development & Collaboration Tools
+- **Apache Maven** – Project build and dependency management.
+- **NetBeans IDE** – Development environment.
+- **Git & GitHub** – Version control and collaborative development.
+- **Trello** – Task management and team coordination.
+- **Figma** – UI/UX design and prototyping.
