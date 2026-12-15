@@ -1,4 +1,12 @@
 com\iwish\server\PrimaryController.class
-module-info.class
 com\iwish\server\App.class
+network\ServerNetwork.class
 com\iwish\server\SecondaryController.class
+database\DatabaseInitializer.class
+handlers\authentication\LoginHandler.class
+utils\PasswordHasher.class
+module-info.class
+database\DatabaseConnection.class
+dao\UserDAO.class
+services\LoginService.class
+handlers\ClientHandler.class
