@@ -159,7 +159,7 @@ i-Wish uses **MySQL** as its relational database management system.
 
 The ERD illustrates the relationships between the eight database tables.
 
-![i-Wish Database ERD](ERD_IWISH_updated.png)
+![i-Wish Database ERD]
 
 ## 👩‍💻 Team Contributions
 
