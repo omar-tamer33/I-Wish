@@ -3,7 +3,7 @@ module com.iwish.client {
     requires javafx.fxml;
     requires java.base;
     requires javafx.media;
-
+    requires Shared;
     opens com.iwish.client to javafx.fxml;
 
     opens com.iwish.client.controllers.authentication to javafx.fxml;
@@ -17,7 +17,6 @@ module com.iwish.client {
 
 
     opens com.iwish.client.controllers.catalog to javafx.fxml;
-    opens com.iwish.client.controllers.friends to javafx.fxml;
+
     exports com.iwish.client;
-    requires Shared;
 }

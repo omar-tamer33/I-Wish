@@ -10,9 +10,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.nio.channels.ConnectionPendingException;
 
-/**
- * JavaFX App
- */
+
 public class App extends Application {
 
     private static Scene scene;
@@ -24,7 +22,7 @@ public class App extends Application {
     
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("MainLayout"));
+        scene = new Scene(loadFXML("/views/authentication/SignIn.fxml"));
         stage.setScene(scene);
         stage.show();
     }
@@ -39,14 +37,16 @@ public class App extends Application {
         connection.disconnect();
     }
 
-    static void setRoot(String fxml) throws IOException {
+   public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml"));
-        return fxmlLoader.load();
-    }
+    private static Parent loadFXML(String resourcePath) throws IOException {
+    FXMLLoader fxmlLoader = new FXMLLoader(
+            App.class.getResource(resourcePath)
+    );
+    return fxmlLoader.load();
+}
 
     public static void main(String[] args) {
         launch();
