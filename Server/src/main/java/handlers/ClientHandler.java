@@ -5,6 +5,10 @@ import dto.requests.LoginRequest;
 import dto.response.LoginResponse;
 import handlers.authentication.LoginHandler;
 
+import dto.requests.RegisterRequest;
+import dto.response.RegisterResponse;
+import handlers.authentication.RegisterHandler;
+
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -17,6 +21,10 @@ public class ClientHandler extends Thread {
     private final LoginHandler loginHandler =
             new LoginHandler();
 
+    private final RegisterHandler registerHandler =
+        new RegisterHandler();
+    
+    
     public ClientHandler(Socket clientSocket) {
         this.clientSocket = clientSocket;
     }
@@ -49,7 +57,34 @@ public class ClientHandler extends Thread {
                 output.writeUTF(response.getMessage());
                 output.flush();
 
-            } else {
+            } 
+            
+            else if (requestType.equals("REGISTER")) {
+
+    String fullName = input.readUTF();
+    String email = input.readUTF();
+    String password = input.readUTF();
+    String birthdayMonth = input.readUTF();
+    int birthdayDay = input.readInt();
+    String avatarId = input.readUTF();
+
+    RegisterRequest request = new RegisterRequest(
+            fullName,
+            email,
+            password,
+            birthdayMonth,
+            birthdayDay,
+            avatarId
+    );
+
+    RegisterResponse response =
+            registerHandler.handleRegister(request);
+
+    output.writeBoolean(response.isSuccess());
+    output.writeUTF(response.getMessage());
+    output.flush();
+}
+            else {
 
                 output.writeBoolean(false);
                 output.writeUTF("Unsupported request");

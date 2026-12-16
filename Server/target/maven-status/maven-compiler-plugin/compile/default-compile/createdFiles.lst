@@ -6,7 +6,9 @@ database\DatabaseInitializer.class
 handlers\authentication\LoginHandler.class
 utils\PasswordHasher.class
 module-info.class
+services\RegisterService.class
 database\DatabaseConnection.class
 dao\UserDAO.class
 services\LoginService.class
+handlers\authentication\RegisterHandler.class
 handlers\ClientHandler.class

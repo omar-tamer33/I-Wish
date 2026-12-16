@@ -33,23 +33,67 @@ public class UserDAO {
     }
 
 
-public boolean insertUser(String email, String passwordHash)
-        throws SQLException {
+public boolean emailExists(String email) throws SQLException {
 
-    String query = "INSERT INTO APP_USERS (EMAIL, PASSWORD_HASH) "
-            + "VALUES (?, ?)";
+        String query = "SELECT 1 FROM APP_USERS WHERE EMAIL = ?";
 
-    try (Connection connection = DatabaseConnection.getConnection();
-         PreparedStatement statement =
-                 connection.prepareStatement(query)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
 
-        statement.setString(1, email);
-        statement.setString(2, passwordHash);
+            statement.setString(1, email);
 
-        return statement.executeUpdate() == 1;
+            try (ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next();
+            }
+        }
+    }
+
+    public boolean insertUser(
+            String fullName,
+            String email,
+            String passwordHash,
+            String birthdayMonth,
+            int birthdayDay,
+            String avatarId) throws SQLException {
+
+        String query =
+                "INSERT INTO APP_USERS "
+                + "(FULL_NAME, EMAIL, PASSWORD_HASH, "
+                + "BIRTHDAY_MONTH, BIRTHDAY_DAY, AVATAR_ID) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, fullName);
+            statement.setString(2, email);
+            statement.setString(3, passwordHash);
+            statement.setString(4, birthdayMonth);
+            statement.setInt(5, birthdayDay);
+            statement.setString(6, avatarId);
+
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    public boolean insertUser(String email, String passwordHash)
+            throws SQLException {
+
+        String query =
+                "INSERT INTO APP_USERS (EMAIL, PASSWORD_HASH) VALUES (?, ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, email);
+            statement.setString(2, passwordHash);
+
+            return statement.executeUpdate() == 1;
+        }
     }
 }
 
-
-}
 

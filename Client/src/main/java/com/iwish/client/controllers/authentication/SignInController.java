@@ -31,6 +31,10 @@ public class SignInController implements Initializable {
     private Image eyeShowImage;
     private Image eyeHideImage;
 
+   @FXML
+private void handleCreateAccount() throws IOException {
+    App.setRoot("/views/authentication/CreateAccount.fxml");
+}
     
 @FXML
 private void handleSignIn() {
@@ -143,3 +147,5 @@ private void handleSignIn() {
         passwordEyeIcon.setImage(eyeShowImage);
     }
 }
+
+
