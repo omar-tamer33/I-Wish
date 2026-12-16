@@ -13,7 +13,7 @@
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.paint.ImagePattern?>
 
-<GridPane alignment="TOP_CENTER" hgap="24.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1200.0" stylesheets="@../../css/iwish.css" vgap="24.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<GridPane fx:controller="com.iwish.client.controllers.friends.FriendsController" alignment="TOP_CENTER" hgap="24.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1200.0" stylesheets="@../../css/iwish.css" vgap="24.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="67.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="33.0" prefWidth="100.0" />
@@ -30,10 +30,10 @@
       <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="8.0" styleClass="glass-panel" GridPane.columnIndex="1" GridPane.vgrow="ALWAYS">
          <children>
             <Label styleClass="eyebrow" text="MY BIRTHDAY" />
-            <Label styleClass="section-title" text="April 1" />
+            <Label fx:id="myBirthdayLabel" styleClass="section-title" text="April 1" />
             <Label maxWidth="1.7976931348623157E308" styleClass="subtitle" text="Visible to accepted friends for countdowns." wrapText="true" />
             <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
-            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="44.0" styleClass="secondary-button" text="Edit birthday" />
+            <Button fx:id="editBirthdayBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="44.0" styleClass="secondary-button" text="Edit birthday" />
          </children>
          <padding>
             <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
@@ -43,14 +43,14 @@
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label styleClass="section-title" text="Friends" />
+                  <Label fx:id="friendsCountLabel" styleClass="section-title" text="Friends" />
                   <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                  <TextField prefWidth="260.0" promptText="Search friends..." styleClass="search-field" />
+                  <TextField fx:id="searchField" prefWidth="260.0" promptText="Search friends..." styleClass="search-field" />
                </children>
             </HBox>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" />
+                  <VBox fx:id="friendsContainer" prefHeight="200.0" prefWidth="100.0" spacing="12.0" />
                </content>
             </ScrollPane>
          </children>
@@ -63,21 +63,21 @@
             <Label styleClass="section-title" text="Add friend" />
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
-                  <TextField promptText="Email" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" styleClass="primary-button" text="Send" />
+                  <TextField fx:id="emailField" promptText="Email" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="sendRequestBtn" mnemonicParsing="false" styleClass="primary-button" text="Send" />
                </children>
             </HBox>
-            <Label styleClass="card-title" text="Incoming requests" />
-            <VBox prefHeight="200.0" prefWidth="100.0" />
-            <Label styleClass="card-title" text="Outgoing pending" />
-            <VBox prefHeight="200.0" prefWidth="100.0" />
+            <Label fx:id="incomingCountLabel" styleClass="card-title" text="Incoming requests" />
+            <VBox fx:id="incomingContainer" prefHeight="200.0" prefWidth="100.0" />
+            <Label fx:id="outgoingCountLabel" styleClass="card-title" text="Outgoing pending" />
+            <VBox fx:id="outgoingContainer" prefHeight="200.0" prefWidth="100.0" />
          </children>
          <padding>
             <Insets bottom="26.0" left="26.0" right="26.0" top="26.0" />
          </padding></VBox>
       <HBox alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="100.0" prefWidth="200.0" spacing="20.0" styleClass="glass-panel" GridPane.vgrow="ALWAYS">
          <children>
-          <Circle radius="40" stroke="#D4AF37" strokeWidth="1.5">
+          <Circle fx:id="nearestAvatarCircle" radius="40" stroke="#D4AF37" strokeWidth="1.5">
         <fill>
             <ImagePattern>
                 <image>
@@ -94,11 +94,11 @@
                         <Label maxWidth="1.7976931348623157E308" styleClass="eyebrow" text="NEAREST BIRTHDAY" />
                      </children>
                   </HBox>
-                  <Label maxWidth="1.7976931348623157E308" styleClass="page-title" text="Omar Tamer" />
-                  <Label maxWidth="1.7976931348623157E308" styleClass="subtitle" text="April 1 .  days remaining" />
+                  <Label fx:id="nearestFriendLabel" maxWidth="1.7976931348623157E308" styleClass="page-title" text="Omar Tamer" />
+                  <Label fx:id="birthdayCountdownLabel" maxWidth="1.7976931348623157E308" styleClass="subtitle" text="April 1 .  days remaining" />
                </children>
             </VBox>
-            <Button minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="primary-button" text="View wish list  →" />
+            <Button fx:id="viewWishlistBtn" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="primary-button" text="View wish list  →" />
          </children>
          <padding>
             <Insets bottom="32.0" left="32.0" right="32.0" top="32.0" />
