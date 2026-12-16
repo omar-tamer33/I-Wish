@@ -17,5 +17,6 @@ module com.iwish.client {
 
 
     opens com.iwish.client.controllers.catalog to javafx.fxml;
+
     exports com.iwish.client;
 }

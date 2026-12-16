@@ -112,7 +112,6 @@ private void handleBackToSignIn() throws IOException {
 @FXML
 private void handleRegister() {
 
-    // 1. Get data from the form
     String fullName = fullNameField.getText().trim();
     String email = emailField.getText().trim();
 
@@ -120,7 +119,6 @@ private void handleRegister() {
             ? visiblePasswordField.getText()
             : passwordField.getText();
 
-    // 2. Validate required fields
     if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
         new Alert(Alert.AlertType.WARNING,
                 "Please fill in all required fields.").showAndWait();
@@ -133,14 +131,12 @@ private void handleRegister() {
         return;
     }
 
-    // 3. Validate birthday
     if (monthCombo.getValue() == null || dayCombo.getValue() == null) {
         new Alert(Alert.AlertType.WARNING,
                 "Please select your birthday month and day.").showAndWait();
         return;
     }
 
-    // 4. Get selected avatar
     if (avatarGroup.getSelectedToggle() == null) {
         new Alert(Alert.AlertType.WARNING,
                 "Please choose an avatar.").showAndWait();
@@ -158,11 +154,9 @@ private void handleRegister() {
         return;
     }
 
-    // 5. Get birthday data
     String birthdayMonth = monthCombo.getValue();
     int birthdayDay = dayCombo.getValue();
 
-    // 6. Create RegisterRequest
     RegisterRequest request = new RegisterRequest(
             fullName,
             email,
@@ -172,7 +166,6 @@ private void handleRegister() {
             avatarId
     );
 
-    // 7. Send request to server
     RegisterResponse response;
 
     try {
@@ -189,7 +182,6 @@ private void handleRegister() {
         return;
     }
 
-    // 8. Show server response
     Alert alert = new Alert(
             response.isSuccess()
                     ? Alert.AlertType.INFORMATION
@@ -204,7 +196,6 @@ private void handleRegister() {
     alert.setContentText(response.getMessage());
     alert.showAndWait();
 
-    // 9. Return to Sign In after successful registration
     if (response.isSuccess()) {
         try {
             App.setRoot("/views/authentication/SignIn.fxml");

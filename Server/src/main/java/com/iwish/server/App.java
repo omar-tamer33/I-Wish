@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import network.ServerNetwork;
 import java.io.IOException;
-import dao.UserDAO;
+import com.iwish.server.dao.UserDAO;
 import utils.PasswordHasher;
 public class App extends Application {
 

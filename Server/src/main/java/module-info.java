@@ -4,6 +4,7 @@ module com.iwish.server {
     requires Shared;
     requires java.sql;
     requires org.apache.derby.client;    
+
     opens com.iwish.server to javafx.fxml;
     exports com.iwish.server;
 }

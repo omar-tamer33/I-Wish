@@ -1,5 +1,7 @@
 
-package dao;
+package com.iwish.server.dao;
+
+
 
 import database.DatabaseConnection;
 import java.sql.Connection;
@@ -95,5 +97,6 @@ public boolean emailExists(String email) throws SQLException {
         }
     }
 }
+
 
 

@@ -1,7 +1,7 @@
 
 package services;
 
-import dao.UserDAO;
+import com.iwish.server.dao.UserDAO;
 import dto.requests.RegisterRequest;
 import dto.response.RegisterResponse;
 import utils.PasswordHasher;
