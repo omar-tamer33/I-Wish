@@ -10,9 +10,9 @@ package handlers.notifications;
  */
 
 
-import dao.NotifFriendRequestDAO;
-import dao.NotificationDAO;
-import dao.NotifUserDAO;
+import com.iwish.server.dao.NotifFriendRequestDAO;
+import com.iwish.server.dao.NotificationDAO;
+import com.iwish.server.dao.NotifUserDAO;
 import database.DatabaseConnection;
 import dto.requests.NotificationRequest;
 import dto.response.NotificationResponse;

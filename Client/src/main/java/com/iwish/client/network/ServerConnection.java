@@ -4,55 +4,56 @@
  */
 package com.iwish.client.network;
 
-
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintStream;
-import java.net.Socket;
-
 /**
  *
- * @author OMAR
+ * @author shima
  */
-public class ServerConnection {
-    private static final String HOST = "localhost";
-    private static final int PORT = 5000;
 
-    private Socket socket;
-    private BufferedReader dis;
-    private PrintStream ps;
-    
-    public void connect() throws IOException {
 
-    socket = new Socket(HOST, PORT);
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 
-    dis = new BufferedReader(
-        new InputStreamReader(socket.getInputStream())
-    );
+public final class ServerConnection {
+    private static final String HOST = "127.0.0.1"; // the server PC's IP if it is another PC
+    private static final int PORT = 5005;           // must match the server
 
-    ps = new PrintStream(socket.getOutputStream(), true);
+    private static Socket socket;
+    private static ObjectOutputStream out;
+    private static ObjectInputStream in;
 
-    System.out.println("Connected to server");
+    private ServerConnection() { }
+
+    /** Sends one object and waits for the answer. One request at a time. */
+    public static synchronized Object send(Object request) throws IOException, ClassNotFoundException {
+        try {
+            if (socket == null) connect();
+            out.writeObject(request);
+            out.reset();
+            out.flush();
+            return in.readObject();
+        } catch (IOException e) {
+            close(); // the next request will connect again
+            throw e;
+        }
+    }
+
+    private static void connect() throws IOException {
+        socket = new Socket();
+        socket.connect(new InetSocketAddress(HOST, PORT), 5000); 
+        socket.setSoTimeout(10000);                              
+        out = new ObjectOutputStream(socket.getOutputStream());
+        out.flush();
+        in = new ObjectInputStream(socket.getInputStream());
+    }
+
+    public static synchronized void close() {
+        try {
+            if (socket != null) socket.close();
+        } catch (IOException ignored) {
+        }
+        socket = null;
+    }
 }
-    
-    public String receiveMessage() throws IOException {
-
-    return dis.readLine();
-
-}
-    
-    public void sendMessage(String message) {
-        ps.println(message);
-}
-    
-    public void disconnect() throws IOException {
-
-     if (socket != null && !socket.isClosed()) {
-        socket.close();
-     }
-
-}
-}
-

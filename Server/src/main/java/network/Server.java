@@ -10,23 +10,31 @@ import java.net.Socket;
 
 /**
  *
- * @author OMAR
+ * @author shima
  */
+
+
+
+
 public class Server {
-    
-    private static final int PORT = 5000;
-    
-    public static void main(String[] args) {
-        try {
-            ServerSocket serverSocket = new ServerSocket(PORT);
+
+    public static final int PORT = 5005;
+
+    public static void main(String[] args) throws IOException {
+
+        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+
+            System.out.println("Server listening on port " + PORT);
+
             while (true) {
-                Socket s = serverSocket.accept();
-                 ClientHandler handler = new ClientHandler(s);
-                 handler.start();
+                Socket client = serverSocket.accept();
+
+                System.out.println("Client connected: " + client.getInetAddress());
+
+                new Thread(() -> {
+                    new ClientHandler(client).serve();
+                }).start();
             }
-        } catch (IOException ex) {
-            ex.printStackTrace();
         }
     }
-    
 }

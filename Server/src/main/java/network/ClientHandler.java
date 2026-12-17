@@ -4,55 +4,45 @@
  */
 package network;
 
-import handlers.friends.FriendHandler;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.PrintStream;
+import java.io.EOFException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
-
 /**
  *
- * @author OMAR
+ * @author shima
  */
-public class ClientHandler extends Thread{
-    private final Socket socket;
-    private BufferedReader dis;
-    private PrintStream ps;
-    
-    private final FriendHandler friendHandler = new FriendHandler();
 
-   public ClientHandler(Socket cs) {
-       this.socket = cs;
-        try {
-            dis = new BufferedReader(new InputStreamReader(cs.getInputStream()));
-            ps = new PrintStream(cs.getOutputStream(), true);
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+
+
+public class ClientHandler {
+
+    private final Socket client;
+
+    public ClientHandler(Socket client) {
+        this.client = client;
     }
-   
-   @Override
-    public void run() {
-        try {
-            String command = dis.readLine();
-            while (command != null) {
-                switch (command) {
-                    case "GET_FRIENDS":
-                        friendHandler.handleGetFriends(2, ps);
-                        break;
-                    default:
-                        throw new AssertionError();
-                }
+
+    public void serve() {
+
+        try (client;
+             ObjectOutputStream out = new ObjectOutputStream(client.getOutputStream());
+             ObjectInputStream in = new ObjectInputStream(client.getInputStream())) {
+
+            out.flush();
+
+            while (true) {
+                Object message = in.readObject();
+
+                // Handle the received object here
+
             }
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }finally {
-    try {
-        socket.close();
-    } catch (IOException ex) {
-        ex.printStackTrace();
-    }
-}
+
+        } catch (EOFException | java.net.SocketException e) {
+            System.out.println("Client disconnected");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
