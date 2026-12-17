@@ -7,7 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import network.ServerNetwork;
+import network.Server;
 import java.io.IOException;
 import com.iwish.server.dao.UserDAO;
 import utils.PasswordHasher;
@@ -33,7 +33,7 @@ if (userDAO.findPasswordHashByEmail(testEmail) == null) {
 }
 
        Thread networkThread = new Thread(
-        () -> new ServerNetwork().start()
+        () -> new Server().start()
 );
 
 networkThread.setName("iWish-Network");

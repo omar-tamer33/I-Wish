@@ -4,6 +4,7 @@
  */
 package network;
 
+import handlers.friends.FriendHandler;
 import java.io.EOFException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -18,6 +19,7 @@ import java.net.Socket;
 public class ClientHandler {
 
     private final Socket client;
+    private final FriendHandler friendHandler = new FriendHandler();
 
     public ClientHandler(Socket client) {
         this.client = client;
@@ -34,7 +36,23 @@ public class ClientHandler {
             while (true) {
                 Object message = in.readObject();
 
-                // Handle the received object here
+                String command = (String) message;
+                
+                System.out.println("Received from client: " + message);
+
+    if ("PING".equals(message)) {
+        out.writeObject("PONG");
+        out.flush();
+    }
+                
+                switch (command) {
+                    case "GET_FRIENDS":
+                        int userId = 2;
+                        friendHandler.handleGetFriends(userId, out);
+                        break;
+                    default:
+                        throw new AssertionError();
+                }
 
             }
 
