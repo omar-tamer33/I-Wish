@@ -1,21 +1,4 @@
-/*
- * i-Wish | Shared JavaFX theme | Christmas edition
- * Store once in Shared/src/main/resources/css/iwish.css.
- * Load /css/iwish.css on every Scene. Use /css/winter.css instead when
- * the optional wallpaper and Inter files are included. See README.md.
- *
- * Scene Builder: enter class names WITHOUT dots in Style Class.
- * Use app-shell on the outer layout, glass-panel on a section and
- * glass-card on an item. Use HBox/VBox for rows/stacks. A plain Button
- * is a secondary action. Add primary-button to the main action.
- * Keep both the standard JavaFX class and any custom classes.
- *
- * Spacing guide: 24 px between sections, 16 within cards, 8 within fields.
- * JavaFX approximates frosted glass with translucent fills and shadows.
- * Layout, animation, validation and navigation belong to the application.
- */
 
-/* 1. Change the shared colors here. JavaFX resolves these on child nodes. */
 .root, .app-shell, .dialog-pane {
     -iw-forest: #063C26;
     -iw-emerald: #087F35;
@@ -58,7 +41,6 @@
 .action-row { -fx-spacing: 10px; -fx-alignment: center-left; }
 .card-grid { -fx-hgap: 22px; -fx-vgap: 22px; }
 
-/* 2. Typography. Apply these classes to Label controls. */
 .label { -fx-text-fill: -iw-forest; }
 .brand-name { -fx-font-size: 27px; -fx-font-weight: bold; }
 .hero-title { -fx-font-size: 48px; -fx-font-weight: bold; }
@@ -74,7 +56,6 @@
 .icon { -fx-fill: -iw-forest; }
 .primary-button .icon, .brand-mark .icon { -fx-fill: white; }
 
-/* 3. Reusable translucent surfaces. Use one surface per section. */
 .glass-panel, .glass-card, .summary-card, .auth-panel, .birthday-card,
 .notification-card, .chat-panel, .server-panel, .empty-state,
 .top-bar, .nav-bar, .footer-bar, .sidebar {
@@ -134,7 +115,6 @@
 .product-neutral { -fx-background-color: #E4E7E1; }
 .video-frame { -fx-background-color: #122622; -fx-padding: 8px; }
 
-/* 4. Actions. Use Button for actions and ToggleButton for selectable options. */
 .button, .toggle-button {
     -fx-background-color: -iw-glass;
     -fx-background-insets: 0;
@@ -194,7 +174,6 @@
     -fx-cursor: default;
 }
 
-/* 5. Authentication, search, amount entry and other forms. */
 .text-input, .combo-box-base, .choice-box, .spinner {
     -fx-background-color: -iw-field;
     -fx-background-insets: 0;
@@ -237,7 +216,6 @@
 .check-box:selected .mark, .radio-button:selected .dot { -fx-background-color: white; }
 .check-box:focused .box, .radio-button:focused .radio { -fx-border-color: -iw-forest; }
 
-/* 6. Wish funding and reusable labels. Set progress as a fraction from 0 to 1. */
 .progress-bar { -fx-accent: -iw-emerald; -fx-pref-height: 9px; }
 .progress-bar > .track, .progress-bar > .bar { -fx-background-insets: 0; -fx-background-radius: 10px; }
 .progress-bar > .track { -fx-background-color: rgba(255,255,255,0.94); }
@@ -291,7 +269,6 @@
 .scroll-bar .thumb:hover { -fx-background-color: -iw-forest; }
 .separator .line { -fx-border-color: -iw-stroke; }
 
-/* 8. Messages and server console. Put bubbles in left/right aligned rows. */
 .chat-panel { -fx-spacing: 14px; }
 .chat-header { -fx-padding: 0 0 12px 0; }
 .chat-composer { -fx-spacing: 10px; -fx-padding: 12px 0 0 0; }
@@ -305,7 +282,6 @@
 .chat-message-out, .chat-message-out .label { -fx-text-fill: white; }
 .server-log { -fx-font-family: "Monospaced"; -fx-font-size: 13px; }
 
-/* 9. Menus, popups and dialogs. Attach the theme to each independent dialog. */
 .dialog-pane {
     -fx-background-color: -iw-snow;
     -fx-padding: 20px;
@@ -322,7 +298,6 @@
 .menu-item:focused { -fx-background-color: -iw-mint; }
 .menu-item:focused .label { -fx-text-fill: -iw-forest; }
 .tooltip { -fx-background-color: #063C26; -fx-background-radius: 10px; -fx-text-fill: white; -fx-padding: 9px 12px; }
-/* Conversation item */
 
 .conversation-item {
     -fx-background-color: transparent;
@@ -339,7 +314,6 @@
     -fx-border-color: rgba(255, 255, 255, 0.75);
 }
 
-/* Selected conversation */
 
 .conversation-item.conversation-selected {
     -fx-background-color: rgba(255, 255, 255, 0.75);
@@ -349,7 +323,6 @@
     );
 }
 
-/* Friend name */
 
 .conversation-name {
     -fx-font-size: 15px;
@@ -357,21 +330,18 @@
     -fx-text-fill: #063C26;
 }
 
-/* Last message */
 
 .conversation-preview {
     -fx-font-size: 13px;
     -fx-text-fill: #49675B;
 }
 
-/* Message time */
 
 .conversation-time {
     -fx-font-size: 11px;
     -fx-text-fill: #49675B;
 }
 
-/* Unread messages */
 
 .unread-badge {
     -fx-background-color: #B9002B;
@@ -386,7 +356,6 @@
     -fx-padding: 2 6 2 6;
 }
 
-/* Incoming message */
 .chat-message-in {
     -fx-background-color: rgba(213, 232, 223, 0.95);
     -fx-background-radius: 18 18 18 4;
@@ -395,7 +364,6 @@
     -fx-padding: 10 16 8 16;
 }
 
-/* Outgoing message */
 .chat-message-out {
     -fx-background-color: #063C26;
     -fx-background-radius: 18 18 4 18;
@@ -404,7 +372,6 @@
     -fx-padding: 10 16 8 16;
 }
 
-/* Message text */
 .chat-message-in .message-text {
     -fx-text-fill: #063C26;
     -fx-font-size: 15px;
@@ -415,7 +382,6 @@
     -fx-font-size: 15px;
 }
 
-/* Message timestamp */
 .chat-message-in .chat-time {
     -fx-text-fill: #49675B;
     -fx-font-size: 11px;
@@ -448,7 +414,6 @@
     -fx-background-color: #063C26;
 }
 
-/* My wishes */
 .heart-icon {
     -fx-image: url("../icons/heart.png");
 }
@@ -457,7 +422,6 @@
     -fx-image: url("../icons/heart-red.png");
 }
 
-/* Gift catalog */
 .catalog-icon {
     -fx-image: url("../icons/catalog.png");
 }
@@ -466,7 +430,6 @@
     -fx-image: url("../icons/catalog-red.png");
 }
 
-/* Friends */
 .friends-icon {
     -fx-image: url("../icons/friends.png");
 }
@@ -475,7 +438,6 @@
     -fx-image: url("../icons/friends-red.png");
 }
 
-/* Messages */
 .message-icon {
     -fx-image: url("../icons/message.png");
 }
@@ -484,7 +446,6 @@
     -fx-image: url("../icons/message-red.png");
 }
 
-/* Notifications */
 .notification-icon {
     -fx-image: url("../icons/notification.png");
 }
@@ -493,9 +454,6 @@
     -fx-image: url("../icons/notification-red.png");
 }
 
-/* =====================================
-   FRIEND CARD
-   ===================================== */
 
 .friend-card {
     -fx-background-color: rgba(255, 255, 255, 0.78);
@@ -511,7 +469,6 @@
     -fx-background-color: rgba(255, 255, 255, 0.95);
 }
 
-/* Friend information */
 
 .friend-name {
     -fx-font-size: 17px;
@@ -524,7 +481,6 @@
     -fx-text-fill: #355D4B;
 }
 
-/* Wishlist and message buttons */
 
 .friend-wish-btn,
 .friend-chat-btn {
@@ -544,7 +500,6 @@
     -fx-background-color: #D5E8DF;
 }
 
-/* Remove friend button */
 
 .friend-remove-btn {
     -fx-background-color: transparent;
@@ -560,9 +515,6 @@
 }
 
 
-/* =====================================
-   FRIEND REQUEST CARD
-   ===================================== */
 
 .request-card {
     -fx-background-color: rgba(255, 255, 255, 0.78);
@@ -588,7 +540,6 @@
     -fx-text-fill: #355D4B;
 }
 
-/* Accept button */
 
 .accept-btn {
     -fx-background-color: #087F35;
@@ -606,7 +557,6 @@
     -fx-background-color: #066B2C;
 }
 
-/* Decline button */
 
 .decline-btn {
     -fx-background-color: #EAF3F2;
@@ -625,7 +575,6 @@
     -fx-text-fill: #B9002B;
 }
 
-/* Pending badge */
 
 .pending-badge {
     -fx-background-color: #EAF3F2;

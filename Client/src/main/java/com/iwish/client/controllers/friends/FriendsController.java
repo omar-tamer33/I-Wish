@@ -4,9 +4,23 @@
  */
 package com.iwish.client.controllers.friends;
 
+import com.iwish.client.App;
+import com.iwish.client.services.FriendService;
+import com.iwish.shared.dto.FriendDTO;
+import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
+import javafx.concurrent.Task;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 
 /**
  * FXML Controller class
@@ -14,13 +28,77 @@ import javafx.fxml.Initializable;
  * @author OMAR
  */
 public class FriendsController implements Initializable {
+    @FXML
+    private VBox friendsContainer;
 
-    /**
-     * Initializes the controller class.
-     */
+    @FXML
+    private Label friendsCountLabel;
+
+    @FXML
+    private TextField searchField;
+
+    private FriendService friendService;
+
+    private List<FriendDTO> friends = new ArrayList<>();
+    
+    private void addFriendCard(FriendDTO friend) throws IOException{
+    
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/components/FriendCard.fxml"));
+        Parent card = loader.load();
+        
+        FriendCardController controller = loader.getController();
+        
+        controller.setData(friend);
+        friendsContainer.getChildren().add(card);
+    }
+    
+    private void displayFriends(List<FriendDTO> friends) throws IOException{
+        friendsContainer.getChildren().clear();
+        friendsCountLabel.setText("Friends (" + friends.size() + ")");
+        for (FriendDTO friend : friends) {
+            addFriendCard(friend);
+        }
+    }
+    
+    private void loadFriends(){
+        Task<List<FriendDTO>> task = new Task<>() {
+            @Override
+            protected List<FriendDTO> call() throws Exception {
+                return friendService.getFriends();
+            }
+        };
+        
+        task.setOnSucceeded(event -> {
+            friends = task.getValue();
+            
+            try{
+                displayFriends(friends);
+            } catch (IOException ex){
+                ex.printStackTrace();
+            }
+        });
+        
+        task.setOnFailed(event -> {
+            task.getException().printStackTrace();
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Connection Error");
+            alert.setHeaderText("Unable to load friends");
+            alert.setContentText("Please try again");
+            
+            alert.showAndWait();
+        });
+        
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+        
+    }
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        friendService = new FriendService(App.getConnection());
+        loadFriends();
     }    
     
 }

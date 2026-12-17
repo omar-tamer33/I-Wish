@@ -13,7 +13,7 @@ package handlers.notifications;
 import dao.NotifFriendRequestDAO;
 import dao.NotificationDAO;
 import dao.NotifUserDAO;
-import database.DBConnection;
+import database.DatabaseConnection;
 import dto.requests.NotificationRequest;
 import dto.response.NotificationResponse;
 import java.sql.Connection;
@@ -22,7 +22,7 @@ public class NotificationHandler {
 
     public static NotificationResponse handle(NotificationRequest request) {
         NotificationResponse response = new NotificationResponse();
-        try (Connection con = DBConnection.getConnection()) {
+        try (Connection con = DatabaseConnection.getConnection()) {
             int userId = request.getUserId();
 
             switch (request.getAction()) {

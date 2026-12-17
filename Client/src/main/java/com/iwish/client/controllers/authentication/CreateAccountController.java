@@ -11,6 +11,14 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import com.iwish.client.App;
+import network.ClientNetwork;
+import dto.requests.RegisterRequest;
+import dto.response.RegisterResponse;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ToggleButton;
+import java.io.IOException;
+
 public class CreateAccountController implements Initializable {
 
     @FXML
@@ -65,6 +73,11 @@ public class CreateAccountController implements Initializable {
         eyeHideImage = new Image(hideIconUrl.toExternalForm());
         passwordEyeIcon.setImage(eyeShowImage);
     }
+    
+    @FXML
+private void handleBackToSignIn() throws IOException {
+    App.setRoot("/views/authentication/SignIn.fxml");
+}
 
     @FXML
     private void togglePasswordVisibility() {
@@ -95,32 +108,102 @@ public class CreateAccountController implements Initializable {
         }
     }
 
-    @FXML
-    private void handleRegister() {
-        String fullName = fullNameField.getText().trim();
-        String email = emailField.getText().trim();
+    
+@FXML
+private void handleRegister() {
 
-        String password = visiblePasswordField.isVisible()
-                ? visiblePasswordField.getText()
-                : passwordField.getText();
+    String fullName = fullNameField.getText().trim();
+    String email = emailField.getText().trim();
 
-        if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            System.out.println(
-                    "Full name, email, and password are required."
-            );
-            return;
+    String password = visiblePasswordField.isVisible()
+            ? visiblePasswordField.getText()
+            : passwordField.getText();
+
+    if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
+        new Alert(Alert.AlertType.WARNING,
+                "Please fill in all required fields.").showAndWait();
+        return;
+    }
+
+    if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        new Alert(Alert.AlertType.ERROR,
+                "Please enter a valid email address.").showAndWait();
+        return;
+    }
+
+    if (monthCombo.getValue() == null || dayCombo.getValue() == null) {
+        new Alert(Alert.AlertType.WARNING,
+                "Please select your birthday month and day.").showAndWait();
+        return;
+    }
+
+    if (avatarGroup.getSelectedToggle() == null) {
+        new Alert(Alert.AlertType.WARNING,
+                "Please choose an avatar.").showAndWait();
+        return;
+    }
+
+    ToggleButton selectedAvatar =
+            (ToggleButton) avatarGroup.getSelectedToggle();
+
+    String avatarId = (String) selectedAvatar.getUserData();
+
+    if (avatarId == null || avatarId.trim().isEmpty()) {
+        new Alert(Alert.AlertType.ERROR,
+                "Invalid avatar selection.").showAndWait();
+        return;
+    }
+
+    String birthdayMonth = monthCombo.getValue();
+    int birthdayDay = dayCombo.getValue();
+
+    RegisterRequest request = new RegisterRequest(
+            fullName,
+            email,
+            password,
+            birthdayMonth,
+            birthdayDay,
+            avatarId
+    );
+
+    RegisterResponse response;
+
+    try {
+        ClientNetwork clientNetwork = new ClientNetwork();
+
+        response = clientNetwork.register(request);
+
+    } catch (IOException e) {
+
+        new Alert(Alert.AlertType.ERROR,
+                "Cannot connect to server. Please make sure the server is running.")
+                .showAndWait();
+
+        return;
+    }
+
+    Alert alert = new Alert(
+            response.isSuccess()
+                    ? Alert.AlertType.INFORMATION
+                    : Alert.AlertType.ERROR
+    );
+
+    alert.setTitle(response.isSuccess()
+            ? "Registration Successful"
+            : "Registration Failed");
+
+    alert.setHeaderText(null);
+    alert.setContentText(response.getMessage());
+    alert.showAndWait();
+
+    if (response.isSuccess()) {
+        try {
+            App.setRoot("/views/authentication/SignIn.fxml");
+        } catch (IOException e) {
+            new Alert(Alert.AlertType.ERROR,
+                    "Could not open Sign In screen.").showAndWait();
         }
-
-        if (avatarGroup.getSelectedToggle() == null) {
-            System.out.println("Please choose an avatar.");
-            return;
-        }
-
-       if (monthCombo.getValue() == null || dayCombo.getValue() == null) {
-    System.out.println("Please select your birthday month and day.");
-    return;
+    }
 }
 
-System.out.println("Create-account form is filled.");
-    }
 }
