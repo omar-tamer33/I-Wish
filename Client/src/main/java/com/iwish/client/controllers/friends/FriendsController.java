@@ -10,7 +10,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -59,6 +61,44 @@ public class FriendsController implements Initializable {
         }
     }
     
+    
+private void filterFriends(String searchText) {
+
+    String searchValue = "";
+
+    if (searchText != null) {
+        searchValue = searchText.trim().toLowerCase();
+    }
+
+    final String query = searchValue;
+
+    List<FriendDTO> filteredFriends = friends.stream()
+            .filter(friend -> {
+
+                String fullName = friend.getFullName();
+
+                if (fullName == null) {
+                    return false;
+                }
+
+                fullName = fullName.toLowerCase();
+
+                if (fullName.contains(query)) {
+                    return true;
+                }
+
+                return false;
+            })
+            .collect(Collectors.toList());
+
+    try {
+        displayFriends(filteredFriends);
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
+}
+
+    
     private void loadFriends(){
         Task<List<FriendDTO>> task = new Task<>() {
             @Override
@@ -70,11 +110,7 @@ public class FriendsController implements Initializable {
         task.setOnSucceeded(event -> {
             friends = task.getValue();
             
-            try{
-                displayFriends(friends);
-            } catch (IOException ex){
-                ex.printStackTrace();
-            }
+            filterFriends(searchField.getText());
         });
         
         task.setOnFailed(event -> {
@@ -97,6 +133,11 @@ public class FriendsController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         friendService = new FriendService();
+        
+        searchField.textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    filterFriends(newValue);
+                });
         loadFriends();
     }    
     
