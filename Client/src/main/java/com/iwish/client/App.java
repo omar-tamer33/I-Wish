@@ -8,17 +8,11 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.nio.channels.ConnectionPendingException;
-
 
 public class App extends Application {
 
     private static Scene scene;
-    private static final ServerConnection connection = new ServerConnection();
     
-    public static ServerConnection getConnection() {
-        return connection;
-    }
     
     @Override
     public void start(Stage stage) throws IOException {
@@ -27,14 +21,10 @@ public class App extends Application {
         stage.show();
     }
     
-    @Override
-    public void init() throws IOException {
-        connection.connect();
-    }
     
     @Override
     public void stop() throws  IOException {
-        connection.disconnect();
+        ServerConnection.close();
     }
 
    public static void setRoot(String fxml) throws IOException {

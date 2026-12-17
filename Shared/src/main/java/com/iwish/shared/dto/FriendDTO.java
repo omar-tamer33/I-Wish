@@ -4,13 +4,15 @@
  */
 package com.iwish.shared.dto;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
  *
  * @author OMAR
  */
-public class FriendDTO {
+public class FriendDTO implements Serializable{
+    private static final long serialVersionUID = 1L;
     private int id;
     private String fullName;
     private String email;

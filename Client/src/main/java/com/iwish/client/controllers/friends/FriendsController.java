@@ -4,7 +4,6 @@
  */
 package com.iwish.client.controllers.friends;
 
-import com.iwish.client.App;
 import com.iwish.client.services.FriendService;
 import com.iwish.shared.dto.FriendDTO;
 import java.io.IOException;
@@ -97,7 +96,7 @@ public class FriendsController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        friendService = new FriendService(App.getConnection());
+        friendService = new FriendService();
         loadFriends();
     }    
     
