@@ -8,14 +8,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.media.MediaView?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="410.0" prefWidth="609.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="410.0" prefWidth="609.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.notifications.GiftVideoController">
    <children>
       <HBox prefHeight="0.0" prefWidth="501.0">
          <children>
             <Label fx:id="giftContributers" prefHeight="35.0" prefWidth="154.0" styleClass="birthday-count" text="From maya &amp; ali" textFill="#087f35" />
             <Region prefHeight="40.0" prefWidth="425.0" />
-            <Button mnemonicParsing="false" scaleX="0.7" scaleY="0.7" styleClass="icon-button" text="X" textFill="#063c26" />
+            <Button mnemonicParsing="false" onAction="#onClose" scaleX="0.7" scaleY="0.7" styleClass="icon-button" text="X" textFill="#063c26" />
          </children>
       </HBox>
       <HBox prefHeight="26.0" prefWidth="501.0">
@@ -29,6 +28,6 @@
             <MediaView fx:id="GiftVideo" fitHeight="200.0" fitWidth="450.0" />
          </children>
       </StackPane>
-      <Button mnemonicParsing="false" text="close" translateX="490.0" />
+      <Button mnemonicParsing="false" onAction="#onClose" text="close" translateX="490.0" />
    </children>
 </VBox>
