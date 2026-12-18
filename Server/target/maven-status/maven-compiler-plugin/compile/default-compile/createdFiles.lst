@@ -1,6 +1,0 @@
-com\iwish\server\PrimaryController.class
-module-info.class
-com\iwish\server\App.class
-dao\CatalogDao.class
-database\DatabaseConnection.class
-com\iwish\server\SecondaryController.class

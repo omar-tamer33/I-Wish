@@ -9,15 +9,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-
-<HBox fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="196.0" prefWidth="788.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<HBox fillHeight="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="196.0" prefWidth="788.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.notifications.NotifMyGiftCompletedController">
    <children>
       <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="155.0" prefWidth="175.0" styleClass="product-image">
          <children>
             <ImageView fx:id="myCompletedGiftImage" fitHeight="145.0" fitWidth="166.0" pickOnBounds="true" preserveRatio="true" styleClass="product-image">
-               <image>
-                  <Image url="@../../../../../../../../../../../76bd7bc2876ec2e8f124b141f341d071ac7e5777.jpg" />
-               </image>
+               
             </ImageView>
          </children>
       </StackPane>
