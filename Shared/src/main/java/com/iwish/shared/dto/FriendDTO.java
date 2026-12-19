@@ -1,3 +1,4 @@
+
 package com.iwish.shared.dto;
 
 import java.io.Serializable;

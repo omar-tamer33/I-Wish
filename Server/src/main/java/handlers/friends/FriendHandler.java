@@ -5,7 +5,9 @@
 package handlers.friends;
 
 import com.iwish.shared.dto.FriendDTO;
-import java.io.PrintStream;
+import dto.response.FriendResponse;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.sql.SQLException;
 import java.util.List;
 import services.FriendService;
@@ -16,22 +18,29 @@ import services.FriendService;
  */
 public class FriendHandler {
     private final FriendService friendService = new FriendService();
-    
-    public void handleGetFriends(int userId, PrintStream ps){
+
+    public void handleGetFriends(int userId, ObjectOutputStream out)
+            throws IOException {
+
+        FriendResponse response = new FriendResponse();
+
         try {
             List<FriendDTO> friends = friendService.getFriends(userId);
-            ps.println("SUCCESS");
-            ps.println(friends.size());
-            for (FriendDTO friend : friends) {
-                  ps.println(friend.getId());
-                  ps.println(friend.getFullName());
-                  ps.println(friend.getEmail());
-                  ps.println(friend.getAvatarUrl());
-                  ps.println(friend.getBirthDate());
-            }
+
+            response.setSuccess(true);
+            response.setMessage("Friends loaded successfully");
+            response.setFriends(friends);
+
         } catch (SQLException ex) {
-            ps.println("ERROR");
-            System.getLogger(FriendHandler.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+
+            response.setSuccess(false);
+            response.setMessage("Failed to retrieve friends");
+
+            System.getLogger(FriendHandler.class.getName())
+                    .log(System.Logger.Level.ERROR, "Could not retrieve friends", ex);
         }
+
+        out.writeObject(response);
+        out.flush();
     }
 }

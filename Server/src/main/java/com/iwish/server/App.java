@@ -1,3 +1,4 @@
+
 package com.iwish.server;
 
 import database.DatabaseInitializer;
@@ -29,24 +30,14 @@ public class App extends Application {
         String testEmail = "auth-demo@example.com";
 
         if (userDAO.findPasswordHashByEmail(testEmail) == null) {
-
             String hash = PasswordHasher.hashPassword("Test@12345");
-
             userDAO.insertUser(testEmail, hash);
         }
 
         // Start the main server
-        Thread networkThread = new Thread(() -> {
-
-            try {
-                Server.main(new String[0]);
-
-            } catch (Exception e) {
-                System.err.println(
-                        "Failed to start server: " + e.getMessage()
-                );
-            }
-        });
+        Thread networkThread = new Thread(
+                () -> new Server().start()
+        );
 
         networkThread.setName("iWish-Network");
         networkThread.setDaemon(true);
@@ -63,10 +54,8 @@ public class App extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-
         FXMLLoader fxmlLoader =
                 new FXMLLoader(App.class.getResource(fxml + ".fxml"));
-
         return fxmlLoader.load();
     }
 

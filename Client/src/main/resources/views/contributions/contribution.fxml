@@ -8,24 +8,20 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onDragDetected="#OnConfirmContribution" prefHeight="499.0" prefWidth="622.0" spacing="10.0" styleClass="glass-panel" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="499.0" prefWidth="622.0" spacing="10.0" styleClass="glass-panel" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.contributions.ContributionController">
    <children>
       <HBox prefHeight="115.0" prefWidth="554.0" spacing="10.0">
          <children>
             <StackPane prefHeight="92.0" prefWidth="154.0" styleClass="product-image">
                <children>
                   <ImageView fx:id="contributeProductImage" fitHeight="57.0" fitWidth="68.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../../../../../76bd7bc2876ec2e8f124b141f341d071ac7e5777.jpg" />
-                     </image>
+                     
                   </ImageView>
                </children>
             </StackPane>
@@ -78,7 +74,7 @@
             <Label styleClass="field-label" text="Optional gift video (shown when fully funded)" />
             <HBox prefHeight="78.0" prefWidth="544.0" spacing="40.0">
                <children>
-                  <RadioButton mnemonicParsing="false" onAction="#OndefaultVideo" prefHeight="21.0" prefWidth="288.0" selected="true" text="Use default video" />
+                  <RadioButton fx:id="defaultVideoRadio" mnemonicParsing="false" onAction="#OndefaultVideo" prefHeight="21.0" prefWidth="288.0" selected="true" text="Use default video" />
                   <Hyperlink onAction="#OnUploadNewVideo" text="Upload local video">
                      <graphic>
                         <SVGPath content="M4.58366 10.9615H5.75032V8.09165L6.90033 9.24165L7.71827 8.41025L5.16699 5.85898L2.61572 8.41025L3.44712 9.22819L4.58366 8.09165V10.9615ZM1.26956 13C0.917855 13 0.618391 12.8764 0.37117 12.6292C0.123948 12.3819 0.000337839 12.0825 0.000337839 11.7308V1.26924C0.000337839 0.91753 0.123948 0.618065 0.37117 0.370844C0.618391 0.123623 0.917855 1.21593e-05 1.26956 1.21593e-05H6.58366L10.3336 3.74999V11.7308C10.3336 12.0825 10.21 12.3819 9.96282 12.6292C9.71559 12.8764 9.41613 13 9.06442 13H1.26956ZM6.00034 4.33332V1.16667H1.26956C1.24392 1.16667 1.22041 1.17735 1.19905 1.19872C1.17768 1.22009 1.16699 1.2436 1.16699 1.26924V11.7308C1.16699 11.7564 1.17768 11.7799 1.19905 11.8013C1.22041 11.8226 1.24392 11.8333 1.26956 11.8333H9.06442C9.09006 11.8333 9.11357 11.8226 9.13494 11.8013C9.15631 11.7799 9.16699 11.7564 9.16699 11.7308V4.33332H6.00034ZM1.16699 1.16667V1.16667V4.33332V4.33332V1.16667V4.33332V4.33332V11.7308C1.16699 11.7564 1.16699 11.7799 1.16699 11.8013C1.16699 11.8226 1.16699 11.8333 1.16699 11.8333V11.8333C1.16699 11.8333 1.16699 11.8226 1.16699 11.8013C1.16699 11.7799 1.16699 11.7564 1.16699 11.7308V1.26924C1.16699 1.2436 1.16699 1.22009 1.16699 1.19872C1.16699 1.17735 1.16699 1.16667 1.16699 1.16667Z" fill="#b9002b" styleClass="hyperlink" />
@@ -98,7 +94,7 @@
                </children>
             </VBox>
             <Button mnemonicParsing="false" onAction="#OnCancelButton" styleClass="secondary-button" text="cancel" />
-            <Button mnemonicParsing="false" onAction="#OnConfirmContribution" styleClass="primary-button" text="Confirm contribution" />
+            <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#OnConfirmContribution" styleClass="primary-button" text="Confirm contribution" />
          </children>
       </HBox>
    </children>

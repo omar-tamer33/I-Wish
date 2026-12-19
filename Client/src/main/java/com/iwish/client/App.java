@@ -2,6 +2,7 @@
 package com.iwish.client;
 
 import com.iwish.client.utils.Toast;
+import com.iwish.client.network.ServerConnection;
 import network.ClientNetwork;
 
 import javafx.application.Application;
@@ -34,7 +35,6 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-
         primaryStage = stage;
 
         scene = new Scene(
@@ -45,16 +45,19 @@ public class App extends Application {
         stage.show();
     }
 
+    @Override
+    public void stop() {
+        ServerConnection.close();
+    }
+
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 
     private static Parent loadFXML(String resourcePath)
             throws IOException {
-
         FXMLLoader fxmlLoader =
                 new FXMLLoader(App.class.getResource(resourcePath));
-
         return fxmlLoader.load();
     }
 

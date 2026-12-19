@@ -1,15 +1,18 @@
+
 package network;
 
 import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
-
-import dto.response.LoginResponse;
-import dto.response.RegisterResponse;
+import dto.requests.NotificationRequest;
+import dto.requests.ContributionRequest;
 
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
 import handlers.ProfileHandler;
+import handlers.friends.FriendHandler;
+import handlers.notifications.NotificationHandler;
+import handlers.contributions.ContributionHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -22,14 +25,10 @@ public class ClientHandler {
 
     private final Socket client;
 
-    private final LoginHandler loginHandler =
-            new LoginHandler();
-
-    private final RegisterHandler registerHandler =
-            new RegisterHandler();
-
-    private final ProfileHandler profileHandler =
-            new ProfileHandler();
+    private final LoginHandler loginHandler = new LoginHandler();
+    private final RegisterHandler registerHandler = new RegisterHandler();
+    private final ProfileHandler profileHandler = new ProfileHandler();
+    private final FriendHandler friendHandler = new FriendHandler();
 
     public ClientHandler(Socket client) {
         this.client = client;
@@ -45,10 +44,8 @@ public class ClientHandler {
 
             out.flush();
 
-            try (
-                ObjectInputStream in =
-                        new ObjectInputStream(socket.getInputStream())
-            ) {
+            try (ObjectInputStream in =
+                    new ObjectInputStream(socket.getInputStream())) {
 
                 while (true) {
 
@@ -56,10 +53,11 @@ public class ClientHandler {
 
                     try {
                         request = in.readObject();
-
                     } catch (EOFException e) {
                         break;
                     }
+
+                    System.out.println("Received from client: " + request);
 
                     Object response;
 
@@ -75,11 +73,42 @@ public class ClientHandler {
 
                         response = profileHandler.handleGetProfile(profileRequest);
 
+                    } else if (request instanceof NotificationRequest notificationRequest) {
+
+                        response = NotificationHandler.handle(notificationRequest);
+
+                    } else if (request instanceof ContributionRequest contributionRequest) {
+
+                        response = ContributionHandler.handle(contributionRequest);
+
+                    } else if (request instanceof String command) {
+
+                        if ("PING".equals(command)) {
+
+                            response = "PONG";
+
+                        } else if ("GET_FRIENDS".equals(command)) {
+
+                            int userId = 2;
+
+                            out.reset();
+                            friendHandler.handleGetFriends(userId, out);
+                            continue;
+
+                        } else {
+
+                            throw new IOException(
+                                    "Unsupported command: " + command
+                            );
+                        }
+
                     } else {
 
                         throw new IOException(
                                 "Unsupported request type: "
-                                + request.getClass().getName()
+                                + (request == null
+                                    ? "null"
+                                    : request.getClass().getName())
                         );
                     }
 
