@@ -12,6 +12,8 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 import dto.requests.NotificationRequest;
 import handlers.notifications.NotificationHandler;
+import dto.requests.ContributionRequest;
+import handlers.contributions.ContributionHandler;
 
 /**
  *
@@ -48,7 +50,15 @@ public class ClientHandler {
                     out.reset();
                     out.flush();
 
-                } else {
+                }
+                else if (message instanceof ContributionRequest) {
+
+                 out.writeObject(ContributionHandler.handle((ContributionRequest) message));
+                 out.reset();
+                 out.flush();
+
+                 }
+                else {
 
                     String command = (String) message;
 
