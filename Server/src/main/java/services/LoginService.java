@@ -1,4 +1,3 @@
-
 package services;
 
 import com.iwish.server.dao.UserDAO;
@@ -21,10 +20,14 @@ public class LoginService {
             request.getEmail().trim().isEmpty() ||
             request.getPassword().isEmpty()) {
 
-            return new LoginResponse(false, "Email and password are required.");
+            return new LoginResponse(
+                    false,
+                    "Email and password are required."
+            );
         }
 
         try {
+
             String email = request.getEmail().trim();
             String password = request.getPassword();
 
@@ -32,21 +35,43 @@ public class LoginService {
                     userDAO.findPasswordHashByEmail(email);
 
             if (storedHash == null) {
-                return new LoginResponse(false, "Invalid email or password.");
+                return new LoginResponse(
+                        false,
+                        "Invalid email or password."
+                );
             }
 
             boolean passwordMatches =
                     PasswordHasher.verifyPassword(password, storedHash);
 
             if (!passwordMatches) {
-                return new LoginResponse(false, "Invalid email or password.");
+                return new LoginResponse(
+                        false,
+                        "Invalid email or password."
+                );
             }
 
-            return new LoginResponse(true, "Login successful!");
+            int userId = userDAO.findUserIdByEmail(email);
+
+            if (userId == -1) {
+                return new LoginResponse(
+                        false,
+                        "Invalid email or password."
+                );
+            }
+
+            return new LoginResponse(
+                    true,
+                    "Login successful!",
+                    userId
+            );
 
         } catch (SQLException | GeneralSecurityException e) {
 
-            return new LoginResponse(false, "Login failed due to a server error.");
+            return new LoginResponse(
+                    false,
+                    "Login failed due to a server error."
+            );
         }
     }
 }

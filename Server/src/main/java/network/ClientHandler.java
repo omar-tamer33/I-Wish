@@ -1,28 +1,33 @@
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package network;
 
+import dto.requests.LoginRequest;
+import dto.requests.RegisterRequest;
+import dto.requests.ProfileRequest;
+import dto.requests.NotificationRequest;
+import dto.requests.ContributionRequest;
+
+import handlers.authentication.LoginHandler;
+import handlers.authentication.RegisterHandler;
+import handlers.ProfileHandler;
 import handlers.friends.FriendHandler;
+import handlers.notifications.NotificationHandler;
+import handlers.contributions.ContributionHandler;
+
 import java.io.EOFException;
+import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
-import dto.requests.NotificationRequest;
-import handlers.notifications.NotificationHandler;
-import dto.requests.ContributionRequest;
-import handlers.contributions.ContributionHandler;
-
-/**
- *
- * @author shima
- */
+import java.net.SocketException;
 
 public class ClientHandler {
 
     private final Socket client;
+
+    private final LoginHandler loginHandler = new LoginHandler();
+    private final RegisterHandler registerHandler = new RegisterHandler();
+    private final ProfileHandler profileHandler = new ProfileHandler();
     private final FriendHandler friendHandler = new FriendHandler();
 
     public ClientHandler(Socket client) {
@@ -31,60 +36,103 @@ public class ClientHandler {
 
     public void serve() {
 
-        try (client;
-             ObjectOutputStream out = new ObjectOutputStream(client.getOutputStream());
-             ObjectInputStream in = new ObjectInputStream(client.getInputStream())) {
+        try (
+            Socket socket = client;
+            ObjectOutputStream out =
+                    new ObjectOutputStream(socket.getOutputStream())
+        ) {
 
             out.flush();
 
-            while (true) {
-                Object message = in.readObject();
+            try (ObjectInputStream in =
+                    new ObjectInputStream(socket.getInputStream())) {
 
-                System.out.println("Received from client: " + message);
+                while (true) {
 
-                if (message instanceof NotificationRequest) {
+                    Object request;
 
-                    NotificationRequest request = (NotificationRequest) message;
-
-                    out.writeObject(NotificationHandler.handle(request));
-                    out.reset();
-                    out.flush();
-
-                }
-                else if (message instanceof ContributionRequest) {
-
-                 out.writeObject(ContributionHandler.handle((ContributionRequest) message));
-                 out.reset();
-                 out.flush();
-
-                 }
-                else {
-
-                    String command = (String) message;
-
-                    if ("PING".equals(message)) {
-                        out.writeObject("PONG");
-                        out.flush();
+                    try {
+                        request = in.readObject();
+                    } catch (EOFException e) {
+                        break;
                     }
 
-                    switch (command) {
-                        case "GET_FRIENDS":
+                    System.out.println("Received from client: " + request);
+
+                    Object response;
+
+                    if (request instanceof LoginRequest loginRequest) {
+
+                        response = loginHandler.handleLogin(loginRequest);
+
+                    } else if (request instanceof RegisterRequest registerRequest) {
+
+                        response = registerHandler.handleRegister(registerRequest);
+
+                    } else if (request instanceof ProfileRequest profileRequest) {
+
+                        response = profileHandler.handleGetProfile(profileRequest);
+
+                    } else if (request instanceof NotificationRequest notificationRequest) {
+
+                        response = NotificationHandler.handle(notificationRequest);
+
+                    } else if (request instanceof ContributionRequest contributionRequest) {
+
+                        response = ContributionHandler.handle(contributionRequest);
+
+                    } else if (request instanceof String command) {
+
+                        if ("PING".equals(command)) {
+
+                            response = "PONG";
+
+                        } else if ("GET_FRIENDS".equals(command)) {
+
                             int userId = 2;
-                            friendHandler.handleGetFriends(userId, out);
-                            break;
 
-                        default:
-                            throw new AssertionError();
-                           
+                            out.reset();
+                            friendHandler.handleGetFriends(userId, out);
+                            continue;
+
+                        } else {
+
+                            throw new IOException(
+                                    "Unsupported command: " + command
+                            );
+                        }
+
+                    } else {
+
+                        throw new IOException(
+                                "Unsupported request type: "
+                                + (request == null
+                                    ? "null"
+                                    : request.getClass().getName())
+                        );
                     }
+
+                    out.reset();
+                    out.writeObject(response);
+                    out.flush();
                 }
             }
 
-        } catch (EOFException | java.net.SocketException e) {
-            System.out.println("Client disconnected");
+        } catch (SocketException e) {
 
-        } catch (Exception e) {
-            e.printStackTrace();
+            System.out.println("Client disconnected.");
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println(
+                    "Unknown request object: " + e.getMessage()
+            );
+
+        } catch (IOException e) {
+
+            System.out.println(
+                    "Client communication error: " + e.getMessage()
+            );
         }
     }
 }
