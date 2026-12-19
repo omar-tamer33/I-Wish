@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.iwish.client.controllers.profile.ProfileController"
+    style="-fx-background-color: transparent;">
+
+    <children>
+        <VBox alignment="TOP_CENTER" spacing="24"
+              style="-fx-padding: 32 40 32 40;">
+
+            <VBox alignment="CENTER_LEFT" spacing="8"
+                  maxWidth="850">
+
+                <Label text="My Profile"
+                       style="-fx-text-fill: #174D3B;
+                              -fx-font-size: 30px;
+                              -fx-font-weight: bold;"/>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="26"
+                  maxWidth="850"
+                  style="-fx-background-color: rgba(255,255,255,0.96);
+                         -fx-background-radius: 24;
+                         -fx-padding: 28;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0, 0, 5);">
+
+                <StackPane minWidth="130" prefWidth="130"
+                           minHeight="130" prefHeight="130"
+                           style="-fx-background-color: #EAF2EB;
+                                  -fx-background-radius: 100;">
+
+                    <ImageView fx:id="avatarImage"
+                               fitWidth="116"
+                               fitHeight="116"
+                               preserveRatio="true"
+                               smooth="true"/>
+                </StackPane>
+
+                <VBox alignment="CENTER_LEFT" spacing="12">
+
+                    <Label fx:id="fullNameLabel"
+                           text="Loading..."
+                           style="-fx-text-fill: #174D3B;
+                                  -fx-font-size: 25px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label fx:id="emailLabel"
+                           text=""
+                           style="-fx-text-fill: #718078;
+                                  -fx-font-size: 15px;"/>
+                </VBox>
+            </HBox>
+
+            <VBox maxWidth="850" spacing="22"
+                  style="-fx-background-color: rgba(255,255,255,0.96);
+                         -fx-background-radius: 24;
+                         -fx-padding: 28;">
+
+                <Label text="Personal Information"
+                       style="-fx-text-fill: #174D3B;
+                              -fx-font-size: 20px;
+                              -fx-font-weight: bold;"/>
+
+                <VBox spacing="8">
+                    <Label text="Birthday"
+                           style="-fx-text-fill: #8A978E;
+                                  -fx-font-size: 13px;"/>
+
+                    <Label fx:id="birthdayLabel"
+                           text="Loading..."
+                           style="-fx-text-fill: #274C3D;
+                                  -fx-font-size: 17px;"/>
+                </VBox>
+
+            </VBox>
+        </VBox>
+    </children>
+</StackPane>

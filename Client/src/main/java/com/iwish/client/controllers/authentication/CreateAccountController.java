@@ -15,7 +15,6 @@ import com.iwish.client.App;
 import network.ClientNetwork;
 import dto.requests.RegisterRequest;
 import dto.response.RegisterResponse;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ToggleButton;
 import java.io.IOException;
 
@@ -109,6 +108,7 @@ private void handleBackToSignIn() throws IOException {
     }
 
     
+
 @FXML
 private void handleRegister() {
 
@@ -120,26 +120,22 @@ private void handleRegister() {
             : passwordField.getText();
 
     if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
-        new Alert(Alert.AlertType.WARNING,
-                "Please fill in all required fields.").showAndWait();
+        App.showToast("Please fill in all required fields.", false);
         return;
     }
 
     if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
-        new Alert(Alert.AlertType.ERROR,
-                "Please enter a valid email address.").showAndWait();
+        App.showToast("Please enter a valid email address.", false);
         return;
     }
 
     if (monthCombo.getValue() == null || dayCombo.getValue() == null) {
-        new Alert(Alert.AlertType.WARNING,
-                "Please select your birthday month and day.").showAndWait();
+        App.showToast("Please select your birthday.", false);
         return;
     }
 
     if (avatarGroup.getSelectedToggle() == null) {
-        new Alert(Alert.AlertType.WARNING,
-                "Please choose an avatar.").showAndWait();
+        App.showToast("Please choose an avatar.", false);
         return;
     }
 
@@ -148,61 +144,49 @@ private void handleRegister() {
 
     String avatarId = (String) selectedAvatar.getUserData();
 
-    if (avatarId == null || avatarId.trim().isEmpty()) {
-        new Alert(Alert.AlertType.ERROR,
-                "Invalid avatar selection.").showAndWait();
+    if (avatarId == null || avatarId.isBlank()) {
+        App.showToast("Invalid avatar selection.", false);
         return;
     }
-
-    String birthdayMonth = monthCombo.getValue();
-    int birthdayDay = dayCombo.getValue();
 
     RegisterRequest request = new RegisterRequest(
             fullName,
             email,
             password,
-            birthdayMonth,
-            birthdayDay,
+            monthCombo.getValue(),
+            dayCombo.getValue(),
             avatarId
     );
 
-    RegisterResponse response;
-
     try {
+
         ClientNetwork clientNetwork = new ClientNetwork();
 
-        response = clientNetwork.register(request);
+        RegisterResponse response =
+                clientNetwork.register(request);
+
+        if (response == null || !response.isSuccess()) {
+
+            App.showToast(
+                    response == null
+                            ? "Registration failed."
+                            : response.getMessage(),
+                    false
+            );
+
+            return;
+        }
+
+        App.setRoot("/views/authentication/SignIn.fxml");
+
+        App.showToast("Account created successfully!", true);
 
     } catch (IOException e) {
 
-        new Alert(Alert.AlertType.ERROR,
-                "Cannot connect to server. Please make sure the server is running.")
-                .showAndWait();
-
-        return;
-    }
-
-    Alert alert = new Alert(
-            response.isSuccess()
-                    ? Alert.AlertType.INFORMATION
-                    : Alert.AlertType.ERROR
-    );
-
-    alert.setTitle(response.isSuccess()
-            ? "Registration Successful"
-            : "Registration Failed");
-
-    alert.setHeaderText(null);
-    alert.setContentText(response.getMessage());
-    alert.showAndWait();
-
-    if (response.isSuccess()) {
-        try {
-            App.setRoot("/views/authentication/SignIn.fxml");
-        } catch (IOException e) {
-            new Alert(Alert.AlertType.ERROR,
-                    "Could not open Sign In screen.").showAndWait();
-        }
+        App.showToast(
+                "Cannot connect to server.",
+                false
+        );
     }
 }
 

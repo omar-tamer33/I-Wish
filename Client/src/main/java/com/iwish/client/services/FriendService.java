@@ -6,9 +6,8 @@ package com.iwish.client.services;
 
 import com.iwish.client.network.ServerConnection;
 import com.iwish.shared.dto.FriendDTO;
+import dto.response.FriendResponse;
 import java.io.IOException;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -17,44 +16,22 @@ import java.util.List;
  */
 public class FriendService {
     
-    private final ServerConnection connection;
     
-    public FriendService(ServerConnection connection){
-        this.connection = connection;
+    public FriendService(){
     }
     
-    public List<FriendDTO> getFriends() throws IOException {
-    
-        List<FriendDTO> friends = new ArrayList<>();
-        
-        connection.sendMessage("GET_FRIENDS");
-        
-        String status = connection.receiveMessage();
-        System.out.println("Server response: [" + status + "]");
-        
-        if (!"SUCCESS".equals(status)) {
-            throw new IOException("Failed to retrive friends");
-            
+    public List<FriendDTO> getFriends() throws IOException, ClassNotFoundException {
+        Object received = ServerConnection.send("GET_FRIENDS");
+        if (!(received instanceof FriendResponse)) {
+            throw new IOException("Invalid response from server");
         }
         
-        int count = Integer.parseInt(connection.receiveMessage());
+        FriendResponse response = (FriendResponse) received;
         
-        for (int i = 0; i < count; i++) {
-            FriendDTO friend = new FriendDTO();
-            
-            friend.setId(Integer.parseInt(connection.receiveMessage()));
-            friend.setFullName(connection.receiveMessage());
-            friend.setEmail(connection.receiveMessage());
-            String avatar = connection.receiveMessage();
-            if ("null".equals(avatar)) {
-                friend.setAvatarUrl(null);
-            }else{
-                friend.setAvatarUrl(avatar);
-            }
-            friend.setBirthDate(LocalDate.parse(connection.receiveMessage()));
-            friends.add(friend);
+        if (!response.isSuccess()) {
+            throw new IOException(response.getMessage());
         }
-        return friends;
+        return response.getFriends();
     }
     
 }
