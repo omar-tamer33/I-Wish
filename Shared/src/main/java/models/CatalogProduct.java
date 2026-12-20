@@ -19,7 +19,7 @@ public class CatalogProduct implements Serializable{
     private String name;
     private String category;
     private String description;
-    private double current_price;
+    private Double current_price;
     private String currency;
     private String imageUrl;
     private String productUrl;
@@ -30,7 +30,7 @@ public class CatalogProduct implements Serializable{
 
     public CatalogProduct(long id, String provider, String externalId,
             String name, String category, String description,
-            double current_price, String currency, String imageUrl,
+            Double current_price, String currency, String imageUrl,
             String productUrl, LocalDateTime lastSyncedAt) {
         this.id = id;
         this.provider = provider;
@@ -93,11 +93,11 @@ public class CatalogProduct implements Serializable{
         this.description = description;
     }
 
-    public double getCurrent_price() {
+    public Double getCurrent_price() {
         return current_price;
     }
 
-    public void setCurrent_price(double current_price) {
+    public void setCurrent_price(Double current_price) {
         this.current_price = current_price;
     }
 

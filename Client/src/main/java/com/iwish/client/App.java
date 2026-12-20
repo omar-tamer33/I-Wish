@@ -16,7 +16,7 @@ public class App extends Application {
     
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("/views/notifications/notifications.fxml"));
+        scene = new Scene(loadFXML("/fxml/MainLayout.fxml"));
         stage.setScene(scene);
         stage.show();
     }

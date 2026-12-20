@@ -5,12 +5,14 @@
  */
 package network;
 
+import dto.requests.CatalogRequest;
 import handlers.friends.FriendHandler;
 import java.io.EOFException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import dto.requests.NotificationRequest;
+import handlers.catalog.CatalogHandler;
 import handlers.notifications.NotificationHandler;
 
 /**
@@ -22,6 +24,7 @@ public class ClientHandler {
 
     private final Socket client;
     private final FriendHandler friendHandler = new FriendHandler();
+    private final CatalogHandler catalogHandler = new CatalogHandler();
 
     public ClientHandler(Socket client) {
         this.client = client;
@@ -47,7 +50,11 @@ public class ClientHandler {
                     out.writeObject(NotificationHandler.handle(request));
                     out.reset();
                     out.flush();
-
+                
+                }else if(message instanceof CatalogRequest catalogRequest){
+                    out.writeObject(catalogHandler.handle(catalogRequest));
+                    out.reset();
+                    out.flush();
                 } else {
 
                     String command = (String) message;

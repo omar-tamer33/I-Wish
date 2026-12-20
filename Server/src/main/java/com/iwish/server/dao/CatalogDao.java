@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package dao;
+package com.iwish.server.dao;
 
 import database.DatabaseConnection;
 import java.sql.Connection;
@@ -61,8 +61,8 @@ public class CatalogDao {
         p.setName(rs.getString("name"));
         p.setCategory(rs.getString("category"));
         p.setDescription(rs.getString("description"));
-        double price = rs.getDouble("current_price");
-        p.setCurrent_price(rs.wasNull() ? null : price);
+        Double price = rs.getObject("current_price", Double.class);
+        p.setCurrent_price(price);
         p.setCurrency(rs.getString("currency"));
         p.setImageUrl(rs.getString("image_url"));
         p.setProductUrl(rs.getString("product_url"));

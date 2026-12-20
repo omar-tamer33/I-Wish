@@ -1,0 +1,37 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.iwish.client.services;
+
+import dto.requests.ListRequest;
+import dto.response.ListResponse;
+import java.io.IOException;
+import network.ServerClient;
+
+/**
+ *
+ * @author Hany
+ */
+public class ListService {
+    private static final int OWNER_ID = 1;
+    
+    private ListResponse send(ListRequest request)
+            throws IOException, ClassNotFoundException {
+        return (ListResponse) ServerClient.send(request);
+    }
+    
+    public ListResponse getLists() throws IOException, ClassNotFoundException {
+        return send(ListRequest.get(OWNER_ID));
+    }
+    public ListResponse createList(String name) throws IOException, ClassNotFoundException {
+        return send(ListRequest.create(OWNER_ID, name));
+    }
+    public ListResponse renameList(long listId, String name)
+            throws IOException, ClassNotFoundException {
+        return send(ListRequest.rename(OWNER_ID, listId, name));
+    }
+    public ListResponse deleteList(long listId) throws IOException, ClassNotFoundException {
+        return send(ListRequest.delete(OWNER_ID, listId));
+    }
+}
