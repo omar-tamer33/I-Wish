@@ -75,4 +75,29 @@ public class FriendDAO {
 }
 return friends;
     }
+    
+    
+    public boolean removeFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        throw new IllegalArgumentException("Invalid user IDs");
+    }
+
+    String sql =
+            "DELETE FROM FRIEND_REQUESTS " +
+            "WHERE STATUS = 'accepted' " +
+            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
+            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
+
+    try (Connection con = DatabaseConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, userId);
+        ps.setInt(2, friendId);
+        ps.setInt(3, friendId);
+        ps.setInt(4, userId);
+
+        return ps.executeUpdate() > 0;
+    }
+}
 }

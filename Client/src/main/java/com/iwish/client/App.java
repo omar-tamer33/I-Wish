@@ -35,7 +35,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("/views/authentication/SignIn.fxml"));
+        scene = new Scene(loadFXML("/fxml/MainLayout.fxml"));
         primaryStage = stage;
 
 

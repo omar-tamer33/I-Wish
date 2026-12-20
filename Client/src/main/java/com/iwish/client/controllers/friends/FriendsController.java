@@ -4,6 +4,7 @@
  */
 package com.iwish.client.controllers.friends;
 
+import com.iwish.client.MainLayoutController;
 import com.iwish.client.services.FriendService;
 import com.iwish.shared.dto.FriendDTO;
 import com.iwish.shared.dto.IncomingFriendRequestDTO;
@@ -11,6 +12,9 @@ import com.iwish.shared.dto.OutgoingFriendRequestDTO;
 import dto.response.SendFriendRequestResponse;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -25,7 +29,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
 
 /**
  * FXML Controller class
@@ -60,6 +67,26 @@ public class FriendsController implements Initializable {
     @FXML
     private Label incomingCountLabel;
     
+    @FXML
+    private Label myBirthdayLabel;
+
+    @FXML
+    private Label nearestFriendLabel;
+
+    @FXML
+    private Label birthdayCountdownLabel;
+
+    @FXML
+    private Circle nearestAvatarCircle;
+
+    @FXML
+    private Button viewWishlistBtn;
+    
+    @FXML
+    private Button editBirthdayBtn;
+
+    private MainLayoutController mainLayoutController;
+    
     private FriendService friendService;
 
     private List<FriendDTO> friends = new ArrayList<>();
@@ -69,18 +96,13 @@ public class FriendsController implements Initializable {
 
     outgoingContainer.getChildren().clear();
 
-    outgoingCountLabel.setText(
-            "Outgoing pending (" + requests.size() + ")"
-    );
+    outgoingCountLabel.setText("Outgoing pending (" + requests.size() + ")");
 
     for (OutgoingFriendRequestDTO request : requests) {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(
-                            "/views/components/FriendRequest.fxml"
-                    )
-            );
+                    getClass().getResource("/views/components/FriendRequest.fxml"));
 
             Parent card = loader.load();
 
@@ -251,6 +273,7 @@ private void filterFriends(String searchText) {
         task.setOnSucceeded(event -> {
             friends = task.getValue();
             
+            updateNearestBirthday();
             filterFriends(searchField.getText());
         });
         
@@ -331,6 +354,86 @@ private void filterFriends(String searchText) {
     }
 }
     
+    private void updateNearestBirthday() {
+
+    LocalDate today = LocalDate.now();
+
+    FriendDTO nearestFriend = null;
+    LocalDate nearestDate = null;
+    long minimumDays = Long.MAX_VALUE;
+
+    for (FriendDTO friend : friends) {
+
+        if (friend.getBirthDate() == null) {
+            continue;
+        }
+
+        LocalDate birthday = friend.getBirthDate()
+                .withYear(today.getYear());
+
+        if (birthday.isBefore(today)) {
+            birthday = birthday.plusYears(1);
+        }
+
+        long days = ChronoUnit.DAYS.between(today, birthday);
+
+        if (days < minimumDays) {
+            minimumDays = days;
+            nearestFriend = friend;
+            nearestDate = birthday;
+        }
+    }
+
+    if (nearestFriend == null) {
+        nearestFriendLabel.setText("No upcoming birthdays");
+        birthdayCountdownLabel.setText(
+                "No friends with birthdays available.");
+        return;
+    }
+
+    nearestFriendLabel.setText(nearestFriend.getFullName());
+
+    String birthdayText = nearestDate.format(
+         DateTimeFormatter.ofPattern("MMMM d", Locale.ENGLISH));
+
+    if (minimumDays == 0) {
+        birthdayCountdownLabel.setText(
+                birthdayText + " • Birthday today!");
+    } else {
+        birthdayCountdownLabel.setText(
+                birthdayText + " • " + minimumDays + " days remaining");
+    }
+
+    String avatarUrl = nearestFriend.getAvatarUrl();
+
+    if (avatarUrl != null && !avatarUrl.trim().isEmpty()) {
+
+        try {
+            URL imageUrl;
+
+            if (avatarUrl.startsWith("/")) {
+                imageUrl = getClass().getResource(avatarUrl);
+            } else {
+                imageUrl = new URL(avatarUrl);
+            }
+
+            if (imageUrl != null) {
+                Image image = new Image(imageUrl.toExternalForm(), true);
+                nearestAvatarCircle.setFill(new ImagePattern(image));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+    
+    public void setMainLayoutController(
+        MainLayoutController mainLayoutController) {
+
+    this.mainLayoutController = mainLayoutController;
+}
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         friendService = new FriendService();
@@ -347,6 +450,18 @@ private void filterFriends(String searchText) {
                 loadOutgoingRequests();
         } 
         );
+        
+        editBirthdayBtn.setOnAction(event -> {
+
+        if (mainLayoutController != null) {
+
+        mainLayoutController.changeScreen(
+                "/views/profile/EditProfile.fxml"
+        );
+
+         } else {
+                System.err.println("MainLayoutController is not connected.");
+            }
+        });
     }    
-    
 }
