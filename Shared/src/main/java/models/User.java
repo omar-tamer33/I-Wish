@@ -1,6 +1,8 @@
+
 package models;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class User implements Serializable {
 
@@ -9,8 +11,7 @@ public class User implements Serializable {
     private int userId;
     private String fullName;
     private String email;
-    private String birthdayMonth;
-    private int birthdayDay;
+    private LocalDate birthDate;
     private String avatarId;
 
     public User() {
@@ -20,17 +21,16 @@ public class User implements Serializable {
             int userId,
             String fullName,
             String email,
-            String birthdayMonth,
-            int birthdayDay,
+            LocalDate birthDate,
             String avatarId) {
 
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
-        this.birthdayMonth = birthdayMonth;
-        this.birthdayDay = birthdayDay;
+        this.birthDate = birthDate;
         this.avatarId = avatarId;
     }
+
 
     public int getUserId() {
         return userId;
@@ -56,20 +56,12 @@ public class User implements Serializable {
         this.email = email;
     }
 
-    public String getBirthdayMonth() {
-        return birthdayMonth;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
-    public void setBirthdayMonth(String birthdayMonth) {
-        this.birthdayMonth = birthdayMonth;
-    }
-
-    public int getBirthdayDay() {
-        return birthdayDay;
-    }
-
-    public void setBirthdayDay(int birthdayDay) {
-        this.birthdayDay = birthdayDay;
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
     }
 
     public String getAvatarId() {
@@ -78,5 +70,17 @@ public class User implements Serializable {
 
     public void setAvatarId(String avatarId) {
         this.avatarId = avatarId;
+    }
+
+    //  old code that reads month and day
+
+    public String getBirthdayMonth() {
+        return birthDate == null ? null
+                : birthDate.getMonth().name();
+    }
+
+    public int getBirthdayDay() {
+        return birthDate == null ? 0
+                : birthDate.getDayOfMonth();
     }
 }

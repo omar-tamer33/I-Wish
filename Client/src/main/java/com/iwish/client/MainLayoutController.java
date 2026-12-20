@@ -16,7 +16,9 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
-
+import com.iwish.client.controllers.profile.ProfileController;
+import com.iwish.client.controllers.profile.EditProfileController;
+import javafx.scene.Parent;
 /**
  * FXML Controller class
  *
@@ -48,14 +50,42 @@ public class MainLayoutController implements Initializable {
        mediaPlayer.play();
    }
    
-   public void changeScreen(String path){
-      URL location = getClass().getResource(path);
-       try {
-           mainLayout.setCenter(FXMLLoader.load(location));
-       } catch (IOException ex) {
-           System.getLogger(MainLayoutController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-       }
-   }
+   public void changeScreen(String path) {
+
+    URL location = getClass().getResource(path);
+
+    if (location == null) {
+        System.err.println("Screen not found: " + path);
+        return;
+    }
+
+    try {
+
+        FXMLLoader loader = new FXMLLoader(location);
+
+        Parent screen = loader.load();
+
+        Object controller = loader.getController();
+
+        if (controller instanceof ProfileController) {
+
+            ((ProfileController) controller)
+                    .setMainLayoutController(this);
+
+        } else if (controller instanceof EditProfileController) {
+
+            ((EditProfileController) controller)
+                    .setMainLayoutController(this);
+        }
+
+        mainLayout.setCenter(screen);
+
+    } catch (IOException ex) {
+
+        System.getLogger(MainLayoutController.class.getName())
+                .log(System.Logger.Level.ERROR, (String) null, ex);
+    }
+}
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         

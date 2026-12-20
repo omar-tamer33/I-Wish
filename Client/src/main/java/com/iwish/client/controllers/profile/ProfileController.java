@@ -1,12 +1,14 @@
 
 package com.iwish.client.controllers.profile;
 
+import com.iwish.client.App;
 import com.iwish.client.utils.Session;
 
 import dto.response.ProfileResponse;
 import models.User;
 import network.ClientNetwork;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -17,6 +19,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import com.iwish.client.MainLayoutController;
 
 public class ProfileController implements Initializable {
 
@@ -37,6 +40,7 @@ public class ProfileController implements Initializable {
         loadProfile();
     }
 
+    // LOAD PROFILE
     private void loadProfile() {
 
         int userId = Session.getCurrentUserId();
@@ -66,11 +70,13 @@ public class ProfileController implements Initializable {
 
                 fullNameLabel.setText("Profile unavailable");
                 emailLabel.setText("");
+
                 birthdayLabel.setText(
                         response == null
                         ? "Unable to load profile."
                         : response.getMessage()
                 );
+
                 return;
             }
 
@@ -92,6 +98,7 @@ public class ProfileController implements Initializable {
         thread.start();
     }
 
+    // DISPLAY USER DATA
     private void displayUser(User user) {
 
         String fullName = user.getFullName();
@@ -123,6 +130,7 @@ public class ProfileController implements Initializable {
         loadAvatar(user.getAvatarId());
     }
 
+    // LOAD AVATAR
     private void loadAvatar(String avatarId) {
 
         String imagePath = getAvatarPath(avatarId);
@@ -145,6 +153,7 @@ public class ProfileController implements Initializable {
         );
     }
 
+    // GET AVATAR PATH
     private String getAvatarPath(String avatarId) {
 
         if (avatarId == null) {
@@ -175,4 +184,28 @@ public class ProfileController implements Initializable {
                 return null;
         }
     }
+
+    // OPEN EDIT PROFILE SCREEN
+    @FXML
+private void handleEditProfile() {
+
+    if (mainLayoutController == null) {
+        System.err.println("MainLayoutController is not available.");
+        return;
+    }
+
+    mainLayoutController.changeScreen(
+            "/views/profile/EditProfile.fxml"
+    );
+}
+
+    
+  private MainLayoutController mainLayoutController;
+
+public void setMainLayoutController(
+        MainLayoutController mainLayoutController) {
+
+    this.mainLayoutController = mainLayoutController;
+}
+
 }

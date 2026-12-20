@@ -8,8 +8,7 @@ import utils.PasswordHasher;
 
 import java.sql.SQLException;
 import java.security.GeneralSecurityException;
-import java.time.Month;
-import java.util.Locale;
+import java.time.LocalDate;
 
 public class RegisterService {
 
@@ -21,7 +20,7 @@ public class RegisterService {
             request.getFullName() == null ||
             request.getEmail() == null ||
             request.getPassword() == null ||
-            request.getBirthdayMonth() == null ||
+            request.getBirthDate() == null ||
             request.getAvatarId() == null) {
 
             return new RegisterResponse(
@@ -32,14 +31,12 @@ public class RegisterService {
         String fullName = request.getFullName().trim();
         String email = request.getEmail().trim();
         String password = request.getPassword();
-        String birthdayMonth = request.getBirthdayMonth().trim();
-        int birthdayDay = request.getBirthdayDay();
+        LocalDate birthDate = request.getBirthDate();
         String avatarId = request.getAvatarId().trim();
 
         if (fullName.isEmpty() ||
             email.isEmpty() ||
             password.isEmpty() ||
-            birthdayMonth.isEmpty() ||
             avatarId.isEmpty()) {
 
             return new RegisterResponse(
@@ -53,9 +50,9 @@ public class RegisterService {
             );
         }
 
-        if (!isValidBirthday(birthdayMonth, birthdayDay)) {
+        if (birthDate.isAfter(LocalDate.now())) {
             return new RegisterResponse(
-                    false, "Please enter a valid birthday."
+                    false, "Birthday cannot be in the future."
             );
         }
 
@@ -74,8 +71,7 @@ public class RegisterService {
                     fullName,
                     email,
                     passwordHash,
-                    birthdayMonth,
-                    birthdayDay,
+                    birthDate,
                     avatarId
             );
 
@@ -91,27 +87,11 @@ public class RegisterService {
 
         } catch (SQLException | GeneralSecurityException e) {
 
+            e.printStackTrace();
+
             return new RegisterResponse(
                     false, "Registration failed due to a server error."
             );
-        }
-    }
-
-    private boolean isValidBirthday(String monthName, int day) {
-
-        if (day < 1) {
-            return false;
-        }
-
-        try {
-            Month month = Month.valueOf(
-                    monthName.toUpperCase(Locale.ROOT)
-            );
-
-            return day <= month.length(true);
-
-        } catch (IllegalArgumentException e) {
-            return false;
         }
     }
 }
