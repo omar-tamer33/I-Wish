@@ -11,17 +11,14 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="188.0" prefWidth="708.0" styleClass="glass-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="188.0" prefWidth="708.0" styleClass="glass-card" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.contributions.ContSelectedGiftController">
    <children>
       <HBox prefHeight="100.0" prefWidth="306.0" spacing="10.0">
          <children>
             <StackPane prefHeight="86.0" prefWidth="113.0" styleClass="product-image">
                <children>
                   <ImageView fx:id="selectedProductImage" fitHeight="81.0" fitWidth="97.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../../../../../../../76bd7bc2876ec2e8f124b141f341d071ac7e5777.jpg" />
-                     </image>
+                     
                   </ImageView>
                </children>
             </StackPane>
