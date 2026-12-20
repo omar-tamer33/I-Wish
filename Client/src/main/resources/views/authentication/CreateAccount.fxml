@@ -68,7 +68,6 @@
                 <TextField fx:id="emailField"
                            promptText="Email address"/>
 
-                <!-- Date of birth -->
                 <Label styleClass="field-label" text="Date of birth"/>
 
                 <HBox prefWidth="200.0" spacing="8.0">

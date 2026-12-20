@@ -17,7 +17,6 @@
       style="-fx-background-color: #F3F7F3;
              -fx-padding: 32 40 32 40;">
 
-    <!-- HEADER -->
     <HBox alignment="CENTER_LEFT"
           spacing="10"
           maxWidth="850">
@@ -31,7 +30,6 @@
 
     </HBox>
 
-    <!-- EDIT FORM CARD -->
     <VBox alignment="TOP_LEFT"
           spacing="22"
           maxWidth="700"
@@ -45,7 +43,6 @@
                       -fx-font-size: 21px;
                       -fx-font-weight: bold;"/>
 
-        <!-- FULL NAME -->
         <VBox spacing="8">
 
             <Label text="Full Name"
@@ -61,7 +58,6 @@
 
         </VBox>
 
-        <!-- BIRTHDAY -->
         <VBox spacing="8">
 
             <Label text="Birthday"
@@ -75,7 +71,6 @@
 
         </VBox>
 
-        <!-- AVATAR -->
         <VBox spacing="8">
 
             <Label text="Avatar"
@@ -89,7 +84,6 @@
 
         </VBox>
 
-        <!-- BUTTONS -->
         <HBox alignment="CENTER_RIGHT"
               spacing="12">
 

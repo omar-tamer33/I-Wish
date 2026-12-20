@@ -44,7 +44,6 @@
 
             </HBox>
 
-            <!-- User Information Card -->
             <HBox alignment="CENTER_LEFT" spacing="26"
                   maxWidth="850"
                   style="-fx-background-color: rgba(255,255,255,0.96);
@@ -79,7 +78,6 @@
                 </VBox>
             </HBox>
 
-            <!-- Personal Information Card -->
             <VBox maxWidth="850" spacing="22"
                   style="-fx-background-color: #E3EEE5;
                          -fx-background-radius: 24;

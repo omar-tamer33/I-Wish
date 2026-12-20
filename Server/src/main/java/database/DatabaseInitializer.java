@@ -23,7 +23,6 @@ public class DatabaseInitializer {
 
         try (Connection connection = DatabaseConnection.getConnection()) {
 
-            // Create USERS if it does not exist.
             if (!tableExists(connection, "USERS")) {
 
                 try (Statement statement = connection.createStatement()) {
@@ -31,11 +30,9 @@ public class DatabaseInitializer {
                 }
             }
 
-            // Add optional columns if missing.
             addColumnIfMissing(connection, "FULL_NAME", "VARCHAR(100)");
             addColumnIfMissing(connection, "AVATAR_ID", "VARCHAR(100)");
 
-            // Check required columns.
             requireColumn(connection, "ID");
             requireColumn(connection, "EMAIL");
             requireColumn(connection, "PASSWORD_HASH");

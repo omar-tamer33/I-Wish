@@ -40,7 +40,6 @@ public class EditProfileController implements Initializable {
 
     private MainLayoutController mainLayoutController;
 
-    // Receive main layout reference
     public void setMainLayoutController(
             MainLayoutController mainLayoutController) {
 
@@ -55,7 +54,6 @@ public class EditProfileController implements Initializable {
         loadProfile();
     }
 
-    // CONFIGURE AVATAR LIST WITH IMAGES
     private void configureAvatarComboBox() {
 
         avatarComboBox.setItems(
@@ -69,12 +67,10 @@ public class EditProfileController implements Initializable {
                 )
         );
 
-        // Images inside dropdown list
         avatarComboBox.setCellFactory(
                 listView -> createAvatarCell()
         );
 
-        // Image of selected avatar
         avatarComboBox.setButtonCell(
                 createAvatarCell()
         );
@@ -145,7 +141,6 @@ private ListCell<String> createAvatarCell() {
     };
 }
 
-    // LOAD CURRENT USER PROFILE
     private void loadProfile() {
 
         int userId = Session.getCurrentUserId();
@@ -280,7 +275,6 @@ private void handleSave() {
     LocalDate birthDate = birthdayPicker.getValue();
     String avatarId = avatarComboBox.getValue();
 
-    // Validate full name
     if (fullName == null || fullName.isBlank()) {
         App.showToast("Please enter your full name.", false);
         return;
@@ -288,13 +282,11 @@ private void handleSave() {
 
     fullName = fullName.trim();
 
-    // Validate birthday
     if (birthDate == null) {
         App.showToast("Please select your birthday.", false);
         return;
     }
 
-    // Validate avatar
     if (avatarId == null || avatarId.isBlank()) {
         App.showToast("Please select an avatar.", false);
         return;
@@ -342,7 +334,6 @@ private void handleSave() {
                 true
         );
 
-        // Return to profile and reload updated data
         mainLayoutController.changeScreen(
                 "/views/profile/Profile.fxml"
         );

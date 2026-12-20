@@ -1,14 +1,12 @@
 
 package com.iwish.client.controllers.profile;
 
-import com.iwish.client.App;
 import com.iwish.client.utils.Session;
 
 import dto.response.ProfileResponse;
 import models.User;
 import network.ClientNetwork;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -40,7 +38,6 @@ public class ProfileController implements Initializable {
         loadProfile();
     }
 
-    // LOAD PROFILE
     private void loadProfile() {
 
         int userId = Session.getCurrentUserId();
@@ -98,7 +95,6 @@ public class ProfileController implements Initializable {
         thread.start();
     }
 
-    // DISPLAY USER DATA
     private void displayUser(User user) {
 
         String fullName = user.getFullName();
@@ -130,7 +126,6 @@ public class ProfileController implements Initializable {
         loadAvatar(user.getAvatarId());
     }
 
-    // LOAD AVATAR
     private void loadAvatar(String avatarId) {
 
         String imagePath = getAvatarPath(avatarId);
@@ -153,7 +148,6 @@ public class ProfileController implements Initializable {
         );
     }
 
-    // GET AVATAR PATH
     private String getAvatarPath(String avatarId) {
 
         if (avatarId == null) {
@@ -185,7 +179,6 @@ public class ProfileController implements Initializable {
         }
     }
 
-    // OPEN EDIT PROFILE SCREEN
     @FXML
 private void handleEditProfile() {
 

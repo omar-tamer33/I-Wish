@@ -62,26 +62,22 @@ public class CreateAccountController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        // Populate months
         monthCombo.getItems().setAll(
                 "January", "February", "March", "April",
                 "May", "June", "July", "August",
                 "September", "October", "November", "December"
         );
 
-        // Populate days
         for (int day = 1; day <= 31; day++) {
             dayCombo.getItems().add(day);
         }
 
-        // Populate years
         int currentYear = LocalDate.now().getYear();
 
         for (int year = currentYear; year >= currentYear - 120; year--) {
             yearCombo.getItems().add(year);
         }
 
-        // Load password visibility icons
         URL showIconUrl = getClass().getResource("/icons/eye-show.png");
         URL hideIconUrl = getClass().getResource("/icons/eye-hide.png");
 
@@ -150,21 +146,18 @@ public class CreateAccountController implements Initializable {
                 ? visiblePasswordField.getText()
                 : passwordField.getText();
 
-        // Validate required text fields
         if (fullName.isEmpty() || email.isEmpty() || password.isEmpty()) {
 
             App.showToast("Please fill in all required fields.", false);
             return;
         }
 
-        // Validate email
         if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
 
             App.showToast("Please enter a valid email address.", false);
             return;
         }
 
-        // Validate date selections
         if (monthCombo.getValue() == null
                 || dayCombo.getValue() == null
                 || yearCombo.getValue() == null) {
@@ -173,7 +166,6 @@ public class CreateAccountController implements Initializable {
             return;
         }
 
-        // Create complete birth date
         LocalDate birthDate;
 
         try {
@@ -194,14 +186,12 @@ public class CreateAccountController implements Initializable {
             return;
         }
 
-        // Birthday cannot be in the future
         if (birthDate.isAfter(LocalDate.now())) {
 
             App.showToast("Birthday cannot be in the future.", false);
             return;
         }
 
-        // Validate avatar selection
         if (avatarGroup.getSelectedToggle() == null) {
 
             App.showToast("Please choose an avatar.", false);
@@ -219,7 +209,6 @@ public class CreateAccountController implements Initializable {
             return;
         }
 
-        // Create registration request
         RegisterRequest request = new RegisterRequest(
                 fullName,
                 email,

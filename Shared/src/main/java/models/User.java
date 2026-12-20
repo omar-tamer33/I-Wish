@@ -72,7 +72,6 @@ public class User implements Serializable {
         this.avatarId = avatarId;
     }
 
-    //  old code that reads month and day
 
     public String getBirthdayMonth() {
         return birthDate == null ? null

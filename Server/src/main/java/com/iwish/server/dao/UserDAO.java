@@ -13,11 +13,9 @@ import java.time.LocalDate;
 
 public class UserDAO {
 
-    // 1. Get password hash using email
     private static final String FIND_USER_BY_EMAIL =
             "SELECT PASSWORD_HASH FROM USERS WHERE EMAIL = ?";
 
-    // 2. Get user ID using email
     private static final String FIND_USER_ID_BY_EMAIL =
             "SELECT ID FROM USERS WHERE EMAIL = ?";
 
@@ -60,7 +58,6 @@ public class UserDAO {
         }
     }
 
-    // 3. Check if email already exists
     public boolean emailExists(String email) throws SQLException {
 
         String query = "SELECT 1 FROM USERS WHERE EMAIL = ?";
@@ -77,7 +74,6 @@ public class UserDAO {
         }
     }
 
-    // 4. Insert a new user with complete birth date
     public boolean insertUser(
             String fullName,
             String email,
@@ -107,7 +103,6 @@ public class UserDAO {
 
   
 
-    // 6. Find user by ID
     public User findUserById(int userId) throws SQLException {
 
         String query =
