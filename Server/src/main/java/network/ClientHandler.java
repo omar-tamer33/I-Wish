@@ -4,6 +4,10 @@
  */
 package network;
 
+import dto.requests.AcceptFriendRequestRequest;
+import dto.requests.CancelFriendRequestRequest;
+import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.SendFriendRequestRequest;
 import handlers.friends.FriendHandler;
 import java.io.EOFException;
 import java.io.ObjectInputStream;
@@ -36,29 +40,66 @@ public class ClientHandler {
             while (true) {
                 Object message = in.readObject();
 
-                String command = (String) message;
                 
-                System.out.println("Received from client: " + message);
+                 if ("GET_FRIENDS".equals(message)) {
 
-    if ("PING".equals(message)) {
-        out.writeObject("PONG");
-        out.flush();
-    }
-                
-                switch (command) {
-                    case "GET_FRIENDS":
-                        int userId = 2;
-                        friendHandler.handleGetFriends(userId, out);
-                        break;
-                    default:
-                        throw new AssertionError();
+                    int userId = 4;
+
+                    friendHandler.handleGetFriends(userId, out);
+                    continue;
                 }
 
+                if (message instanceof SendFriendRequestRequest) {
+
+                    SendFriendRequestRequest request = (SendFriendRequestRequest) message;
+
+                    int userId = 2;
+
+                    friendHandler.handleSendFriendRequest(
+                            userId,
+                            request,
+                            out
+                    );
+
+                }
+                
+                if ("GET_OUTGOING_REQUESTS".equals(message)) {
+                    int userId = 2;
+                    friendHandler.handleGetOutgoingRequests(userId, out);
+                    continue;
+                }
+                
+                if (message instanceof CancelFriendRequestRequest) {
+                    CancelFriendRequestRequest request = (CancelFriendRequestRequest) message;
+                    int userId = 2;
+                    friendHandler.handleCancelOutgoingRequest(userId, request, out);
+                    continue;
+                }
+                
+                if ("GET_INCOMING_REQUESTS".equals(message)) {
+                    int userId = 4;
+                    friendHandler.handleGetIncomingRequests(userId, out);
+                    continue;
+                }
+                
+                if (message instanceof AcceptFriendRequestRequest) {
+                    AcceptFriendRequestRequest request = (AcceptFriendRequestRequest) message;
+                    int userId = 4;
+                    friendHandler.handleAcceptIncomingRequest(userId, request, out);
+                    continue;
+                }
+                
+                if (message instanceof DeclineFriendRequestRequest) {
+                    DeclineFriendRequestRequest request = (DeclineFriendRequestRequest) message;
+                    int userId = 4;
+                    friendHandler.handleDeclineIncomingRequest(userId, request, out);
+                    continue;
+                }
             }
-
         } catch (EOFException | java.net.SocketException e) {
+            
             System.out.println("Client disconnected");
-
+            
         } catch (Exception e) {
             e.printStackTrace();
         }
