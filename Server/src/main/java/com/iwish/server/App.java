@@ -12,9 +12,6 @@ import network.Server;
 
 import java.io.IOException;
 
-import com.iwish.server.dao.UserDAO;
-import utils.PasswordHasher;
-
 public class App extends Application {
 
     private static Scene scene;
@@ -24,15 +21,6 @@ public class App extends Application {
 
         // Initialize the database
         DatabaseInitializer.initialize();
-
-        UserDAO userDAO = new UserDAO();
-
-        String testEmail = "auth-demo@example.com";
-
-        if (userDAO.findPasswordHashByEmail(testEmail) == null) {
-            String hash = PasswordHasher.hashPassword("Test@12345");
-            userDAO.insertUser(testEmail, hash);
-        }
 
         // Start the main server
         Thread networkThread = new Thread(

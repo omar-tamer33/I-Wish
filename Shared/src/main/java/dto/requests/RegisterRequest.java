@@ -1,6 +1,8 @@
+
 package dto.requests;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class RegisterRequest implements Serializable {
 
@@ -9,8 +11,7 @@ public class RegisterRequest implements Serializable {
     private String fullName;
     private String email;
     private String password;
-    private String birthdayMonth;
-    private int birthdayDay;
+    private LocalDate birthDate;
     private String avatarId;
 
     public RegisterRequest() {
@@ -20,15 +21,13 @@ public class RegisterRequest implements Serializable {
             String fullName,
             String email,
             String password,
-            String birthdayMonth,
-            int birthdayDay,
+            LocalDate birthDate,
             String avatarId) {
 
         this.fullName = fullName;
         this.email = email;
         this.password = password;
-        this.birthdayMonth = birthdayMonth;
-        this.birthdayDay = birthdayDay;
+        this.birthDate = birthDate;
         this.avatarId = avatarId;
     }
 
@@ -44,12 +43,8 @@ public class RegisterRequest implements Serializable {
         return password;
     }
 
-    public String getBirthdayMonth() {
-        return birthdayMonth;
-    }
-
-    public int getBirthdayDay() {
-        return birthdayDay;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
     public String getAvatarId() {

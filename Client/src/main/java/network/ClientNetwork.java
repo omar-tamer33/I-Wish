@@ -7,7 +7,8 @@ import dto.requests.ProfileRequest;
 import dto.response.LoginResponse;
 import dto.response.RegisterResponse;
 import dto.response.ProfileResponse;
-
+import dto.requests.UpdateProfileRequest;
+import dto.response.UpdateProfileResponse;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -99,4 +100,20 @@ public class ClientNetwork {
                 "Invalid profile response from server."
         );
     }
+    
+    public UpdateProfileResponse updateProfile(
+        UpdateProfileRequest request) throws IOException {
+
+    Object response = sendRequest(request);
+
+    if (response instanceof UpdateProfileResponse) {
+        return (UpdateProfileResponse) response;
+    }
+
+    throw new IOException(
+            "Invalid update profile response from server."
+    );
+}
+    
+    
 }

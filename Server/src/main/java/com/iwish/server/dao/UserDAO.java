@@ -1,18 +1,23 @@
+
 package com.iwish.server.dao;
+
 import models.User;
 import database.DatabaseConnection;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Date;
+import java.time.LocalDate;
 
 public class UserDAO {
 
     private static final String FIND_USER_BY_EMAIL =
-            "SELECT PASSWORD_HASH FROM APP_USERS WHERE EMAIL = ?";
+            "SELECT PASSWORD_HASH FROM USERS WHERE EMAIL = ?";
 
     private static final String FIND_USER_ID_BY_EMAIL =
-            "SELECT USER_ID FROM APP_USERS WHERE EMAIL = ?";
+            "SELECT ID FROM USERS WHERE EMAIL = ?";
 
     public String findPasswordHashByEmail(String email)
             throws SQLException {
@@ -45,7 +50,7 @@ public class UserDAO {
             try (ResultSet resultSet = statement.executeQuery()) {
 
                 if (resultSet.next()) {
-                    return resultSet.getInt("USER_ID");
+                    return resultSet.getInt("ID");
                 }
 
                 return -1;
@@ -55,7 +60,7 @@ public class UserDAO {
 
     public boolean emailExists(String email) throws SQLException {
 
-        String query = "SELECT 1 FROM APP_USERS WHERE EMAIL = ?";
+        String query = "SELECT 1 FROM USERS WHERE EMAIL = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement =
@@ -73,15 +78,14 @@ public class UserDAO {
             String fullName,
             String email,
             String passwordHash,
-            String birthdayMonth,
-            int birthdayDay,
+            LocalDate birthDate,
             String avatarId) throws SQLException {
 
         String query =
-                "INSERT INTO APP_USERS "
+                "INSERT INTO USERS "
                 + "(FULL_NAME, EMAIL, PASSWORD_HASH, "
-                + "BIRTHDAY_MONTH, BIRTHDAY_DAY, AVATAR_ID) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
+                + "BIRTH_DATE, AVATAR_ID) "
+                + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement =
@@ -90,60 +94,77 @@ public class UserDAO {
             statement.setString(1, fullName);
             statement.setString(2, email);
             statement.setString(3, passwordHash);
-            statement.setString(4, birthdayMonth);
-            statement.setInt(5, birthdayDay);
-            statement.setString(6, avatarId);
+            statement.setDate(4, Date.valueOf(birthDate));
+            statement.setString(5, avatarId);
 
             return statement.executeUpdate() == 1;
         }
     }
 
-    public boolean insertUser(String email, String passwordHash)
-            throws SQLException {
+  
+
+    public User findUserById(int userId) throws SQLException {
 
         String query =
-                "INSERT INTO APP_USERS (EMAIL, PASSWORD_HASH) VALUES (?, ?)";
+                "SELECT ID, FULL_NAME, EMAIL, "
+                + "BIRTH_DATE, AVATAR_ID "
+                + "FROM USERS WHERE ID = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement =
                      connection.prepareStatement(query)) {
 
-            statement.setString(1, email);
-            statement.setString(2, passwordHash);
+            statement.setInt(1, userId);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    Date sqlDate = resultSet.getDate("BIRTH_DATE");
+
+                    LocalDate birthDate = (sqlDate == null)
+                            ? null
+                            : sqlDate.toLocalDate();
+
+                    return new User(
+                            resultSet.getInt("ID"),
+                            resultSet.getString("FULL_NAME"),
+                            resultSet.getString("EMAIL"),
+                            birthDate,
+                            resultSet.getString("AVATAR_ID")
+                    );
+                }
+
+                return null;
+            }
+        }
+    }
+    
+    
+    public boolean updateUserProfile(
+            int userId,
+            String fullName,
+            LocalDate birthDate,
+            String avatarId) throws SQLException {
+
+        String query =
+                "UPDATE USERS SET "
+                + "FULL_NAME = ?, "
+                + "BIRTH_DATE = ?, "
+                + "AVATAR_ID = ? "
+                + "WHERE ID = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, fullName);
+            statement.setDate(2, Date.valueOf(birthDate));
+            statement.setString(3, avatarId);
+            statement.setInt(4, userId);
 
             return statement.executeUpdate() == 1;
         }
     }
-    
-    public User findUserById(int userId) throws SQLException {
 
-    String query =
-            "SELECT USER_ID, FULL_NAME, EMAIL, "
-            + "BIRTHDAY_MONTH, BIRTHDAY_DAY, AVATAR_ID "
-            + "FROM APP_USERS WHERE USER_ID = ?";
-
-    try (Connection connection = DatabaseConnection.getConnection();
-         PreparedStatement statement =
-                 connection.prepareStatement(query)) {
-
-        statement.setInt(1, userId);
-
-        try (ResultSet resultSet = statement.executeQuery()) {
-
-            if (resultSet.next()) {
-
-                return new User(
-                        resultSet.getInt("USER_ID"),
-                        resultSet.getString("FULL_NAME"),
-                        resultSet.getString("EMAIL"),
-                        resultSet.getString("BIRTHDAY_MONTH"),
-                        resultSet.getInt("BIRTHDAY_DAY"),
-                        resultSet.getString("AVATAR_ID")
-                );
-            }
-
-            return null;
-        }
-    }
-}
 }
