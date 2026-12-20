@@ -2,32 +2,46 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.media.MediaView?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="410.0" prefWidth="609.0" styleClass="notification-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.notifications.GiftVideoController">
+<VBox prefWidth="640.0" styleClass="notification-card" stylesheets="@../../../css/iwish.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.notifications.GiftVideoController">
    <children>
-      <HBox prefHeight="0.0" prefWidth="501.0">
+      <HBox alignment="CENTER_LEFT">
          <children>
-            <Label fx:id="giftContributers" prefHeight="35.0" prefWidth="154.0" styleClass="birthday-count" text="From maya &amp; ali" textFill="#087f35" />
-            <Region prefHeight="40.0" prefWidth="425.0" />
-            <Button mnemonicParsing="false" onAction="#onClose" scaleX="0.7" scaleY="0.7" styleClass="icon-button" text="X" textFill="#063c26" />
+            <Label fx:id="giftContributers" maxWidth="500.0" styleClass="birthday-count" text="From maya &amp; ali" textFill="#087f35" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onClose" styleClass="icon-button" text="X" textFill="#063c26" />
          </children>
       </HBox>
-      <HBox prefHeight="26.0" prefWidth="501.0">
+      <HBox>
          <children>
-            <Label styleClass="card-title" text=" Gift video ." />
+            <Label styleClass="card-title" text="Gift video · " />
             <Label fx:id="completedGiftTitle" styleClass="card-title" text="mobile phone" />
          </children>
       </HBox>
-      <StackPane prefHeight="173.0" prefWidth="501.0" styleClass="video-frame">
+      <StackPane fx:id="videoFrame" minHeight="120.0" prefHeight="300.0" styleClass="video-frame">
          <children>
-            <MediaView fx:id="GiftVideo" fitHeight="200.0" fitWidth="450.0" />
+            <MediaView fx:id="GiftVideo" preserveRatio="true" />
          </children>
       </StackPane>
-      <Button mnemonicParsing="false" onAction="#onClose" text="close" translateX="490.0" />
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <Slider fx:id="progressSlider" HBox.hgrow="ALWAYS" />
+            <Label fx:id="timeLabel" minWidth="95.0" styleClass="caption" text="0:00 / 0:00" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Button fx:id="playPauseButton" minWidth="90.0" mnemonicParsing="false" onAction="#onPlayPause" styleClass="primary-button" text="Pause" />
+            <Button mnemonicParsing="false" onAction="#onReplay" styleClass="secondary-button" text="Replay" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#onClose" styleClass="secondary-button" text="Close" />
+         </children>
+      </HBox>
    </children>
 </VBox>

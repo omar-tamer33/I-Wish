@@ -11,14 +11,16 @@ import dto.requests.ProfileRequest;
 import dto.requests.NotificationRequest;
 import dto.requests.ContributionRequest;
 import dto.requests.UpdateProfileRequest;
-import handlers.UpdateProfileHandler;
+import dto.requests.VideoRequest;
 
+import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
 import handlers.ProfileHandler;
 import handlers.friends.FriendHandler;
 import handlers.notifications.NotificationHandler;
 import handlers.contributions.ContributionHandler;
+import handlers.contributions.VideoHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -79,7 +81,7 @@ public class ClientHandler {
                     } else if (request instanceof ProfileRequest profileRequest) {
 
                         response = profileHandler.handleGetProfile(profileRequest);
-                        
+
                     } else if (request instanceof UpdateProfileRequest updateRequest) {
 
                         response = updateProfileHandler.handleUpdateProfile(updateRequest);
@@ -91,6 +93,10 @@ public class ClientHandler {
                     } else if (request instanceof ContributionRequest contributionRequest) {
 
                         response = ContributionHandler.handle(contributionRequest);
+
+                    } else if (request instanceof VideoRequest videoRequest) {
+
+                        response = VideoHandler.handle(videoRequest);
 
                     } else if (request instanceof SendFriendRequestRequest sendRequest) {
 
