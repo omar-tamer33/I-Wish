@@ -20,7 +20,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.SocketException;
-
+import dto.requests.VideoRequest;
+import handlers.contributions.VideoHandler;
 public class ClientHandler {
 
     private final Socket client;
@@ -81,7 +82,13 @@ public class ClientHandler {
 
                         response = ContributionHandler.handle(contributionRequest);
 
-                    } else if (request instanceof String command) {
+                    }
+                     else if (request instanceof VideoRequest VideoRequest) {
+
+                      response=VideoHandler.handle(VideoRequest);
+
+                     }
+                    else if (request instanceof String command) {
 
                         if ("PING".equals(command)) {
 

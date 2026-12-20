@@ -38,7 +38,7 @@ public class App extends Application {
         primaryStage = stage;
 
         scene = new Scene(
-                loadFXML("/views/authentication/SignIn.fxml")
+                loadFXML("/fxml/MainLayout.fxml")
         );
 
         stage.setScene(scene);
