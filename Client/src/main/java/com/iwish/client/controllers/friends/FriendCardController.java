@@ -4,13 +4,17 @@
  */
 package com.iwish.client.controllers.friends;
 
+import com.iwish.client.services.FriendService;
 import com.iwish.shared.dto.FriendDTO;
+import dto.response.RemoveFriendResponse;
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -45,6 +49,8 @@ public class FriendCardController implements Initializable {
 
     private FriendDTO friend;
     
+    private FriendService friendService = new FriendService();
+    
     public void setData(FriendDTO friend){
         this.friend = friend;
         
@@ -63,10 +69,55 @@ public class FriendCardController implements Initializable {
         }
     }
     
-    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+
+    removeBtn.setOnAction(event -> {
+
+        Task<RemoveFriendResponse> task = new Task<>() {
+            @Override
+            protected RemoveFriendResponse call() throws Exception {
+                return friendService.removeFriend(friend.getId());
+            }
+        };
+
+        task.setOnSucceeded(e -> {
+
+            RemoveFriendResponse response = task.getValue();
+
+            Alert alert;
+
+            if (response.isSuccess()) {
+                alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Remove Friend");
+                alert.setHeaderText("Friend removed successfully");
+
+                removeBtn.getParent().setVisible(false);
+                removeBtn.getParent().setManaged(false);
+
+            } else {
+                alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Remove Friend");
+                alert.setHeaderText(response.getMessage());
+            }
+
+            alert.showAndWait();
+        });
+
+        task.setOnFailed(e -> {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Connection Error");
+            alert.setHeaderText("Could not remove friend");
+            alert.setContentText("Please try again.");
+            alert.showAndWait();
+
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    });
+    }
 }

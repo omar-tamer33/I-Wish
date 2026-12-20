@@ -10,6 +10,7 @@ import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
 import dto.requests.NotificationRequest;
 import dto.requests.ContributionRequest;
+import dto.requests.RemoveFriendRequest;
 import dto.requests.UpdateProfileRequest;
 import handlers.UpdateProfileHandler;
 
@@ -110,6 +111,9 @@ public class ClientHandler {
                     } else if (request instanceof DeclineFriendRequestRequest declineRequest) {
 
                         friendHandler.handleDeclineIncomingRequest(4, declineRequest, out);
+                        continue;
+                    } else if (request instanceof RemoveFriendRequest removeFriendRequest) {
+                        friendHandler.handleRemoveFriend(4, removeFriendRequest, out);
                         continue;
 
                     } else if (request instanceof String command) {

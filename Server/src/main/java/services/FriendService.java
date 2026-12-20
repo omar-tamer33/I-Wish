@@ -91,4 +91,14 @@ public List<IncomingFriendRequestDTO> getIncomingRequests(int userId)
 
     return incomingRequestDAO.getIncomingRequests(userId);
 }
+
+
+public boolean removeFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        throw new IllegalArgumentException("Invalid user IDs");
+    }
+
+    return friendDAO.removeFriend(userId, friendId);
+}
 }
