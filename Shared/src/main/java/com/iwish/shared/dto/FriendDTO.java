@@ -1,25 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.iwish.shared.dto;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
-/**
- *
- * @author OMAR
- */
-public class FriendDTO implements Serializable{
+public class FriendDTO implements Serializable {
+
     private static final long serialVersionUID = 1L;
+
     private int id;
     private String fullName;
     private String email;
     private String avatarUrl;
     private LocalDate birthDate;
-    
-      public FriendDTO(int id, String fullName, String email, String avatarUrl, LocalDate birthDate) {
+
+    public FriendDTO(
+            int id,
+            String fullName,
+            String email,
+            String avatarUrl,
+            LocalDate birthDate) {
+
         this.id = id;
         this.fullName = fullName;
         this.email = email;
@@ -69,6 +70,4 @@ public class FriendDTO implements Serializable{
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
-
-  
 }

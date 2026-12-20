@@ -1,70 +1,102 @@
-
 package network;
 
-import dto.response.LoginResponse;
-
+import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
-import dto.response.RegisterResponse;
+import dto.requests.ProfileRequest;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
+import dto.response.LoginResponse;
+import dto.response.RegisterResponse;
+import dto.response.ProfileResponse;
+
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.InetSocketAddress;
 import java.net.Socket;
 
 public class ClientNetwork {
 
-    private static final String HOST = "localhost";
-    private static final int PORT = 5555;
+    private static final String HOST = "127.0.0.1";
+    private static final int PORT = 5005;
 
+    private Object sendRequest(Object request) throws IOException {
+
+        try (Socket socket = new Socket()) {
+
+            socket.connect(
+                    new InetSocketAddress(HOST, PORT),
+                    5000
+            );
+
+            socket.setSoTimeout(10000);
+
+            ObjectOutputStream output =
+                    new ObjectOutputStream(socket.getOutputStream());
+
+            output.flush();
+
+            ObjectInputStream input =
+                    new ObjectInputStream(socket.getInputStream());
+
+            output.writeObject(request);
+            output.flush();
+
+            return input.readObject();
+
+        } catch (ClassNotFoundException e) {
+
+            throw new IOException(
+                    "Could not read server response.", e
+            );
+        }
+    }
+
+    // LOGIN
     public LoginResponse login(String email, String password)
             throws IOException {
 
-        try (
-            Socket socket = new Socket(HOST, PORT);
+        LoginRequest request =
+                new LoginRequest(email, password);
 
-            DataOutputStream output =
-                    new DataOutputStream(socket.getOutputStream());
+        Object response = sendRequest(request);
 
-            DataInputStream input =
-                    new DataInputStream(socket.getInputStream())
-        ) {
-
-            output.writeUTF("LOGIN");
-            output.writeUTF(email);
-            output.writeUTF(password);
-            output.flush();
-
-            boolean success = input.readBoolean();
-            String message = input.readUTF();
-
-            return new LoginResponse(success, message);
+        if (response instanceof LoginResponse) {
+            return (LoginResponse) response;
         }
+
+        throw new IOException("Invalid login response from server.");
     }
-    
-    
-    public RegisterResponse register(RegisterRequest request) throws IOException {
-        
-    try (Socket socket = new Socket(HOST, PORT);
-         DataOutputStream output =
-                 new DataOutputStream(socket.getOutputStream());
-         DataInputStream input =
-                 new DataInputStream(socket.getInputStream())) {
 
-        output.writeUTF("REGISTER");
+    // REGISTER
+    public RegisterResponse register(RegisterRequest request)
+            throws IOException {
 
-        output.writeUTF(request.getFullName());
-        output.writeUTF(request.getEmail());
-        output.writeUTF(request.getPassword());
-        output.writeUTF(request.getBirthdayMonth());
-        output.writeInt(request.getBirthdayDay());
-        output.writeUTF(request.getAvatarId());
+        Object response = sendRequest(request);
 
-        output.flush();
+        if (response instanceof RegisterResponse) {
+            return (RegisterResponse) response;
+        }
 
-        boolean success = input.readBoolean();
-        String message = input.readUTF();
-
-        return new RegisterResponse(success, message);
+        throw new IOException(
+                "Invalid registration response from server."
+        );
     }
+
+    // GET USER PROFILE
+    public ProfileResponse getProfile(int userId)
+            throws IOException {
+
+        ProfileRequest request =
+                new ProfileRequest(userId);
+
+        Object response = sendRequest(request);
+
+        if (response instanceof ProfileResponse) {
+            return (ProfileResponse) response;
+        }
+
+        throw new IOException(
+                "Invalid profile response from server."
+        );
     }
 }

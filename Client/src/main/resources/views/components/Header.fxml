@@ -68,25 +68,43 @@
       <Region maxWidth="1.7976931348623157E308" minWidth="0.0" mouseTransparent="true" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
 
       <!-- ===== Profile menu ===== -->
-      <MenuButton graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="profile-menu" text="Omar Tamer" HBox.hgrow="NEVER">
-         <items>
-            <MenuItem mnemonicParsing="false" text="Profile" />
-            <MenuItem mnemonicParsing="false" text="Wallet" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Sign out" />
-         </items>
-         <graphic>
-            <Circle radius="20" stroke="#D4AF37" strokeWidth="1.5">
-               <fill>
-                  <ImagePattern>
-                     <image>
-                        <Image url="@../../css/winter.jpg" />
-                     </image>
-                  </ImagePattern>
-               </fill>
-            </Circle>
-         </graphic>
-      </MenuButton>
+    
+<MenuButton fx:id="profileMenuButton"
+            graphicTextGap="10.0"
+            minWidth="-Infinity"
+            mnemonicParsing="false"
+            prefHeight="48.0"
+            styleClass="profile-menu"
+            text="My Profile"
+            HBox.hgrow="NEVER">
+
+    <items>
+        <MenuItem mnemonicParsing="false"
+                  text="Profile"
+                  onAction="#handleProfile"/>
+
+        <MenuItem mnemonicParsing="false" text="Wallet"/>
+
+        <SeparatorMenuItem mnemonicParsing="false"/>
+
+        <MenuItem mnemonicParsing="false" text="Sign out" onAction="#handleSignOut" />
+    </items>
+
+    <graphic>
+        <Circle fx:id="profileAvatarCircle"
+        radius="20"
+        stroke="#D4AF37"
+        strokeWidth="1.5">
+            <fill>
+                <ImagePattern>
+                    <image>
+                        <Image url="@../../css/winter.jpg"/>
+                    </image>
+                </ImagePattern>
+            </fill>
+        </Circle>
+    </graphic>
+</MenuButton>
    </children>
    <padding>
       <Insets bottom="14.0" left="22.0" right="22.0" top="14.0" />

@@ -1,30 +1,27 @@
-
 package dto.requests;
 
+import java.io.Serializable;
 
-public class LoginRequest {
-    
+public class LoginRequest implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     private String email;
-    private  String password;
-    
-    public LoginRequest(){}
-    
-    public LoginRequest(String email, String password){
-      
+    private String password;
+
+    public LoginRequest() {
+    }
+
+    public LoginRequest(String email, String password) {
         this.email = email;
         this.password = password;
     }
-    
-    //for server get data
-    public String getEmail(){
+
+    public String getEmail() {
         return email;
     }
-    
+
     public String getPassword() {
         return password;
     }
-
-    
 }
-
-

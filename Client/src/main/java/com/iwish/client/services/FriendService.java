@@ -45,6 +45,7 @@ public class FriendService {
         return response.getFriends();
     }
     
+<<<<<<< HEAD
     public SendFriendRequestResponse sendFriendRequest(String email) throws IOException, ClassNotFoundException {
         SendFriendRequestRequest request = new SendFriendRequestRequest(email);
         
@@ -119,3 +120,6 @@ public class FriendService {
 }
 
 }
+=======
+}
+>>>>>>> develop
