@@ -19,145 +19,332 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane prefHeight="800.0" prefWidth="1280.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.authentication.CreateAccountController">
-   <children>
-      <VBox maxHeight="-Infinity"
-      prefWidth="420.0"
-      spacing="10.0"
-      styleClass="auth-panel"
-      style="-fx-padding: 12px 24px; -fx-spacing: 10px;">
-         <children>
-            <HBox alignment="CENTER">
-               <children>
-                  <ImageView fitHeight="48.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../images/logo/Glossy%20Teal%20Gift%20Box%20Emblem.png" />
-                     </image>
-                  </ImageView>
-               </children>
-            </HBox>
-            <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
-               <children>
-                  <Label styleClass="page-title" text="Create account" />
-               </children>
-            </HBox>
-            <HBox alignment="CENTER">
-               <children>
-                  <Label styleClass="subtitle" text="Set up your profile and optional birthday" />
-               </children>
-            </HBox>
-            <Label styleClass="field-label" text="Full name" />
-            <TextField fx:id="fullNameField" promptText="Enter your full name" />
-            <Label styleClass="field-label" text="Email" />
-            <TextField fx:id="emailField" promptText="Email address" />
-            <Label styleClass="field-label" text="Birthday month &amp; day" />
-            <HBox prefWidth="200.0" spacing="12.0">
-               <children>
-                  <ComboBox fx:id="monthCombo" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Month" HBox.hgrow="ALWAYS" />
-                  <ComboBox fx:id="dayCombo" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Day" HBox.hgrow="ALWAYS" />
-               </children>
-            </HBox>
-            <Label styleClass="subtitle" text="Accepted friends can see this date for birthday countdowns." wrapText="true" />
-            <Label styleClass="field-label" text="Password" />
-            <StackPane maxWidth="1.7976931348623157E308">
-               <children>
-                  <PasswordField fx:id="passwordField" promptText="Password" />
-                  <TextField fx:id="visiblePasswordField" managed="false" promptText="Password" visible="false" />
-                  <Button focusTraversable="false" mnemonicParsing="false" onAction="#togglePasswordVisibility" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 4 8 4 8;" styleClass="eye-button" StackPane.alignment="CENTER_RIGHT">
-                     <graphic>
-                        <ImageView fx:id="passwordEyeIcon" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../icons/eye-show.png" />
-                           </image>
+<StackPane prefHeight="800.0" prefWidth="1280.0"
+           styleClass="app-shell"
+           xmlns="http://javafx.com/javafx/27.0.1.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.iwish.client.controllers.authentication.CreateAccountController">
+
+    <children>
+        <VBox maxHeight="-Infinity"
+              prefWidth="420.0"
+              spacing="10.0"
+              styleClass="auth-panel"
+              style="-fx-padding: 12px 24px; -fx-spacing: 10px;">
+
+            <children>
+
+                <HBox alignment="CENTER">
+                    <children>
+                        <ImageView fitHeight="48.0"
+                                   fitWidth="48.0"
+                                   pickOnBounds="true"
+                                   preserveRatio="true">
+                            <image>
+                                <Image url="@../../images/logo/Glossy%20Teal%20Gift%20Box%20Emblem.png"/>
+                            </image>
                         </ImageView>
-                     </graphic>
-                     <StackPane.margin>
-                        <Insets right="10.0" />
-                     </StackPane.margin>
-                  </Button>
-               </children>
-            </StackPane>
-            <Label styleClass="field-label" text="Choose an avatar" />
-            <TilePane hgap="8.0" prefColumns="6" prefRows="1" prefWidth="200.0" vgap="12.0">
-               <children>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0" userData="avatar1"
-  selected="true" styleClass="avatar">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/peeps-avatar-alpha%20(4).png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
-                     <toggleGroup>
-                        <ToggleGroup fx:id="avatarGroup" />
-                     </toggleGroup>
-                  </ToggleButton>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0"  userData="avatar2" styleClass="avatar" toggleGroup="$avatarGroup">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(3).png" />
-                           </image>
-                        </ImageView>
-                     </graphic></ToggleButton>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0"  userData="avatar3" styleClass="avatar" toggleGroup="$avatarGroup">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(1).png" />
-                           </image>
-                        </ImageView>
-                     </graphic></ToggleButton>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0" userData="avatar4" styleClass="avatar" toggleGroup="$avatarGroup">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(2).png" />
-                           </image>
-                        </ImageView>
-                     </graphic></ToggleButton>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0" userData="avatar5" styleClass="avatar" toggleGroup="$avatarGroup">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png" />
-                           </image>
-                        </ImageView>
-                     </graphic></ToggleButton>
-                  <ToggleButton maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0" userData="avatar6" styleClass="avatar" toggleGroup="$avatarGroup">
-                     <graphic>
-                        <ImageView fitHeight="41.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../images/Avatars/jonna-1796810988624.png" />
-                           </image>
-                        </ImageView>
-                     </graphic></ToggleButton>
-               </children>
-            </TilePane>
-            <Button fx:id="registerButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegister" styleClass="primary-button" text="Register" />
-            <Separator maxWidth="1.7976931348623157E308" opacity="0.4">
-    <VBox.margin>
-        <Insets bottom="8.0" />
-    </VBox.margin>
-</Separator>
-            <HBox alignment="CENTER" spacing="6.0">
-               <children>
-                  <Hyperlink fx:id="backToSignInLink" alignment="CENTER" styleClass="auth-link-dark" text="Back to sign in" onAction="#handleBackToSignIn" >
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Hyperlink>
-               </children>
-            </HBox>
-         </children>
-         <padding>
-            <Insets bottom="12.0" left="24.0" right="24.0" top="12.0" />
-         </padding>
-      </VBox>
-   </children>
-   <stylesheets>
-      <URL value="@../../css/winter.css" />
-      <URL value="@../../css/auth.css" />
-   </stylesheets>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
+                    <children>
+                        <Label styleClass="page-title" text="Create account"/>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER">
+                    <children>
+                        <Label styleClass="subtitle"
+                               text="Set up your profile and birthday"/>
+                    </children>
+                </HBox>
+
+                <Label styleClass="field-label" text="Full name"/>
+                <TextField fx:id="fullNameField"
+                           promptText="Enter your full name"/>
+
+                <Label styleClass="field-label" text="Email"/>
+                <TextField fx:id="emailField"
+                           promptText="Email address"/>
+
+                <Label styleClass="field-label" text="Date of birth"/>
+
+                <HBox prefWidth="200.0" spacing="8.0">
+                    <children>
+
+                        <ComboBox fx:id="monthCombo"
+                                  maxWidth="1.7976931348623157E308"
+                                  promptText="Month"
+                                  HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="dayCombo"
+                                  maxWidth="1.7976931348623157E308"
+                                  promptText="Day"
+                                  HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="yearCombo"
+                                  maxWidth="1.7976931348623157E308"
+                                  promptText="Year"
+                                  HBox.hgrow="ALWAYS"/>
+
+                    </children>
+                </HBox>
+
+                <Label styleClass="subtitle"
+                       text="Accepted friends can see this date for birthday countdowns."
+                       wrapText="true"/>
+
+                <Label styleClass="field-label" text="Password"/>
+
+                <StackPane maxWidth="1.7976931348623157E308">
+                    <children>
+
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Password"/>
+
+                        <TextField fx:id="visiblePasswordField"
+                                   managed="false"
+                                   promptText="Password"
+                                   visible="false"/>
+
+                        <Button focusTraversable="false"
+                                mnemonicParsing="false"
+                                onAction="#togglePasswordVisibility"
+                                style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 4 8 4 8;"
+                                styleClass="eye-button"
+                                StackPane.alignment="CENTER_RIGHT">
+
+                            <graphic>
+                                <ImageView fx:id="passwordEyeIcon"
+                                           fitHeight="18.0"
+                                           fitWidth="18.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../icons/eye-show.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                            <StackPane.margin>
+                                <Insets right="10.0"/>
+                            </StackPane.margin>
+
+                        </Button>
+                    </children>
+                </StackPane>
+
+                <Label styleClass="field-label" text="Choose an avatar"/>
+
+                <TilePane hgap="8.0"
+                          prefColumns="6"
+                          prefRows="1"
+                          prefWidth="200.0"
+                          vgap="12.0">
+
+                    <children>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar1"
+                                      selected="true"
+                                      styleClass="avatar">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/peeps-avatar-alpha%20(4).png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                            <toggleGroup>
+                                <ToggleGroup fx:id="avatarGroup"/>
+                            </toggleGroup>
+
+                        </ToggleButton>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar2"
+                                      styleClass="avatar"
+                                      toggleGroup="$avatarGroup">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(3).png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                        </ToggleButton>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar3"
+                                      styleClass="avatar"
+                                      toggleGroup="$avatarGroup">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(1).png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                        </ToggleButton>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar4"
+                                      styleClass="avatar"
+                                      toggleGroup="$avatarGroup">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar%20(2).png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                        </ToggleButton>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar5"
+                                      styleClass="avatar"
+                                      toggleGroup="$avatarGroup">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                        </ToggleButton>
+
+                        <ToggleButton maxHeight="-Infinity"
+                                      maxWidth="-Infinity"
+                                      minHeight="-Infinity"
+                                      minWidth="-Infinity"
+                                      mnemonicParsing="false"
+                                      prefHeight="52.0"
+                                      prefWidth="52.0"
+                                      userData="avatar6"
+                                      styleClass="avatar"
+                                      toggleGroup="$avatarGroup">
+
+                            <graphic>
+                                <ImageView fitHeight="41.0"
+                                           fitWidth="42.0"
+                                           pickOnBounds="true"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/Avatars/jonna-1796810988624.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+
+                        </ToggleButton>
+
+                    </children>
+                </TilePane>
+
+                <Button fx:id="registerButton"
+                        maxWidth="1.7976931348623157E308"
+                        mnemonicParsing="false"
+                        onAction="#handleRegister"
+                        styleClass="primary-button"
+                        text="Register"/>
+
+                <Separator maxWidth="1.7976931348623157E308"
+                           opacity="0.4">
+
+                    <VBox.margin>
+                        <Insets bottom="8.0"/>
+                    </VBox.margin>
+
+                </Separator>
+
+                <HBox alignment="CENTER" spacing="6.0">
+                    <children>
+
+                        <Hyperlink fx:id="backToSignInLink"
+                                   alignment="CENTER"
+                                   styleClass="auth-link-dark"
+                                   text="Back to sign in"
+                                   onAction="#handleBackToSignIn">
+
+                            <font>
+                                <Font size="14.0"/>
+                            </font>
+
+                        </Hyperlink>
+
+                    </children>
+                </HBox>
+
+            </children>
+
+            <padding>
+                <Insets bottom="12.0"
+                        left="24.0"
+                        right="24.0"
+                        top="12.0"/>
+            </padding>
+
+        </VBox>
+    </children>
+
+    <stylesheets>
+        <URL value="@../../css/winter.css"/>
+        <URL value="@../../css/auth.css"/>
+    </stylesheets>
+
 </StackPane>

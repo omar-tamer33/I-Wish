@@ -6,6 +6,8 @@ import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
 import dto.requests.NotificationRequest;
 import dto.requests.ContributionRequest;
+import dto.requests.UpdateProfileRequest;
+import handlers.UpdateProfileHandler;
 
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
@@ -29,6 +31,7 @@ public class ClientHandler {
     private final RegisterHandler registerHandler = new RegisterHandler();
     private final ProfileHandler profileHandler = new ProfileHandler();
     private final FriendHandler friendHandler = new FriendHandler();
+    private final UpdateProfileHandler updateProfileHandler = new UpdateProfileHandler();
 
     public ClientHandler(Socket client) {
         this.client = client;
@@ -72,6 +75,10 @@ public class ClientHandler {
                     } else if (request instanceof ProfileRequest profileRequest) {
 
                         response = profileHandler.handleGetProfile(profileRequest);
+                        
+                    } else if (request instanceof UpdateProfileRequest updateRequest) {
+
+                        response = updateProfileHandler.handleUpdateProfile(updateRequest);
 
                     } else if (request instanceof NotificationRequest notificationRequest) {
 
