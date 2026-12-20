@@ -6,6 +6,9 @@ package com.iwish.client.controllers.friends;
 
 import com.iwish.client.services.FriendService;
 import com.iwish.shared.dto.FriendDTO;
+import com.iwish.shared.dto.IncomingFriendRequestDTO;
+import com.iwish.shared.dto.OutgoingFriendRequestDTO;
+import dto.response.SendFriendRequestResponse;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -19,6 +22,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -37,21 +41,105 @@ public class FriendsController implements Initializable {
 
     @FXML
     private TextField searchField;
+    
+    @FXML
+    private TextField emailField;
+    
+    @FXML
+    private Button sendRequestBtn;
+    
+    @FXML
+    private VBox outgoingContainer;
 
+    @FXML
+    private Label outgoingCountLabel;
+    
+    @FXML
+    private VBox incomingContainer;
+
+    @FXML
+    private Label incomingCountLabel;
+    
     private FriendService friendService;
 
     private List<FriendDTO> friends = new ArrayList<>();
     
-    private void addFriendCard(FriendDTO friend) throws IOException{
-    
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/components/FriendCard.fxml"));
-        Parent card = loader.load();
-        
-        FriendCardController controller = loader.getController();
-        
-        controller.setData(friend);
-        friendsContainer.getChildren().add(card);
+    private void displayOutgoingRequests(
+        List<OutgoingFriendRequestDTO> requests) {
+
+    outgoingContainer.getChildren().clear();
+
+    outgoingCountLabel.setText(
+            "Outgoing pending (" + requests.size() + ")"
+    );
+
+    for (OutgoingFriendRequestDTO request : requests) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/views/components/FriendRequest.fxml"
+                    )
+            );
+
+            Parent card = loader.load();
+
+            FriendRequestController controller =
+                    loader.getController();
+
+            controller.setOutgoingRequest(request.getRequestId(), request.getEmail(),this::loadOutgoingRequests);
+
+            outgoingContainer.getChildren().add(card);
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
     }
+}
+    
+    private void loadOutgoingRequests() {
+
+    Task<List<OutgoingFriendRequestDTO>> task = new Task<>() {
+        @Override
+        protected List<OutgoingFriendRequestDTO> call()
+                throws Exception {
+            return friendService.getOutgoingRequests();
+        }
+    };
+
+    task.setOnSucceeded(event -> {
+        displayOutgoingRequests(task.getValue());
+    });
+
+    task.setOnFailed(event -> {
+        task.getException().printStackTrace();
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Connection Error");
+        alert.setHeaderText("Unable to load outgoing requests");
+        alert.setContentText("Please try again.");
+        alert.showAndWait();
+    });
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
+}
+    
+    private void addFriendCard(FriendDTO friend) throws IOException {
+
+    FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/views/components/FriendCard.fxml")
+    );
+
+    Parent card = loader.load();
+
+    FriendCardController controller = loader.getController();
+
+    controller.setData(friend);
+
+    friendsContainer.getChildren().add(card);
+}
     
     private void displayFriends(List<FriendDTO> friends) throws IOException{
         friendsContainer.getChildren().clear();
@@ -61,6 +149,59 @@ public class FriendsController implements Initializable {
         }
     }
     
+    private void sendFriendRequest(){
+        System.out.println("SEND BUTTON CLICKED");
+        String email = emailField.getText().trim();
+        if (email.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Invalid input");
+            alert.setHeaderText("Missing Email");
+            alert.setContentText("Please enter your friend's email");
+            alert.showAndWait();
+        }
+        sendRequestBtn.setDisable(true);
+        
+        Task<SendFriendRequestResponse> task = new Task<>() {
+            @Override
+            protected SendFriendRequestResponse call() throws Exception {
+                return friendService.sendFriendRequest(email);
+            }
+        };
+        
+        task.setOnSucceeded(event -> {
+            sendRequestBtn.setDisable(false);
+            Alert.AlertType alertType;
+            
+            SendFriendRequestResponse response = task.getValue();
+            if (response.isSuccess()) {
+                alertType = Alert.AlertType.INFORMATION;
+                emailField.clear();
+            } else{
+                alertType = Alert.AlertType.WARNING;
+            }
+            
+            Alert alert = new Alert(alertType);
+            alert.setTitle("Freiend Request");
+            alert.setHeaderText(response.getMessage());
+            alert.showAndWait();
+        });
+        
+        task.setOnFailed(event -> {
+            sendRequestBtn.setDisable(false);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Connection Error");
+            alert.setHeaderText("Could not send friend request");
+            alert.setContentText("Please try again");
+            alert.showAndWait();
+            task.getException().printStackTrace();
+        });
+        
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+        
+        
+    }
     
 private void filterFriends(String searchText) {
 
@@ -130,6 +271,66 @@ private void filterFriends(String searchText) {
         
     }
     
+    
+    private void loadIncomingRequests() {
+
+    Task<List<IncomingFriendRequestDTO>> task = new Task<>() {
+        @Override
+        protected List<IncomingFriendRequestDTO> call()
+                throws Exception {
+            return friendService.getIncomingRequests();
+        }
+    };
+
+    task.setOnSucceeded(event -> {
+        displayIncomingRequests(task.getValue());
+    });
+
+    task.setOnFailed(event -> {
+        task.getException().printStackTrace();
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Connection Error");
+        alert.setHeaderText("Unable to load incoming requests");
+        alert.setContentText("Please try again.");
+        alert.showAndWait();
+    });
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
+}
+    
+    private void refreshAfterIncomingAction() {
+    loadIncomingRequests();
+    loadFriends();
+}
+    
+    private void displayIncomingRequests(
+        List<IncomingFriendRequestDTO> requests) {
+
+    incomingContainer.getChildren().clear();
+
+    incomingCountLabel.setText("Incoming requests (" + requests.size() + ")");
+
+    for (IncomingFriendRequestDTO request : requests) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/views/components/FriendRequest.fxml"));
+            Parent card = loader.load();
+            FriendRequestController controller = loader.getController();
+
+            controller.setIncomingRequest(request.getRequestId(), request.getFullName(), request.getEmail(), this::refreshAfterIncomingAction, this::refreshAfterIncomingAction);
+
+            incomingContainer.getChildren().add(card);
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+}
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         friendService = new FriendService();
@@ -139,6 +340,13 @@ private void filterFriends(String searchText) {
                     filterFriends(newValue);
                 });
         loadFriends();
+        loadOutgoingRequests();
+        loadIncomingRequests();
+        sendRequestBtn.setOnAction(event -> {
+                sendFriendRequest();
+                loadOutgoingRequests();
+        } 
+        );
     }    
     
 }

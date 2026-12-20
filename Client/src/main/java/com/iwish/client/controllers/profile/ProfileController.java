@@ -17,6 +17,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import com.iwish.client.MainLayoutController;
 
 public class ProfileController implements Initializable {
 
@@ -66,11 +67,13 @@ public class ProfileController implements Initializable {
 
                 fullNameLabel.setText("Profile unavailable");
                 emailLabel.setText("");
+
                 birthdayLabel.setText(
                         response == null
                         ? "Unable to load profile."
                         : response.getMessage()
                 );
+
                 return;
             }
 
@@ -175,4 +178,27 @@ public class ProfileController implements Initializable {
                 return null;
         }
     }
+
+    @FXML
+private void handleEditProfile() {
+
+    if (mainLayoutController == null) {
+        System.err.println("MainLayoutController is not available.");
+        return;
+    }
+
+    mainLayoutController.changeScreen(
+            "/views/profile/EditProfile.fxml"
+    );
+}
+
+    
+  private MainLayoutController mainLayoutController;
+
+public void setMainLayoutController(
+        MainLayoutController mainLayoutController) {
+
+    this.mainLayoutController = mainLayoutController;
+}
+
 }

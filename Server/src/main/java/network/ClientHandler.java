@@ -1,18 +1,26 @@
 
 package network;
 
+import dto.requests.AcceptFriendRequestRequest;
+import dto.requests.CancelFriendRequestRequest;
+import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.SendFriendRequestRequest;
 import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
 import dto.requests.NotificationRequest;
 import dto.requests.ContributionRequest;
+import dto.requests.UpdateProfileRequest;
+import dto.requests.VideoRequest;
 
+import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
 import handlers.ProfileHandler;
 import handlers.friends.FriendHandler;
 import handlers.notifications.NotificationHandler;
 import handlers.contributions.ContributionHandler;
+import handlers.contributions.VideoHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -20,8 +28,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.SocketException;
-import dto.requests.VideoRequest;
-import handlers.contributions.VideoHandler;
+
 public class ClientHandler {
 
     private final Socket client;
@@ -30,6 +37,7 @@ public class ClientHandler {
     private final RegisterHandler registerHandler = new RegisterHandler();
     private final ProfileHandler profileHandler = new ProfileHandler();
     private final FriendHandler friendHandler = new FriendHandler();
+    private final UpdateProfileHandler updateProfileHandler = new UpdateProfileHandler();
 
     public ClientHandler(Socket client) {
         this.client = client;
@@ -74,6 +82,10 @@ public class ClientHandler {
 
                         response = profileHandler.handleGetProfile(profileRequest);
 
+                    } else if (request instanceof UpdateProfileRequest updateRequest) {
+
+                        response = updateProfileHandler.handleUpdateProfile(updateRequest);
+
                     } else if (request instanceof NotificationRequest notificationRequest) {
 
                         response = NotificationHandler.handle(notificationRequest);
@@ -82,13 +94,31 @@ public class ClientHandler {
 
                         response = ContributionHandler.handle(contributionRequest);
 
-                    }
-                     else if (request instanceof VideoRequest VideoRequest) {
+                    } else if (request instanceof VideoRequest videoRequest) {
 
-                      response=VideoHandler.handle(VideoRequest);
+                        response = VideoHandler.handle(videoRequest);
 
-                     }
-                    else if (request instanceof String command) {
+                    } else if (request instanceof SendFriendRequestRequest sendRequest) {
+
+                        friendHandler.handleSendFriendRequest(2, sendRequest, out);
+                        continue;
+
+                    } else if (request instanceof CancelFriendRequestRequest cancelRequest) {
+
+                        friendHandler.handleCancelOutgoingRequest(2, cancelRequest, out);
+                        continue;
+
+                    } else if (request instanceof AcceptFriendRequestRequest acceptRequest) {
+
+                        friendHandler.handleAcceptIncomingRequest(4, acceptRequest, out);
+                        continue;
+
+                    } else if (request instanceof DeclineFriendRequestRequest declineRequest) {
+
+                        friendHandler.handleDeclineIncomingRequest(4, declineRequest, out);
+                        continue;
+
+                    } else if (request instanceof String command) {
 
                         if ("PING".equals(command)) {
 
@@ -96,10 +126,17 @@ public class ClientHandler {
 
                         } else if ("GET_FRIENDS".equals(command)) {
 
-                            int userId = 2;
+                            friendHandler.handleGetFriends(4, out);
+                            continue;
 
-                            out.reset();
-                            friendHandler.handleGetFriends(userId, out);
+                        } else if ("GET_OUTGOING_REQUESTS".equals(command)) {
+
+                            friendHandler.handleGetOutgoingRequests(2, out);
+                            continue;
+
+                        } else if ("GET_INCOMING_REQUESTS".equals(command)) {
+
+                            friendHandler.handleGetIncomingRequests(4, out);
                             continue;
 
                         } else {
