@@ -10,6 +10,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+
 
 public class sendFriendRequestDAO {
 
@@ -77,12 +79,25 @@ public class sendFriendRequestDAO {
                 }
             }
 
-            try (PreparedStatement ps = con.prepareStatement(insertSQL)) {
+                        con.setAutoCommit(false);
+            try {
+                long requestId;
+                try (PreparedStatement ps = con.prepareStatement(insertSQL, Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setInt(1, requesterId);
+                    ps.setInt(2, receiverId);
+                    ps.executeUpdate();
+                    try (ResultSet keys = ps.getGeneratedKeys()) {
+                        keys.next();
+                        requestId = keys.getLong(1);
+                    }
+                }
 
-                ps.setInt(1, requesterId);
-                ps.setInt(2, receiverId);
+                new NotificationEvents(con).friendRequestSent(requestId);
 
-                ps.executeUpdate();
+                con.commit();
+            } catch (SQLException | RuntimeException e) {
+                con.rollback();
+                throw e;
             }
 
             return "Friend request sent successfully.";
