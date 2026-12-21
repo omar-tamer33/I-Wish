@@ -24,7 +24,10 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
-
+import dto.requests.VideoRequest;
+import dto.response.VideoResponse;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 public class ContributionService {
 
     private final ClientNetwork clientNetwork = new ClientNetwork();
@@ -80,7 +83,22 @@ public class ContributionService {
 
     private ContributionResponse send(ContributionRequest request) throws IOException, ClassNotFoundException {
         ContributionResponse response = (ContributionResponse) ServerConnection.send(request);
-        if (!response.isSuccess()) throw new IOException(response.getMessage());   // the server's reason
+        if (!response.isSuccess()) throw new IOException(response.getMessage());
         return response;
     }
+
+public File downloadVideo(long giftId) throws IOException, ClassNotFoundException {
+    VideoResponse response = (VideoResponse) ServerConnection.send(
+            new VideoRequest(Session.getCurrentUserId(), giftId));
+    if (!response.isSuccess()) throw new IOException(response.getMessage());
+
+    String name = response.getFileName();
+    String ext = name != null && name.contains(".") ? name.substring(name.lastIndexOf('.')) : ".mp4";
+    Path dir = Paths.get(System.getProperty("java.io.tmpdir"), "iwish-videos");
+    Files.createDirectories(dir);
+    Path file = dir.resolve("gift-" + giftId + ext);
+    Files.write(file, response.getBytes());
+    file.toFile().deleteOnExit();
+    return file.toFile();
+}
 }

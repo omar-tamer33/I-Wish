@@ -1,32 +1,52 @@
 
 package network;
 
-import dto.requests.LoginRequest;
-import dto.response.LoginResponse;
-import dto.requests.RegisterRequest;
-import dto.requests.ProfileRequest;
-import dto.requests.NotificationRequest;
+import dto.requests.AcceptFriendRequestRequest;
+import dto.requests.AddWishRequest;
+import dto.requests.CancelFriendRequestRequest;
+import dto.requests.CatalogRequest;
 import dto.requests.ContributionRequest;
+import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.GetWishesRequest;
+import dto.requests.ListRequest;
+import dto.requests.LoginRequest;
+import dto.requests.NotificationRequest;
+import dto.requests.GetChatHistoryRequest;
+import dto.requests.RemoveFriendRequest;
+import dto.requests.SendChatMessageRequest;
 import dto.requests.UpdateProfileRequest;
+import dto.requests.VideoRequest;
+import dto.requests.ProfileRequest;
+import dto.requests.RegisterRequest;
+import dto.requests.SendFriendRequestRequest;
 import dto.requests.SecretChatRequest;
 
+import dto.response.AddWishResponse;
+import dto.response.GetWishesResponse;
+import dto.response.ListResponse;
+import dto.response.LoginResponse;
 import dto.response.SecretChatResponse;
-import dto.response.FriendResponse;
 
 import com.iwish.shared.dto.SecretChatMessageDTO;
-import com.iwish.server.dao.ContributionDAO;
 import com.iwish.shared.dto.ContributionItemDTO;
+import com.iwish.shared.dto.ConversationDTO;
+import com.iwish.server.dao.ContributionDAO;
 
+import database.DatabaseConnection;
+
+import handlers.ProfileHandler;
 import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
-import handlers.ProfileHandler;
+import handlers.chat.ChatHandler;
+import handlers.chat.SecretChatHandler;
 import handlers.friends.FriendHandler;
 import handlers.notifications.NotificationHandler;
+import handlers.catalog.CatalogHandler;
 import handlers.contributions.ContributionHandler;
-import handlers.chat.SecretChatHandler;
-
-import database.DatabaseConnection;
+import handlers.contributions.VideoHandler;
+import handlers.wishlist.ListHandler;
+import handlers.wishlist.WishHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -35,46 +55,55 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.SocketException;
 import java.sql.Connection;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.Map;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
+/**
+ *
+ * @author shima
+ */
 public class ClientHandler {
 
     private final Socket client;
 
-    private static final Map<String, Integer> ACTIVE_SESSIONS =
-            new ConcurrentHashMap<>();
-
     private final LoginHandler loginHandler = new LoginHandler();
     private final RegisterHandler registerHandler = new RegisterHandler();
     private final ProfileHandler profileHandler = new ProfileHandler();
+    private final UpdateProfileHandler updateProfileHandler = new UpdateProfileHandler();
+    private final ChatHandler chatHandler = new ChatHandler();
     private final FriendHandler friendHandler = new FriendHandler();
+    private final CatalogHandler catalogHandler = new CatalogHandler();
+    private final WishHandler wishHandler = new WishHandler();
+    private final ListHandler listHandler = new ListHandler();
 
-    private final UpdateProfileHandler updateProfileHandler =
-            new UpdateProfileHandler();
+    private int currentUserId = -1;
+
+    private static final int TEST_USER_ID = -1;
 
     public ClientHandler(Socket client) {
         this.client = client;
     }
 
-    private int getAuthenticatedUserId(String token) {
+    private int userId() {
+        return currentUserId > 0 ? currentUserId : TEST_USER_ID;
+    }
 
-        if (token == null || token.isBlank()) {
-            return -1;
+    private boolean requireLogin(ObjectOutputStream out) throws IOException {
+        if (userId() > 0) {
+            return true;
         }
-
-        return ACTIVE_SESSIONS.getOrDefault(token, -1);
+        out.reset();
+        out.writeObject("NOT_LOGGED_IN");
+        out.flush();
+        return false;
     }
 
     public void serve() {
 
         try (
-                Socket socket = client;
-                ObjectOutputStream out =
-                        new ObjectOutputStream(socket.getOutputStream())
+            Socket socket = client;
+            ObjectOutputStream out =
+                    new ObjectOutputStream(socket.getOutputStream())
         ) {
 
             out.flush();
@@ -92,72 +121,61 @@ public class ClientHandler {
                         break;
                     }
 
-                    System.out.println(
-                            "Received from client: " + request
-                    );
+                    System.out.println("Received from client: " + request);
 
                     Object response;
 
                     if (request instanceof LoginRequest loginRequest) {
 
-                        LoginResponse loginResponse =
-                                loginHandler.handleLogin(loginRequest);
+                        response = loginHandler.handleLogin(loginRequest);
 
-                        if (loginResponse.isSuccess()
-                                && loginResponse.getUserId() > 0) {
+                        if (response instanceof LoginResponse loginResponse
+                                && loginResponse.isSuccess()) {
 
-                            String token = UUID.randomUUID().toString();
+                            currentUserId = loginResponse.getUserId();
 
-                            ACTIVE_SESSIONS.put(
-                                    token,
-                                    loginResponse.getUserId()
+                            System.out.println(
+                                    "Logged in on this connection: user "
+                                    + currentUserId
                             );
-
-                            loginResponse.setSessionToken(token);
                         }
-
-                        response = loginResponse;
 
                     } else if (request instanceof RegisterRequest registerRequest) {
 
-                        response =
-                                registerHandler.handleRegister(registerRequest);
+                        response = registerHandler.handleRegister(registerRequest);
 
                     } else if (request instanceof ProfileRequest profileRequest) {
 
-                        response =
-                                profileHandler.handleGetProfile(profileRequest);
+                        response = profileHandler.handleGetProfile(profileRequest);
 
                     } else if (request instanceof UpdateProfileRequest updateRequest) {
 
-                        response =
-                                updateProfileHandler.handleUpdateProfile(updateRequest);
+                        response = updateProfileHandler.handleUpdateProfile(updateRequest);
 
                     } else if (request instanceof NotificationRequest notificationRequest) {
 
-                        response =
-                                NotificationHandler.handle(notificationRequest);
+                        response = NotificationHandler.handle(notificationRequest);
 
                     } else if (request instanceof ContributionRequest contributionRequest) {
 
-                        response =
-                                ContributionHandler.handle(contributionRequest);
+                        response = ContributionHandler.handle(contributionRequest);
+
+                    // =========================
+                    // Secret Chat
+                    // =========================
 
                     } else if (request instanceof SecretChatRequest secretChatRequest) {
 
                         SecretChatResponse secretChatResponse =
                                 new SecretChatResponse();
 
-                        int authenticatedUserId =
-                                getAuthenticatedUserId(
-                                        secretChatRequest.getSessionToken()
-                                );
+                        int authenticatedUserId = userId();
 
                         if (authenticatedUserId <= 0) {
 
                             secretChatResponse.setSuccess(false);
                             secretChatResponse.setMessage(
-                                    "Unauthorized: Invalid session."
+                                    "Please login before using secret chat."
                             );
 
                         } else if (secretChatRequest.getAction()
@@ -239,44 +257,66 @@ public class ClientHandler {
 
                             try {
 
-                                List<com.iwish.shared.dto.ConversationDTO> conversations
-                                        = new ArrayList<>();
+                                List<ConversationDTO> conversations =
+                                        new ArrayList<>();
 
                                 for (Long giftId :
                                         SecretChatHandler.getGiftIdsForMember(
-                                                authenticatedUserId)) {
+                                                authenticatedUserId
+                                        )) {
 
-                                    com.iwish.shared.dto.ConversationDTO conversation
-                                            = new com.iwish.shared.dto.ConversationDTO();
+                                    ConversationDTO conversation =
+                                            new ConversationDTO();
 
-                                    conversation.setConversationId("GIFT_" + giftId);
-                                    conversation.setType(enums.ConversationType.SECRET_GROUP);
-                                    conversation.setTitle("Secret Group " + giftId);
-                                    conversation.setSubtitle("Private group chat");
+                                    conversation.setConversationId(
+                                            "GIFT_" + giftId
+                                    );
+
+                                    conversation.setType(
+                                            enums.ConversationType.SECRET_GROUP
+                                    );
+
+                                    conversation.setTitle(
+                                            "Secret Group " + giftId
+                                    );
+
+                                    conversation.setSubtitle(
+                                            "Private group chat"
+                                    );
+
                                     conversation.setGiftId(giftId);
                                     conversation.setUnreadCount(0);
 
                                     conversation.setParticipantCount(
-                                            SecretChatHandler.getMembers(giftId).size()
+                                            SecretChatHandler.getMembers(
+                                                    giftId
+                                            ).size()
                                     );
 
-                                    List<SecretChatHandler.StoredMessage> messages
-                                            = SecretChatHandler.getMessagesForMember(
+                                    List<SecretChatHandler.StoredMessage> messages =
+                                            SecretChatHandler.getMessagesForMember(
                                                     giftId,
                                                     authenticatedUserId
                                             );
 
                                     if (!messages.isEmpty()) {
+
                                         conversation.setLastMessage(
-                                                messages.get(messages.size() - 1).getMessage()
+                                                messages.get(
+                                                        messages.size() - 1
+                                                ).getMessage()
                                         );
                                     }
 
                                     conversations.add(conversation);
                                 }
 
-                                secretChatResponse.setConversations(conversations);
+                                secretChatResponse.setConversations(
+                                        conversations
+                                );
+
                                 secretChatResponse.setSuccess(true);
+
                                 secretChatResponse.setMessage(
                                         "Secret conversations loaded successfully."
                                 );
@@ -286,6 +326,7 @@ public class ClientHandler {
                                 e.printStackTrace();
 
                                 secretChatResponse.setSuccess(false);
+
                                 secretChatResponse.setMessage(
                                         "Failed to load secret conversations: "
                                         + e.getMessage()
@@ -351,9 +392,11 @@ public class ClientHandler {
                                     }
 
                                     secretChatResponse.setSuccess(true);
+
                                     secretChatResponse.setMessage(
                                             "Messages loaded successfully."
                                     );
+
                                     secretChatResponse.setMessages(messages);
 
                                 } catch (SecurityException e) {
@@ -438,10 +481,14 @@ public class ClientHandler {
                                     sentMessages.add(messageDTO);
 
                                     secretChatResponse.setSuccess(true);
+
                                     secretChatResponse.setMessage(
                                             "Message sent successfully."
                                     );
-                                    secretChatResponse.setMessages(sentMessages);
+
+                                    secretChatResponse.setMessages(
+                                            sentMessages
+                                    );
 
                                 } catch (SecurityException e) {
 
@@ -478,40 +525,174 @@ public class ClientHandler {
 
                         response = secretChatResponse;
 
-                    } else if (request instanceof String friendsRequest
-                            && friendsRequest.startsWith("GET_FRIENDS:")) {
+                    // =========================
+                    // Existing Video and Chat Features
+                    // =========================
 
-                        String token = friendsRequest.substring(
-                                "GET_FRIENDS:".length()
+                    } else if (request instanceof VideoRequest videoRequest) {
+
+                        response = VideoHandler.handle(videoRequest);
+
+                    } else if (request instanceof SendChatMessageRequest sendChatMessageRequest){
+
+                        chatHandler.handleSendMessage(
+                                userId(),
+                                sendChatMessageRequest,
+                                out
                         );
 
-                        int authenticatedUserId =
-                                getAuthenticatedUserId(token);
+                        continue;
 
-                        if (authenticatedUserId <= 0) {
+                    } else if (request instanceof GetChatHistoryRequest historyRequest) {
 
-                            FriendResponse friendResponse =
-                                    new FriendResponse();
+                        chatHandler.handleGetChatHistory(
+                                userId(),
+                                historyRequest,
+                                out
+                        );
 
-                            friendResponse.setSuccess(false);
-                            friendResponse.setMessage(
-                                    "Unauthorized: Invalid session."
-                            );
-                            friendResponse.setFriends(new ArrayList<>());
+                        continue;
 
-                            out.reset();
-                            out.writeObject(friendResponse);
-                            out.flush();
+                    } else if (request instanceof CatalogRequest catalogRequest) {
 
-                        } else {
+                        response = catalogHandler.handle(catalogRequest);
 
-                            friendHandler.handleGetFriends(
-                                    authenticatedUserId,
-                                    out
+                    } else if (request instanceof AddWishRequest addWishRequest) {
+
+                        try {
+
+                            response = wishHandler.handle(addWishRequest);
+
+                        } catch (Exception e) {
+
+                            e.printStackTrace();
+
+                            response = AddWishResponse.error(
+                                    "Server error. Please try again."
                             );
                         }
 
+                    } else if (request instanceof GetWishesRequest getWishesRequest) {
+
+                        try {
+
+                            response = wishHandler.handle(getWishesRequest);
+
+                        } catch (Exception e) {
+
+                            e.printStackTrace();
+
+                            response = GetWishesResponse.error(
+                                    "Server error. Please try again."
+                            );
+                        }
+
+                    } else if (request instanceof ListRequest listRequest) {
+
+                        try {
+
+                            response = listHandler.handle(listRequest);
+
+                        } catch (Exception e) {
+
+                            e.printStackTrace();
+
+                            response = ListResponse.error(
+                                    "Server error. Please try again."
+                            );
+                        }
+
+                    } else if (request instanceof SendFriendRequestRequest sendRequest) {
+
+                        if (!requireLogin(out)) continue;
+
+                        friendHandler.handleSendFriendRequest(
+                                userId(),
+                                sendRequest,
+                                out
+                        );
+
                         continue;
+
+                    } else if (request instanceof CancelFriendRequestRequest cancelRequest) {
+
+                        friendHandler.handleCancelOutgoingRequest(
+                                userId(),
+                                cancelRequest,
+                                out
+                        );
+
+                        continue;
+
+                    } else if (request instanceof AcceptFriendRequestRequest acceptRequest) {
+
+                        friendHandler.handleAcceptIncomingRequest(
+                                userId(),
+                                acceptRequest,
+                                out
+                        );
+
+                        continue;
+
+                    } else if (request instanceof DeclineFriendRequestRequest declineRequest) {
+
+                        friendHandler.handleDeclineIncomingRequest(
+                                userId(),
+                                declineRequest,
+                                out
+                        );
+
+                        continue;
+
+                    } else if (request instanceof RemoveFriendRequest removeFriendRequest) {
+
+                        friendHandler.handleRemoveFriend(
+                                userId(),
+                                removeFriendRequest,
+                                out
+                        );
+
+                        continue;
+
+                    } else if (request instanceof String command) {
+
+                        if ("PING".equals(command)) {
+
+                            response = "PONG";
+
+                        } else if ("GET_FRIENDS".equals(command)) {
+
+                            friendHandler.handleGetFriends(
+                                    userId(),
+                                    out
+                            );
+
+                            continue;
+
+                        } else if ("GET_OUTGOING_REQUESTS".equals(command)) {
+
+                            friendHandler.handleGetOutgoingRequests(
+                                    userId(),
+                                    out
+                            );
+
+                            continue;
+
+                        } else if ("GET_INCOMING_REQUESTS".equals(command)) {
+
+                            friendHandler.handleGetIncomingRequests(
+                                    userId(),
+                                    out
+                            );
+
+                            continue;
+
+                        } else {
+
+                            throw new IOException(
+                                    "Unsupported command: " + command
+                            );
+                        }
 
                     } else {
 

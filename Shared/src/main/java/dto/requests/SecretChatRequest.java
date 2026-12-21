@@ -77,7 +77,7 @@ public class SecretChatRequest implements Serializable {
     public void setMessage(String message) {
         this.message = message;
     }
-    
+
     public String getSessionToken() {
     return sessionToken;
 }

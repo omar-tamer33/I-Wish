@@ -127,8 +127,8 @@ public class SecretChatHandler {
 
         return true;
     }
-    
-    
+
+
     public static synchronized List<Long> getGiftIdsForMember(
         int userId) throws IOException {
 
@@ -168,7 +168,7 @@ public class SecretChatHandler {
 
     return giftIds;
 }
-    
+
 
     public static synchronized StoredMessage saveMessage(
             long giftId,

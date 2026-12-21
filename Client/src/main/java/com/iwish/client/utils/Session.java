@@ -24,7 +24,7 @@ public final class Session {
     public static void setSessionToken(String token) {
         sessionToken = token;
     }
-    
+
 
     public static boolean isLoggedIn() {
     return currentUserId > 0 && sessionToken != null

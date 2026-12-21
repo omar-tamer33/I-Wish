@@ -35,7 +35,7 @@ public class SignInController implements Initializable {
 private void handleCreateAccount() throws IOException {
     App.setRoot("/views/authentication/CreateAccount.fxml");
 }
-    
+
 
 @FXML
 private void handleSignIn() {

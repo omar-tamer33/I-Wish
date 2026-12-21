@@ -1,6 +1,9 @@
 
 package network;
 
+import com.iwish.client.network.ServerConnection;
+import com.iwish.client.utils.Session;
+
 import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
@@ -13,51 +16,25 @@ import dto.response.ProfileResponse;
 import dto.response.UpdateProfileResponse;
 import dto.response.SecretChatResponse;
 
-import com.iwish.client.utils.Session;
-
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.net.InetSocketAddress;
-import java.net.Socket;
 
 public class ClientNetwork {
 
-    private static final String HOST = "127.0.0.1";
-    private static final int PORT = 5005;
-
     private Object sendRequest(Object request) throws IOException {
 
-        try (Socket socket = new Socket()) {
+        try {
+            return ServerConnection.send(request);
 
-            socket.connect(
-                    new InetSocketAddress(HOST, PORT),
-                    5000
+        } catch (ClassNotFoundException e) {
+            throw new IOException(
+                    "Could not read server response.", e
             );
-
-            socket.setSoTimeout(10000);
-
-            ObjectOutputStream output =
-                    new ObjectOutputStream(socket.getOutputStream());
-
-            output.flush();
-
-            ObjectInputStream input =
-                    new ObjectInputStream(socket.getInputStream());
-
-            output.writeObject(request);
-            output.flush();
-
-            try {
-                return input.readObject();
-
-            } catch (ClassNotFoundException e) {
-                throw new IOException(
-                        "Could not read server response.", e
-                );
-            }
         }
     }
+
+    // =========================
+    // Existing Client Requests
+    // =========================
 
     public LoginResponse login(String email, String password)
             throws IOException {
@@ -119,10 +96,14 @@ public class ClientNetwork {
         );
     }
 
+    // =========================
+    // Secret Chat Requests
+    // =========================
+
     public SecretChatResponse sendSecretChatMessage(
             long giftId, String message) throws IOException {
 
-        if (!Session.isLoggedIn()) {
+        if (Session.getCurrentUserId() <= 0) {
             throw new IOException("You are not logged in.");
         }
 
@@ -134,10 +115,6 @@ public class ClientNetwork {
 
         request.setGiftId(giftId);
         request.setMessage(message);
-
-        request.setSessionToken(
-                Session.getSessionToken()
-        );
 
         Object response = sendRequest(request);
 
@@ -153,7 +130,7 @@ public class ClientNetwork {
     public SecretChatResponse joinSecretGroupAfterContribution(
             long giftId) throws IOException {
 
-        if (!Session.isLoggedIn()) {
+        if (Session.getCurrentUserId() <= 0) {
             throw new IOException("You are not logged in.");
         }
 
@@ -165,10 +142,6 @@ public class ClientNetwork {
 
         request.setGiftId(giftId);
 
-        request.setSessionToken(
-                Session.getSessionToken()
-        );
-
         Object response = sendRequest(request);
 
         if (response instanceof SecretChatResponse) {
@@ -179,48 +152,48 @@ public class ClientNetwork {
                 "Invalid secret chat join response from server."
         );
     }
-    
-    
-    public SecretChatResponse getSecretConversations() throws IOException {
 
-    if (!Session.isLoggedIn()) {
+    public SecretChatResponse getSecretConversations()
+            throws IOException {
+
+        if (Session.getCurrentUserId() <= 0) {
+            return null;
+        }
+
+        SecretChatRequest request =
+                new SecretChatRequest(
+                        SecretChatRequest.Action.GET_CONVERSATIONS
+                );
+
+        Object response = sendRequest(request);
+
+        if (response instanceof SecretChatResponse) {
+            return (SecretChatResponse) response;
+        }
+
         return null;
     }
 
-    SecretChatRequest request =
-            new SecretChatRequest(SecretChatRequest.Action.GET_CONVERSATIONS);
+    public SecretChatResponse getSecretChatMessages(long giftId)
+            throws IOException {
 
-    request.setSessionToken(Session.getSessionToken());
+        if (Session.getCurrentUserId() <= 0 || giftId <= 0) {
+            return null;
+        }
 
-    Object response = sendRequest(request);
+        SecretChatRequest request =
+                new SecretChatRequest(
+                        SecretChatRequest.Action.GET_MESSAGES
+                );
 
-    if (response instanceof SecretChatResponse) {
-        return (SecretChatResponse) response;
-    }
+        request.setGiftId(giftId);
 
-    return null;
-}
+        Object response = sendRequest(request);
 
-public SecretChatResponse getSecretChatMessages(long giftId)throws IOException {
+        if (response instanceof SecretChatResponse) {
+            return (SecretChatResponse) response;
+        }
 
-    if (!Session.isLoggedIn() || giftId <= 0) {
         return null;
     }
-
-    SecretChatRequest request =
-            new SecretChatRequest(SecretChatRequest.Action.GET_MESSAGES);
-
-    request.setGiftId(giftId);
-    request.setSessionToken(Session.getSessionToken());
-
-    Object response = sendRequest(request);
-
-    if (response instanceof SecretChatResponse) {
-        return (SecretChatResponse) response;
-    }
-
-    return null;
 }
-
-}
-

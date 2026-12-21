@@ -22,14 +22,14 @@ public class FriendDAO {
     public List<FriendDTO> getFriends(int userId) throws SQLException {
 
     List<FriendDTO> friends = new ArrayList<>();
-    
+
     Connection con = null;
     PreparedStatement ps = null;
     ResultSet rs = null;
 
     String sql =
     "SELECT U.ID, U.FULL_NAME, U.EMAIL, " +
-    "U.AVATAR_ID, U.BIRTHDATE " +
+    "U.AVATAR_URL, U.BIRTHDATE " +
     "FROM USERS U " +
     "JOIN FRIEND_REQUESTS F " +
     "ON U.ID = CASE " +
@@ -38,7 +38,7 @@ public class FriendDAO {
     "WHERE (F.REQUESTER_ID = ? OR F.RECEIVER_ID = ?) " +
     "AND F.STATUS = 'accepted' " +
     "AND U.IS_ACTIVE = TRUE";
-    
+
     try {
     con = DatabaseConnection.getConnection();
 
@@ -57,7 +57,7 @@ public class FriendDAO {
         friend.setId(rs.getInt("ID"));
         friend.setFullName(rs.getString("FULL_NAME"));
         friend.setEmail(rs.getString("EMAIL"));
-        friend.setAvatarId(rs.getString("AVATAR_ID"));
+        friend.setAvatarUrl(rs.getString("AVATAR_URL"));
 
         java.sql.Date birthDate = rs.getDate("BIRTHDATE");
 
@@ -81,4 +81,56 @@ public class FriendDAO {
 }
 return friends;
     }
+
+
+    public boolean removeFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        throw new IllegalArgumentException("Invalid user IDs");
+    }
+
+    String sql =
+            "DELETE FROM FRIEND_REQUESTS " +
+            "WHERE STATUS = 'accepted' " +
+            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
+            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
+
+    try (Connection con = DatabaseConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, userId);
+        ps.setInt(2, friendId);
+        ps.setInt(3, friendId);
+        ps.setInt(4, userId);
+
+        return ps.executeUpdate() > 0;
+    }
+}
+
+
+public boolean isFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        return false;
+    }
+
+    String sql =
+            "SELECT 1 FROM FRIEND_REQUESTS " +
+            "WHERE STATUS = 'accepted' " +
+            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
+            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
+
+    try (Connection con = DatabaseConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, userId);
+        ps.setInt(2, friendId);
+        ps.setInt(3, friendId);
+        ps.setInt(4, userId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    }
+}
 }

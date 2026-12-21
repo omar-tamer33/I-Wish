@@ -9,5 +9,5 @@ package storage;
  * @author yahia_936a
  */
 public class SecretChatFileStorage {
-    
+
 }
