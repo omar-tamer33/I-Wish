@@ -1,4 +1,3 @@
-
 package com.iwish.server.dao;
 
 import models.User;
@@ -84,7 +83,7 @@ public class UserDAO {
         String query =
                 "INSERT INTO USERS "
                 + "(FULL_NAME, EMAIL, PASSWORD_HASH, "
-                + "BIRTH_DATE, AVATAR_ID) "
+                + "BIRTHDATE, AVATAR_ID) "
                 + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
@@ -101,13 +100,11 @@ public class UserDAO {
         }
     }
 
-  
-
     public User findUserById(int userId) throws SQLException {
 
         String query =
                 "SELECT ID, FULL_NAME, EMAIL, "
-                + "BIRTH_DATE, AVATAR_ID "
+                + "BIRTHDATE, AVATAR_ID "
                 + "FROM USERS WHERE ID = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
@@ -120,7 +117,7 @@ public class UserDAO {
 
                 if (resultSet.next()) {
 
-                    Date sqlDate = resultSet.getDate("BIRTH_DATE");
+                    Date sqlDate = resultSet.getDate("BIRTHDATE");
 
                     LocalDate birthDate = (sqlDate == null)
                             ? null
@@ -139,8 +136,7 @@ public class UserDAO {
             }
         }
     }
-    
-    
+
     public boolean updateUserProfile(
             int userId,
             String fullName,
@@ -150,7 +146,7 @@ public class UserDAO {
         String query =
                 "UPDATE USERS SET "
                 + "FULL_NAME = ?, "
-                + "BIRTH_DATE = ?, "
+                + "BIRTHDATE = ?, "
                 + "AVATAR_ID = ? "
                 + "WHERE ID = ?";
 

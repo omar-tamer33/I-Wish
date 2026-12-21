@@ -14,7 +14,7 @@ public class DatabaseInitializer {
             + "FULL_NAME VARCHAR(100), "
             + "EMAIL VARCHAR(255) NOT NULL UNIQUE, "
             + "PASSWORD_HASH VARCHAR(255) NOT NULL, "
-            + "BIRTH_DATE DATE NOT NULL, "
+            + "BIRTHDATE DATE NOT NULL, "
             + "AVATAR_ID VARCHAR(100), "
             + "IS_ACTIVE BOOLEAN NOT NULL DEFAULT TRUE"
             + ")";
@@ -36,7 +36,7 @@ public class DatabaseInitializer {
             requireColumn(connection, "ID");
             requireColumn(connection, "EMAIL");
             requireColumn(connection, "PASSWORD_HASH");
-            requireColumn(connection, "BIRTH_DATE");
+            requireColumn(connection, "BIRTHDATE");
             requireColumn(connection, "IS_ACTIVE");
 
             System.out.println("USERS table is ready!");

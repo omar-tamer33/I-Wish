@@ -1,14 +1,20 @@
+
 package network;
 
 import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
+import dto.requests.UpdateProfileRequest;
+import dto.requests.SecretChatRequest;
 
 import dto.response.LoginResponse;
 import dto.response.RegisterResponse;
 import dto.response.ProfileResponse;
-import dto.requests.UpdateProfileRequest;
 import dto.response.UpdateProfileResponse;
+import dto.response.SecretChatResponse;
+
+import com.iwish.client.utils.Session;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -42,17 +48,17 @@ public class ClientNetwork {
             output.writeObject(request);
             output.flush();
 
-            return input.readObject();
+            try {
+                return input.readObject();
 
-        } catch (ClassNotFoundException e) {
-
-            throw new IOException(
-                    "Could not read server response.", e
-            );
+            } catch (ClassNotFoundException e) {
+                throw new IOException(
+                        "Could not read server response.", e
+                );
+            }
         }
     }
 
-    // LOGIN
     public LoginResponse login(String email, String password)
             throws IOException {
 
@@ -68,7 +74,6 @@ public class ClientNetwork {
         throw new IOException("Invalid login response from server.");
     }
 
-    // REGISTER
     public RegisterResponse register(RegisterRequest request)
             throws IOException {
 
@@ -83,7 +88,6 @@ public class ClientNetwork {
         );
     }
 
-    // GET USER PROFILE
     public ProfileResponse getProfile(int userId)
             throws IOException {
 
@@ -100,20 +104,79 @@ public class ClientNetwork {
                 "Invalid profile response from server."
         );
     }
-    
+
     public UpdateProfileResponse updateProfile(
-        UpdateProfileRequest request) throws IOException {
+            UpdateProfileRequest request) throws IOException {
 
-    Object response = sendRequest(request);
+        Object response = sendRequest(request);
 
-    if (response instanceof UpdateProfileResponse) {
-        return (UpdateProfileResponse) response;
+        if (response instanceof UpdateProfileResponse) {
+            return (UpdateProfileResponse) response;
+        }
+
+        throw new IOException(
+                "Invalid update profile response from server."
+        );
     }
 
-    throw new IOException(
-            "Invalid update profile response from server."
-    );
-}
-    
-    
+    public SecretChatResponse sendSecretChatMessage(
+            long giftId, String message) throws IOException {
+
+        if (!Session.isLoggedIn()) {
+            throw new IOException("You are not logged in.");
+        }
+
+        SecretChatRequest request = new SecretChatRequest();
+
+        request.setAction(
+                SecretChatRequest.Action.SEND_MESSAGE
+        );
+
+        request.setGiftId(giftId);
+        request.setMessage(message);
+
+        request.setSessionToken(
+                Session.getSessionToken()
+        );
+
+        Object response = sendRequest(request);
+
+        if (response instanceof SecretChatResponse) {
+            return (SecretChatResponse) response;
+        }
+
+        throw new IOException(
+                "Invalid secret chat response from server."
+        );
+    }
+
+    public SecretChatResponse joinSecretGroupAfterContribution(
+            long giftId) throws IOException {
+
+        if (!Session.isLoggedIn()) {
+            throw new IOException("You are not logged in.");
+        }
+
+        SecretChatRequest request = new SecretChatRequest();
+
+        request.setAction(
+                SecretChatRequest.Action.JOIN_AFTER_CONTRIBUTION
+        );
+
+        request.setGiftId(giftId);
+
+        request.setSessionToken(
+                Session.getSessionToken()
+        );
+
+        Object response = sendRequest(request);
+
+        if (response instanceof SecretChatResponse) {
+            return (SecretChatResponse) response;
+        }
+
+        throw new IOException(
+                "Invalid secret chat join response from server."
+        );
+    }
 }

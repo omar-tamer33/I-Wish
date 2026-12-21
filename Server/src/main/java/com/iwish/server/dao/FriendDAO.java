@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -28,7 +29,7 @@ public class FriendDAO {
 
     String sql =
     "SELECT U.ID, U.FULL_NAME, U.EMAIL, " +
-    "U.AVATAR_URL, U.BIRTH_DATE " +
+    "U.AVATAR_ID, U.BIRTHDATE " +
     "FROM USERS U " +
     "JOIN FRIEND_REQUESTS F " +
     "ON U.ID = CASE " +
@@ -56,8 +57,13 @@ public class FriendDAO {
         friend.setId(rs.getInt("ID"));
         friend.setFullName(rs.getString("FULL_NAME"));
         friend.setEmail(rs.getString("EMAIL"));
-        friend.setAvatarUrl(rs.getString("AVATAR_URL"));
-        friend.setBirthDate(rs.getDate("BIRTH_DATE").toLocalDate());
+        friend.setAvatarId(rs.getString("AVATAR_ID"));
+
+        java.sql.Date birthDate = rs.getDate("BIRTHDATE");
+
+        if (birthDate != null) {
+            friend.setBirthDate(birthDate.toLocalDate());
+        }
 
         friends.add(friend);
     }

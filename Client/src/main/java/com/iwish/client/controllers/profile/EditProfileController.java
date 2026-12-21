@@ -5,27 +5,34 @@ import com.iwish.client.App;
 import com.iwish.client.MainLayoutController;
 import com.iwish.client.utils.Session;
 
+import dto.requests.UpdateProfileRequest;
 import dto.response.ProfileResponse;
+import dto.response.UpdateProfileResponse;
+
 import models.User;
 import network.ClientNetwork;
 
 import java.net.URL;
-import java.util.ResourceBundle;
-import dto.requests.UpdateProfileRequest;
-import dto.response.UpdateProfileResponse;
 import java.time.LocalDate;
-import javafx.collections.FXCollections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.ResourceBundle;
+
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 
-import javafx.scene.control.ComboBox;
+import javafx.geometry.Pos;
+
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 
 public class EditProfileController implements Initializable {
 
@@ -36,9 +43,16 @@ public class EditProfileController implements Initializable {
     private DatePicker birthdayPicker;
 
     @FXML
-    private ComboBox<String> avatarComboBox;
+    private HBox avatarContainer;
 
     private MainLayoutController mainLayoutController;
+
+    // Stores the currently selected avatar ID.
+    private String selectedAvatarId;
+
+    // Stores each avatar's visual container.
+    private final Map<String, StackPane> avatarTiles =
+            new LinkedHashMap<>();
 
     public void setMainLayoutController(
             MainLayoutController mainLayoutController) {
@@ -49,98 +63,143 @@ public class EditProfileController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
 
-        configureAvatarComboBox();
+        configureAvatars();
 
         loadProfile();
     }
 
-    private void configureAvatarComboBox() {
+    // Creates the horizontal avatar choices.
+    private void configureAvatars() {
 
-        avatarComboBox.setItems(
-                FXCollections.observableArrayList(
-                        "avatar1",
-                        "avatar2",
-                        "avatar3",
-                        "avatar4",
-                        "avatar5",
-                        "avatar6"
-                )
-        );
+        avatarContainer.getChildren().clear();
+        avatarTiles.clear();
 
-        avatarComboBox.setCellFactory(
-                listView -> createAvatarCell()
-        );
+        String[] avatarIds = {
+            "avatar1",
+            "avatar2",
+            "avatar3",
+            "avatar4",
+            "avatar5",
+            "avatar6"
+        };
 
-        avatarComboBox.setButtonCell(
-                createAvatarCell()
-        );
-    }
+        for (String avatarId : avatarIds) {
 
-   
-private ListCell<String> createAvatarCell() {
+            String imagePath = getAvatarPath(avatarId);
 
-    return new ListCell<String>() {
+            URL imageUrl = imagePath == null
+                    ? null
+                    : getClass().getResource(imagePath);
 
-        private final ImageView avatarView = new ImageView();
+            if (imageUrl == null) {
 
-        {
-            avatarView.setFitWidth(55);
-            avatarView.setFitHeight(55);
+                System.err.println(
+                        "Avatar image not found: " + imagePath
+                );
+
+                continue;
+            }
+
+            Image image = new Image(
+                    imageUrl.toExternalForm(),
+                    42,
+                    42,
+                    true,
+                    true
+            );
+
+            if (image.isError()) {
+
+                System.err.println(
+                        "Could not load avatar: " + imagePath
+                );
+
+                continue;
+            }
+
+            ImageView avatarView = new ImageView(image);
+
+            avatarView.setFitWidth(42);
+            avatarView.setFitHeight(42);
             avatarView.setPreserveRatio(true);
             avatarView.setSmooth(true);
+
+            StackPane avatarTile = new StackPane(avatarView);
+
+            avatarTile.setAlignment(Pos.CENTER);
+
+            avatarTile.setMinSize(54, 54);
+            avatarTile.setPrefSize(54, 54);
+            avatarTile.setMaxSize(54, 54);
+
+            avatarTile.setStyle(
+                    "-fx-background-color: #F3F7F3;"
+                    + "-fx-background-radius: 12;"
+                    + "-fx-border-color: #DCE8DE;"
+                    + "-fx-border-radius: 12;"
+                    + "-fx-border-width: 2;"
+                    + "-fx-cursor: hand;"
+            );
+
+            // Correct way to attach a Tooltip to a StackPane.
+            Tooltip.install(
+                    avatarTile,
+                    new Tooltip("Choose " + avatarId)
+            );
+
+            // Select the avatar when the user clicks it.
+            avatarTile.setOnMouseClicked(event -> {
+                selectAvatar(avatarId);
+            });
+
+            avatarTiles.put(avatarId, avatarTile);
+
+            avatarContainer.getChildren().add(avatarTile);
+        }
+    }
+
+    // Selects an avatar and highlights it visually.
+    private void selectAvatar(String avatarId) {
+
+        if (avatarId == null ||
+                !avatarTiles.containsKey(avatarId)) {
+
+            return;
         }
 
-        @Override
-        protected void updateItem(String avatarId, boolean empty) {
+        selectedAvatarId = avatarId;
 
-            super.updateItem(avatarId, empty);
+        for (Map.Entry<String, StackPane> entry
+                : avatarTiles.entrySet()) {
 
-            if (empty || avatarId == null) {
+            StackPane tile = entry.getValue();
 
-                setText(null);
-                setGraphic(null);
+            if (entry.getKey().equals(selectedAvatarId)) {
+
+                tile.setStyle(
+                        "-fx-background-color: #EAF2EB;"
+                        + "-fx-background-radius: 12;"
+                        + "-fx-border-color: #174D3B;"
+                        + "-fx-border-radius: 12;"
+                        + "-fx-border-width: 3;"
+                        + "-fx-cursor: hand;"
+                );
 
             } else {
 
-                String imagePath = getAvatarPath(avatarId);
-
-                URL imageUrl = imagePath == null
-                        ? null
-                        : getClass().getResource(imagePath);
-
-                if (imageUrl != null) {
-
-                    avatarView.setImage(
-                            new Image(
-                                    imageUrl.toExternalForm(),
-                                    55,
-                                    55,
-                                    true,
-                                    true
-                            )
-                    );
-
-                    setGraphic(avatarView);
-
-                } else {
-
-                    setGraphic(null);
-                    System.err.println(
-                            "Avatar image not found: " + imagePath
-                    );
-                }
-
-                setText(null);
-                setContentDisplay(
-                        javafx.scene.control.ContentDisplay.GRAPHIC_ONLY
+                tile.setStyle(
+                        "-fx-background-color: #F3F7F3;"
+                        + "-fx-background-radius: 12;"
+                        + "-fx-border-color: #DCE8DE;"
+                        + "-fx-border-radius: 12;"
+                        + "-fx-border-width: 2;"
+                        + "-fx-cursor: hand;"
                 );
-
-                setPrefHeight(65);
             }
         }
-    };
-}
+    }
 
+    // Loads the current user's profile from the server.
     private void loadProfile() {
 
         int userId = Session.getCurrentUserId();
@@ -203,6 +262,7 @@ private ListCell<String> createAvatarCell() {
         thread.start();
     }
 
+    // Displays the user's existing profile information.
     private void displayUser(User user) {
 
         fullNameField.setText(
@@ -213,9 +273,10 @@ private ListCell<String> createAvatarCell() {
 
         birthdayPicker.setValue(user.getBirthDate());
 
-        avatarComboBox.setValue(user.getAvatarId());
+        selectAvatar(user.getAvatarId());
     }
 
+    // Returns the resource path for each avatar ID.
     private String getAvatarPath(String avatarId) {
 
         if (avatarId == null) {
@@ -247,6 +308,7 @@ private ListCell<String> createAvatarCell() {
         }
     }
 
+    // Returns to the profile screen without saving changes.
     @FXML
     private void handleCancel() {
 
@@ -265,94 +327,120 @@ private ListCell<String> createAvatarCell() {
         }
     }
 
-   
-@FXML
-private void handleSave() {
+    // Validates and saves the updated profile.
+    @FXML
+    private void handleSave() {
 
-    int userId = Session.getCurrentUserId();
+        int userId = Session.getCurrentUserId();
 
-    String fullName = fullNameField.getText();
-    LocalDate birthDate = birthdayPicker.getValue();
-    String avatarId = avatarComboBox.getValue();
+        String fullName = fullNameField.getText();
 
-    if (fullName == null || fullName.isBlank()) {
-        App.showToast("Please enter your full name.", false);
-        return;
-    }
+        LocalDate birthDate = birthdayPicker.getValue();
 
-    fullName = fullName.trim();
+        String avatarId = selectedAvatarId;
 
-    if (birthDate == null) {
-        App.showToast("Please select your birthday.", false);
-        return;
-    }
-
-    if (avatarId == null || avatarId.isBlank()) {
-        App.showToast("Please select an avatar.", false);
-        return;
-    }
-
-    if (userId <= 0 || mainLayoutController == null) {
-        App.showToast("Unable to update profile.", false);
-        return;
-    }
-
-    UpdateProfileRequest request =
-            new UpdateProfileRequest(
-                    userId,
-                    fullName,
-                    birthDate,
-                    avatarId
-            );
-
-    Task<UpdateProfileResponse> task = new Task<>() {
-
-        @Override
-        protected UpdateProfileResponse call() throws Exception {
-            return new ClientNetwork().updateProfile(request);
-        }
-    };
-
-    task.setOnSucceeded(event -> {
-
-        UpdateProfileResponse response = task.getValue();
-
-        if (response == null || !response.isSuccess()) {
+        if (fullName == null || fullName.isBlank()) {
 
             App.showToast(
-                    response == null
-                    ? "Unable to update profile."
-                    : response.getMessage(),
+                    "Please enter your full name.",
                     false
             );
 
             return;
         }
 
-        App.showToast(
-                "Profile updated successfully.",
-                true
-        );
+        fullName = fullName.trim();
 
-        mainLayoutController.changeScreen(
-                "/views/profile/Profile.fxml"
-        );
-    });
+        if (birthDate == null) {
 
-    task.setOnFailed(event -> {
+            App.showToast(
+                    "Please select your birthday.",
+                    false
+            );
 
-        App.showToast(
-                "Failed to update profile.",
-                false
-        );
+            return;
+        }
 
-        task.getException().printStackTrace();
-    });
+        if (avatarId == null || avatarId.isBlank()) {
 
-    Thread thread = new Thread(task);
-    thread.setDaemon(true);
-    thread.setName("Profile-Update-Thread");
-    thread.start();
-}
+            App.showToast(
+                    "Please select an avatar.",
+                    false
+            );
 
+            return;
+        }
+
+        if (userId <= 0 || mainLayoutController == null) {
+
+            App.showToast(
+                    "Unable to update profile.",
+                    false
+            );
+
+            return;
+        }
+
+        UpdateProfileRequest request =
+                new UpdateProfileRequest(
+                        userId,
+                        fullName,
+                        birthDate,
+                        avatarId
+                );
+
+        Task<UpdateProfileResponse> task = new Task<>() {
+
+            @Override
+            protected UpdateProfileResponse call() throws Exception {
+
+                return new ClientNetwork().updateProfile(request);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            UpdateProfileResponse response = task.getValue();
+
+            if (response == null || !response.isSuccess()) {
+
+                App.showToast(
+                        response == null
+                        ? "Unable to update profile."
+                        : response.getMessage(),
+                        false
+                );
+
+                return;
+            }
+
+App.showToast(
+        "Profile updated successfully.",
+        true
+);
+
+mainLayoutController.refreshHeaderProfile();
+
+mainLayoutController.changeScreen(
+        "/views/profile/Profile.fxml"
+);
+        });
+
+        task.setOnFailed(event -> {
+
+            App.showToast(
+                    "Failed to update profile.",
+                    false
+            );
+
+            task.getException().printStackTrace();
+        });
+
+        Thread thread = new Thread(task);
+
+        thread.setDaemon(true);
+        thread.setName("Profile-Update-Thread");
+
+        thread.start();
+    }
 }

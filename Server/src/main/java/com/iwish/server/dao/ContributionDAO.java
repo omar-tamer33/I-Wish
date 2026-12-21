@@ -56,4 +56,22 @@ public class ContributionDAO {
             }
         }
     }
+    
+    public boolean hasContributed(long itemId, int contributorId)
+        throws SQLException {
+
+    String sql = "SELECT 1 FROM contributions "
+            + "WHERE wishlist_item_id = ? AND contributor_id = ?";
+
+    try (PreparedStatement ps = connection.prepareStatement(sql)) {
+
+        ps.setLong(1, itemId);
+        ps.setInt(2, contributorId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    }
+}
+    
 }

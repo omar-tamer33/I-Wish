@@ -2,12 +2,14 @@
 package com.iwish.client.controllers.components;
 
 import com.iwish.client.MainLayoutController;
+import com.iwish.client.App;
 import com.iwish.client.utils.Session;
 
 import dto.response.ProfileResponse;
 import models.User;
 import network.ClientNetwork;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -20,9 +22,6 @@ import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
-import com.iwish.client.App;
-import java.io.IOException;
-import com.iwish.client.utils.Session;
 
 public class HeaderController implements Initializable {
 
@@ -47,6 +46,10 @@ public class HeaderController implements Initializable {
     public void setMainLayoutController(
             MainLayoutController mainLayout) {
         this.mainLayout = mainLayout;
+    }
+
+    public void refreshHeaderProfile() {
+        loadHeaderProfile();
     }
 
     @Override
@@ -81,6 +84,9 @@ public class HeaderController implements Initializable {
                             break;
 
                         case "messagesBtn":
+                            System.out.println("MESSAGES BUTTON CLICKED");
+                            System.out.println("MainLayout: " + mainLayout);
+
                             mainLayout.changeScreen(
                                     "/views/chat/Chat.fxml");
                             break;
@@ -116,9 +122,9 @@ public class HeaderController implements Initializable {
 
             ProfileResponse response = task.getValue();
 
-            if (response == null ||
-                    !response.isSuccess() ||
-                    response.getUser() == null) {
+            if (response == null
+                    || !response.isSuccess()
+                    || response.getUser() == null) {
                 return;
             }
 
@@ -173,45 +179,68 @@ public class HeaderController implements Initializable {
                 break;
 
             default:
+                System.err.println("Unknown avatar ID: " + avatarId);
                 return;
         }
 
         URL imageUrl = getClass().getResource(imagePath);
 
-        if (imageUrl != null) {
-            Image image = new Image(imageUrl.toExternalForm(), true);
-            profileAvatarCircle.setFill(new ImagePattern(image));
+        if (imageUrl == null) {
+            System.err.println("Avatar image not found: " + imagePath);
+            return;
         }
+
+        Image image = new Image(
+                imageUrl.toExternalForm(),
+                80,
+                80,
+                true,
+                true,
+                false
+        );
+
+        if (image.isError()) {
+            System.err.println("Failed to load avatar: " + imagePath);
+
+            if (image.getException() != null) {
+                image.getException().printStackTrace();
+            }
+
+            return;
+        }
+
+        profileAvatarCircle.setFill(new ImagePattern(image));
     }
 
     @FXML
     private void handleProfile() {
 
-       System.out.println("PROFILE MENU ITEM CLICKED");
+        System.out.println("PROFILE MENU ITEM CLICKED");
 
-    if (mainLayout != null) {
-        mainLayout.changeScreen("/views/profile/Profile.fxml");
-    } else {
-        System.out.println("MainLayout is NULL!");
+        if (mainLayout != null) {
+            mainLayout.changeScreen(
+                    "/views/profile/Profile.fxml");
+        } else {
+            System.out.println("MainLayout is NULL!");
+        }
     }
+
+    @FXML
+    private void handleSignOut() {
+
+        Session.clear();
+
+        try {
+            App.setRoot("/views/authentication/SignIn.fxml");
+
+            App.showToast(
+                    "You have signed out successfully.",
+                    true
+            );
+
+        } catch (IOException e) {
+            App.showToast("Unable to sign out.", false);
+            e.printStackTrace();
+        }
     }
-    
- 
-@FXML
-private void handleSignOut() {
-
-    Session.clear();
-
-    try {
-        App.setRoot("/views/authentication/SignIn.fxml");
-
-        App.showToast("You have signed out successfully.", true);
-
-    } catch (IOException e) {
-        App.showToast("Unable to sign out.", false);
-        e.printStackTrace();
-    }
-}
-   
-    
 }

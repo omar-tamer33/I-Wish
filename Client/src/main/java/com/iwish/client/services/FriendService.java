@@ -6,6 +6,7 @@ package com.iwish.client.services;
 
 import com.iwish.client.network.ServerConnection;
 import com.iwish.shared.dto.FriendDTO;
+import com.iwish.client.utils.Session;
 import dto.response.FriendResponse;
 import java.io.IOException;
 import java.util.List;
@@ -21,7 +22,17 @@ public class FriendService {
     }
     
     public List<FriendDTO> getFriends() throws IOException, ClassNotFoundException {
-        Object received = ServerConnection.send("GET_FRIENDS");
+        
+        
+        String token = Session.getSessionToken();
+
+        if (token == null || token.isBlank()) {
+            throw new IOException("You are not logged in.");
+        }
+        
+        Object received = ServerConnection.send(
+                "GET_FRIENDS:" + token
+        );
         if (!(received instanceof FriendResponse)) {
             throw new IOException("Invalid response from server");
         }

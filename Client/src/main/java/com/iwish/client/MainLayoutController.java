@@ -85,7 +85,15 @@ public class MainLayoutController implements Initializable {
         System.getLogger(MainLayoutController.class.getName())
                 .log(System.Logger.Level.ERROR, (String) null, ex);
     }
+    
 }
+   public void refreshHeaderProfile() {
+
+    if (headerController != null) {
+        headerController.refreshHeaderProfile();
+    }
+}
+   
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         

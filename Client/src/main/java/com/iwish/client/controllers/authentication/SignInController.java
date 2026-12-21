@@ -76,6 +76,7 @@ private void handleSignIn() {
         }
 
         Session.setCurrentUserId(response.getUserId());
+        Session.setSessionToken(response.getSessionToken());
 
         App.setRoot("/fxml/MainLayout.fxml");
 
