@@ -61,19 +61,36 @@ public class OutgoingFriendRequestDAO {
     public boolean cancelOutgoingRequest(int requestId, int userId)
         throws SQLException {
 
+    String deleteNotifications =
+            "DELETE FROM NOTIFICATIONS WHERE FRIEND_REQUEST_ID IN ("
+            + "SELECT ID FROM FRIEND_REQUESTS "
+            + "WHERE ID = ? AND REQUESTER_ID = ? AND STATUS = 'pending')";
+
     String sql =
             "DELETE FROM FRIEND_REQUESTS "
             + "WHERE ID = ? "
             + "AND REQUESTER_ID = ? "
             + "AND STATUS = 'pending'";
 
-    try (Connection con = DatabaseConnection.getConnection();
-         PreparedStatement ps = con.prepareStatement(sql)) {
+    try (Connection con = DatabaseConnection.getConnection()) {
+        con.setAutoCommit(false);
+        try (PreparedStatement del = con.prepareStatement(deleteNotifications);
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-        ps.setInt(1, requestId);
-        ps.setInt(2, userId);
+            del.setInt(1, requestId);
+            del.setInt(2, userId);
+            del.executeUpdate();
 
-        return ps.executeUpdate() > 0;
+            ps.setInt(1, requestId);
+            ps.setInt(2, userId);
+            boolean deleted = ps.executeUpdate() > 0;
+
+            con.commit();
+            return deleted;
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+        }
     }
 }
 }
