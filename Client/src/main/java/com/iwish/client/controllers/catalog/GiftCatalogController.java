@@ -7,8 +7,13 @@ package com.iwish.client.controllers.catalog;
 import com.iwish.client.services.CatalogService;
 import com.iwish.client.utils.DialogHelper;
 import com.iwish.client.controllers.components.AddToListController;
+import com.iwish.client.services.ListService;
+import com.iwish.client.services.WishService;
+import com.iwish.client.utils.ListDialogs;
 import dto.requests.CatalogRequest;
+import dto.response.AddWishResponse;
 import dto.response.CatalogResponse;
+import dto.response.ListResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,12 +21,16 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.FlowPane;
+import javafx.stage.Window;
 import models.CatalogProduct;
+import models.WishList;
 
 /**
  *
@@ -39,6 +48,8 @@ public class GiftCatalogController {
     @FXML
     private FlowPane productGrid;
     private final CatalogService catalogService = new CatalogService();
+    private final ListService listService = new ListService();
+    private final WishService wishService = new WishService();
     private List<CatalogProduct> allProducts = new ArrayList<>();
     
     @FXML
@@ -120,17 +131,90 @@ public class GiftCatalogController {
     }
     
     private void addToWishList(CatalogProduct product){
-        // TODO: load the user's real lists from the Server
-        List<String> lists = List.of("Christmas wishes", "Birthday", "Someday");
-
+        Thread thread = new Thread(() -> {
+            try{
+                ListResponse response = listService.getLists();
+                Platform.runLater(() -> {
+                    if(response.isSuccess()){
+                        openAddDialog(product, response.getLists());
+                    }else{
+                        showAlert(Alert.AlertType.WARNING,
+                                "Could not load your lists", response.getMessage());
+                    }
+                });
+            }catch (Exception e){
+                e.printStackTrace();
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR,
+                        "Could not load your lists", "Could not reach the server."));
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
+    }
+    
+    private Window window() {
+        return scrollPane.getScene().getWindow();
+    }
+    
+    private void openAddDialog(CatalogProduct product, List<WishList> lists) {
+        if (lists.isEmpty()) {
+            // no list yet: create one first, then continue
+            ListDialogs.openNewList(window(), fresh -> {
+                if (!fresh.isEmpty()) {
+                    openAddDialog(product, fresh);
+                }
+            });
+            return;
+        }
+        List<String> names = new ArrayList<>();
+        for (WishList l : lists) {
+            names.add(l.getName());
+        }
         DialogHelper.<AddToListController>show(
                 ADD_TO_LIST_FXML,
-                scrollPane.getScene().getWindow(),
-                c -> c.setData(product, lists, "Christmas wishes",
-                        (p, listName) -> {
-                            // TODO: send the "add wish" request to the Server
-                            System.out.println("Add " + p.getName() + " to " + listName);
-                        }));
+                window(),
+                c -> c.setData(product, names, names.get(0),
+                        (p, listName) -> saveWish(p, findListId(lists, listName), listName)));
+    }
+    
+    private long findListId(List<WishList> lists, String name) {
+        for (WishList l : lists) {
+            if (l.getName().equalsIgnoreCase(name)) {
+                return l.getId();
+            }
+        }
+        return -1;
+    }
+
+    private void saveWish(CatalogProduct product, long listId, String listName) {
+        Thread thread = new Thread(() -> {
+            try {
+                AddWishResponse response = wishService.addWish(product.getId(), listId);
+                Platform.runLater(() -> {
+                    if (response.isSuccess()) {
+                        showAlert(Alert.AlertType.INFORMATION, "Added to your list",
+                                product.getName() + " was added to " + listName + ".");
+                    } else {
+                        showAlert(Alert.AlertType.WARNING,
+                                "Could not add the wish", response.getMessage());
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR,
+                        "Could not add the wish", "Could not reach the server."));
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
+    }
+    
+    private void showAlert(Alert.AlertType type, String title, String text) {
+        Alert alert = new Alert(type, text, ButtonType.OK);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.initOwner(window());
+        alert.show();
     }
     
     private List<CatalogProduct> fetchProducts() throws Exception{

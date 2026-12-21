@@ -4,6 +4,7 @@
  */
 package com.iwish.client.services;
 
+import com.iwish.client.utils.Session;
 import dto.requests.ListRequest;
 import dto.response.ListResponse;
 import java.io.IOException;
@@ -22,16 +23,16 @@ public class ListService {
     }
     
     public ListResponse getLists() throws IOException, ClassNotFoundException {
-        return send(ListRequest.get(OWNER_ID));
+        return send(ListRequest.get(Session.getCurrentUserId()));
     }
     public ListResponse createList(String name) throws IOException, ClassNotFoundException {
-        return send(ListRequest.create(OWNER_ID, name));
+        return send(ListRequest.create(Session.getCurrentUserId(), name));
     }
     public ListResponse renameList(long listId, String name)
             throws IOException, ClassNotFoundException {
-        return send(ListRequest.rename(OWNER_ID, listId, name));
+        return send(ListRequest.rename(Session.getCurrentUserId(), listId, name));
     }
     public ListResponse deleteList(long listId) throws IOException, ClassNotFoundException {
-        return send(ListRequest.delete(OWNER_ID, listId));
+        return send(ListRequest.delete(Session.getCurrentUserId(), listId));
     }
 }

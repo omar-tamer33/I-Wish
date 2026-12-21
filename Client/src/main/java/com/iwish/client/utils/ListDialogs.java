@@ -59,4 +59,14 @@ public class ListDialogs {
                 c.setData(name -> 
                         runRequest(() -> service.createList(name), c, onChanged)));
     }
+    public static void openEditList(Window owner, WishList list,
+                                    Consumer<List<WishList>> onChanged){
+        DialogHelper.<EditListController>show(EDIT_LIST_FXML, owner, c ->
+                c.setData(list.getName(), list.getProtectedWishes(),
+                        list.getProtectedTotal(),
+                        newName -> runRequest(
+                                () -> service.renameList(list.getId(), newName), c, onChanged),
+                        () -> runRequest(
+                                () -> service.deleteList(list.getId()), c, onChanged)));
+    }
 }
