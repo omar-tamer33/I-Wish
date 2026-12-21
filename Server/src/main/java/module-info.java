@@ -7,4 +7,5 @@ module com.iwish.server {
 
     opens com.iwish.server to javafx.fxml;
     exports com.iwish.server;
+
 }

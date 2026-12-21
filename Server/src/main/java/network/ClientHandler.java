@@ -1,27 +1,37 @@
 package network;
 
 import dto.requests.AcceptFriendRequestRequest;
+import dto.requests.AddWishRequest;
 import dto.requests.CancelFriendRequestRequest;
-import dto.requests.DeclineFriendRequestRequest;
-import dto.requests.SendFriendRequestRequest;
-import dto.requests.LoginRequest;
-import dto.requests.RegisterRequest;
-import dto.requests.ProfileRequest;
-import dto.requests.NotificationRequest;
+import dto.requests.CatalogRequest;
 import dto.requests.ContributionRequest;
+import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.GetWishesRequest;
+import dto.requests.ListRequest;
+import dto.requests.LoginRequest;
+import dto.requests.NotificationRequest;
+import dto.requests.ProfileRequest;
+import dto.requests.RegisterRequest;
 import dto.requests.RemoveFriendRequest;
+import dto.requests.SendFriendRequestRequest;
 import dto.requests.UpdateProfileRequest;
 import dto.requests.VideoRequest;
-import dto.response.LoginResponse;                         
+import dto.response.AddWishResponse;
+import dto.response.GetWishesResponse;
+import dto.response.ListResponse;
+import dto.response.LoginResponse;
 
+import handlers.ProfileHandler;
 import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
-import handlers.ProfileHandler;
-import handlers.friends.FriendHandler;
-import handlers.notifications.NotificationHandler;
+import handlers.catalog.CatalogHandler;
 import handlers.contributions.ContributionHandler;
 import handlers.contributions.VideoHandler;
+import handlers.friends.FriendHandler;
+import handlers.notifications.NotificationHandler;
+import handlers.wishlist.ListHandler;
+import handlers.wishlist.WishHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -30,6 +40,10 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.SocketException;
 
+/**
+ *
+ * @author shima
+ */
 public class ClientHandler {
 
     private final Socket client;
@@ -37,13 +51,14 @@ public class ClientHandler {
     private final LoginHandler loginHandler = new LoginHandler();
     private final RegisterHandler registerHandler = new RegisterHandler();
     private final ProfileHandler profileHandler = new ProfileHandler();
-    private final FriendHandler friendHandler = new FriendHandler();
     private final UpdateProfileHandler updateProfileHandler = new UpdateProfileHandler();
+    private final FriendHandler friendHandler = new FriendHandler();
+    private final CatalogHandler catalogHandler = new CatalogHandler();
+    private final WishHandler wishHandler = new WishHandler();
+    private final ListHandler listHandler = new ListHandler();
 
-   
     private int currentUserId = -1;
 
-    
     private static final int TEST_USER_ID = -1;
 
     public ClientHandler(Socket client) {
@@ -54,7 +69,6 @@ public class ClientHandler {
         return currentUserId > 0 ? currentUserId : TEST_USER_ID;
     }
 
-    
     private boolean requireLogin(ObjectOutputStream out) throws IOException {
         if (userId() > 0) {
             return true;
@@ -96,7 +110,6 @@ public class ClientHandler {
 
                         response = loginHandler.handleLogin(loginRequest);
 
-                        
                         if (response instanceof LoginResponse loginResponse && loginResponse.isSuccess()) {
                             currentUserId = loginResponse.getUserId();
                             System.out.println("Logged in on this connection: user " + currentUserId);
@@ -126,6 +139,37 @@ public class ClientHandler {
 
                         response = VideoHandler.handle(videoRequest);
 
+                    } else if (request instanceof CatalogRequest catalogRequest) {
+
+                        response = catalogHandler.handle(catalogRequest);
+
+                    } else if (request instanceof AddWishRequest addWishRequest) {
+
+                        try {
+                            response = wishHandler.handle(addWishRequest);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            response = AddWishResponse.error("Server error. Please try again.");
+                        }
+
+                    } else if (request instanceof GetWishesRequest getWishesRequest) {
+
+                        try {
+                            response = wishHandler.handle(getWishesRequest);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            response = GetWishesResponse.error("Server error. Please try again.");
+                        }
+
+                    } else if (request instanceof ListRequest listRequest) {
+
+                        try {
+                            response = listHandler.handle(listRequest);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            response = ListResponse.error("Server error. Please try again.");
+                        }
+
                     } else if (request instanceof SendFriendRequestRequest sendRequest) {
 
                         if (!requireLogin(out)) continue;
@@ -149,8 +193,11 @@ public class ClientHandler {
                         if (!requireLogin(out)) continue;
                         friendHandler.handleDeclineIncomingRequest(userId(), declineRequest, out);
                         continue;
+
                     } else if (request instanceof RemoveFriendRequest removeFriendRequest) {
-                        friendHandler.handleRemoveFriend(4, removeFriendRequest, out);
+
+                        if (!requireLogin(out)) continue;
+                        friendHandler.handleRemoveFriend(userId(), removeFriendRequest, out);
                         continue;
 
                     } else if (request instanceof String command) {
@@ -179,9 +226,7 @@ public class ClientHandler {
 
                         } else {
 
-                            throw new IOException(
-                                    "Unsupported command: " + command
-                            );
+                            throw new IOException("Unsupported command: " + command);
                         }
 
                     } else {
@@ -206,15 +251,11 @@ public class ClientHandler {
 
         } catch (ClassNotFoundException e) {
 
-            System.out.println(
-                    "Unknown request object: " + e.getMessage()
-            );
+            System.out.println("Unknown request object: " + e.getMessage());
 
         } catch (IOException e) {
 
-            System.out.println(
-                    "Client communication error: " + e.getMessage()
-            );
+            System.out.println("Client communication error: " + e.getMessage());
         }
     }
 }

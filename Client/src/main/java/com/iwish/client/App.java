@@ -37,9 +37,6 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("/fxml/MainLayout.fxml"));
         primaryStage = stage;
-
-
-        
         stage.setScene(scene);
         stage.show();
     }
