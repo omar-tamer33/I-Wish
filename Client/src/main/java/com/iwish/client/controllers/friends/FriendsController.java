@@ -158,21 +158,19 @@ public class FriendsController implements Initializable {
     
     private void addFriendCard(FriendDTO friend) throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/views/components/FriendCard.fxml")
-        );
+    FXMLLoader loader = new FXMLLoader(
+            getClass().getResource("/views/components/FriendCard.fxml")
+    );
 
-        Parent card = loader.load();
+    Parent card = loader.load();
 
-        FriendCardController controller = loader.getController();
+    FriendCardController controller = loader.getController();
 
-        controller.setData(friend);
-        controller.setMainLayoutController(mainLayoutController);
-        controller.setOnViewWishlist(this::openWishlist);
+    controller.setData(friend);
+    controller.setOnViewWishlist(this::openWishlist);
 
-        friendsContainer.getChildren().add(card);
-    }
-
+    friendsContainer.getChildren().add(card);
+}
     
     private void displayFriends(List<FriendDTO> friends) throws IOException{
         friendsContainer.getChildren().clear();
@@ -432,7 +430,15 @@ private void filterFriends(String searchText) {
 
             if (imageUrl != null) {
                 Image image = new Image(imageUrl.toExternalForm(), true);
-                nearestAvatarCircle.setFill(new ImagePattern(image));
+                if (image.getProgress() >= 1.0) {
+                    nearestAvatarCircle.setFill(new ImagePattern(image));
+                } else {
+                    image.progressProperty().addListener((obs, old, now) -> {
+                        if (now.doubleValue() >= 1.0 && !image.isError()) {
+                            nearestAvatarCircle.setFill(new ImagePattern(image));
+                        }
+                    });
+                }
             }
 
         } catch (Exception e) {

@@ -179,7 +179,7 @@ public class HeaderController implements Initializable {
         URL imageUrl = getClass().getResource(imagePath);
 
         if (imageUrl != null) {
-            Image image = new Image(imageUrl.toExternalForm(), true);
+            Image image = new Image(imageUrl.toExternalForm());
             profileAvatarCircle.setFill(new ImagePattern(image));
         }
     }

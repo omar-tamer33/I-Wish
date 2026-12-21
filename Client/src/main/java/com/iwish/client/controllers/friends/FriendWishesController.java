@@ -3,6 +3,7 @@ package com.iwish.client.controllers.friends;
 import com.iwish.client.controllers.wishlist.FriendGiftCardController;
 import com.iwish.client.services.ListService;
 import com.iwish.client.services.WishService;
+import com.iwish.client.utils.ContributionLauncher;
 import com.iwish.client.utils.Money;
 import com.iwish.shared.dto.FriendDTO;
 import dto.response.GetWishesResponse;
@@ -18,6 +19,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.shape.Arc;
+import javafx.stage.Window;
 import models.Wish;
 import models.WishList;
 
@@ -43,6 +45,7 @@ public class FriendWishesController {
         privacyNoteLabel.setText(friend.getFullName()
                 + " cannot see contributions or secret planning rooms.");
         listCombo.setOnAction(e -> loadWishes());
+        contributeSelectedButton.setOnAction(e -> onContributeToSelected());
         showWishes(new ArrayList<>());
         loadLists();
     }
@@ -113,6 +116,7 @@ public class FriendWishesController {
                 FriendGiftCardController card = loader.getController();
                 card.setData(wish);
                 card.setOnSelectionChanged(this::updateSelection);
+                card.setOnContribute(id -> openContribution(id));
                 cards.add(card);
             } catch (IOException ex) {
                 ex.printStackTrace();
@@ -124,6 +128,37 @@ public class FriendWishesController {
         groupFundedLabel.setText(Money.format(funded, null));
         groupOfLabel.setText("of " + Money.format(total, null) + " across " + wishes.size() + " wishes");
         updateSelection();
+    }
+
+    private void openContribution(long wishId) {
+        List<Long> ids = new ArrayList<>();
+        ids.add(wishId);
+        openContribution(ids);
+    }
+
+    private void onContributeToSelected() {
+        List<Long> ids = new ArrayList<>();
+        for (FriendGiftCardController card : cards) {
+            if (card.isSelected()) {
+                ids.add(card.getWishId());
+            }
+        }
+        if (!ids.isEmpty()) {
+            openContribution(ids);
+        }
+    }
+
+    private void openContribution(List<Long> ids) {
+        try {
+            Window owner = wishesPane.getScene().getWindow();
+            if (ids.size() == 1) {
+                ContributionLauncher.openSingle(ids.get(0), owner, this::loadWishes);
+            } else {
+                ContributionLauncher.openMulti(ids, owner, this::loadWishes);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void updateSelection() {
