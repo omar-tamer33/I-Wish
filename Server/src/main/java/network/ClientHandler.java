@@ -1,4 +1,3 @@
-
 package network;
 
 import dto.requests.AcceptFriendRequestRequest;
@@ -12,6 +11,7 @@ import dto.requests.NotificationRequest;
 import dto.requests.ContributionRequest;
 import dto.requests.UpdateProfileRequest;
 import dto.requests.VideoRequest;
+import dto.response.LoginResponse;                         // CONFIRM this import path
 
 import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
@@ -39,8 +39,30 @@ public class ClientHandler {
     private final FriendHandler friendHandler = new FriendHandler();
     private final UpdateProfileHandler updateProfileHandler = new UpdateProfileHandler();
 
+    // The user who logged in on THIS connection. -1 means nobody has logged in yet.
+    private int currentUserId = -1;
+
+    // TEST ONLY: put a user id here (1, 4...) to test the friends screens without logging in.
+    // Keep it -1 when you push.
+    private static final int TEST_USER_ID = -1;
+
     public ClientHandler(Socket client) {
         this.client = client;
+    }
+
+    private int userId() {
+        return currentUserId > 0 ? currentUserId : TEST_USER_ID;
+    }
+
+    /** Friends calls need a logged-in user. Answers "NOT_LOGGED_IN" and returns false if there is none. */
+    private boolean requireLogin(ObjectOutputStream out) throws IOException {
+        if (userId() > 0) {
+            return true;
+        }
+        out.reset();
+        out.writeObject("NOT_LOGGED_IN");
+        out.flush();
+        return false;
     }
 
     public void serve() {
@@ -74,6 +96,13 @@ public class ClientHandler {
 
                         response = loginHandler.handleLogin(loginRequest);
 
+                        // remember who logged in on this connection
+                        // CONFIRM these names: use what your LoginResponse really has
+                        if (response instanceof LoginResponse loginResponse && loginResponse.isSuccess()) {
+                            currentUserId = loginResponse.getUserId();
+                            System.out.println("Logged in on this connection: user " + currentUserId);
+                        }
+
                     } else if (request instanceof RegisterRequest registerRequest) {
 
                         response = registerHandler.handleRegister(registerRequest);
@@ -100,22 +129,26 @@ public class ClientHandler {
 
                     } else if (request instanceof SendFriendRequestRequest sendRequest) {
 
-                        friendHandler.handleSendFriendRequest(2, sendRequest, out);
+                        if (!requireLogin(out)) continue;
+                        friendHandler.handleSendFriendRequest(userId(), sendRequest, out);
                         continue;
 
                     } else if (request instanceof CancelFriendRequestRequest cancelRequest) {
 
-                        friendHandler.handleCancelOutgoingRequest(2, cancelRequest, out);
+                        if (!requireLogin(out)) continue;
+                        friendHandler.handleCancelOutgoingRequest(userId(), cancelRequest, out);
                         continue;
 
                     } else if (request instanceof AcceptFriendRequestRequest acceptRequest) {
 
-                        friendHandler.handleAcceptIncomingRequest(4, acceptRequest, out);
+                        if (!requireLogin(out)) continue;
+                        friendHandler.handleAcceptIncomingRequest(userId(), acceptRequest, out);
                         continue;
 
                     } else if (request instanceof DeclineFriendRequestRequest declineRequest) {
 
-                        friendHandler.handleDeclineIncomingRequest(4, declineRequest, out);
+                        if (!requireLogin(out)) continue;
+                        friendHandler.handleDeclineIncomingRequest(userId(), declineRequest, out);
                         continue;
 
                     } else if (request instanceof String command) {
@@ -126,17 +159,20 @@ public class ClientHandler {
 
                         } else if ("GET_FRIENDS".equals(command)) {
 
-                            friendHandler.handleGetFriends(4, out);
+                            if (!requireLogin(out)) continue;
+                            friendHandler.handleGetFriends(userId(), out);
                             continue;
 
                         } else if ("GET_OUTGOING_REQUESTS".equals(command)) {
 
-                            friendHandler.handleGetOutgoingRequests(2, out);
+                            if (!requireLogin(out)) continue;
+                            friendHandler.handleGetOutgoingRequests(userId(), out);
                             continue;
 
                         } else if ("GET_INCOMING_REQUESTS".equals(command)) {
 
-                            friendHandler.handleGetIncomingRequests(4, out);
+                            if (!requireLogin(out)) continue;
+                            friendHandler.handleGetIncomingRequests(userId(), out);
                             continue;
 
                         } else {

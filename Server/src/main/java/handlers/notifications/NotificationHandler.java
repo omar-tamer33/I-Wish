@@ -17,6 +17,7 @@ import database.DatabaseConnection;
 import dto.requests.NotificationRequest;
 import dto.response.NotificationResponse;
 import java.sql.Connection;
+import com.iwish.server.dao.IncomingFriendRequestDAO;
 
 public class NotificationHandler {
 
@@ -27,10 +28,14 @@ public class NotificationHandler {
 
             switch (request.getAction()) {
     case ACCEPT_FRIEND_REQUEST:
-    case DECLINE_FRIEND_REQUEST:
-        boolean accept = request.getAction() == enums.NotificationAction.ACCEPT_FRIEND_REQUEST;
-        boolean changed = new NotifFriendRequestDAO(con).respond(request.getTargetId(), userId, accept);
-        response.setMessage(changed ? "Done" : "This request was already answered");
+    case DECLINE_FRIEND_REQUEST: {
+    IncomingFriendRequestDAO friendDao = new IncomingFriendRequestDAO();
+    int requestId = (int) request.getTargetId();
+    boolean changed = request.getAction() == enums.NotificationAction.ACCEPT_FRIEND_REQUEST
+            ? friendDao.acceptIncomingRequest(requestId, userId)
+            : friendDao.declineIncomingRequest(requestId, userId);
+    response.setMessage(changed ? "Done" : "This request was already answered");
+}
         break;
 
     case GET_NOTIFICATIONS:
@@ -38,7 +43,7 @@ public class NotificationHandler {
         break;
 }
 
-            // every action answers with the refreshed screen data
+            
             NotificationDAO notifications = new NotificationDAO(con);
             response.setNotifications(notifications.findFor(userId));
             response.setBirthday(new NotifUserDAO(con).nearestBirthday(userId));
