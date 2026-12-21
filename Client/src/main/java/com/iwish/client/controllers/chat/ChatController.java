@@ -3,6 +3,7 @@ package com.iwish.client.controllers.chat;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.List;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -18,6 +19,8 @@ import javafx.scene.control.TextField;
 
 import network.ClientNetwork;
 import dto.response.SecretChatResponse;
+import com.iwish.shared.dto.ConversationDTO;
+import com.iwish.shared.dto.SecretChatMessageDTO;
 
 public class ChatController implements Initializable {
 
@@ -78,6 +81,93 @@ public class ChatController implements Initializable {
         if (sendButton != null) {
             sendButton.setDisable(true);
         }
+
+        loadConversations();
+    }
+
+    private void loadConversations() {
+
+        Thread thread = new Thread(() -> {
+
+            try {
+
+                SecretChatResponse response =
+                        clientNetwork.getSecretConversations();
+
+                Platform.runLater(() -> {
+
+                    conversationsContainer.getChildren().clear();
+
+                    if (response == null || !response.isSuccess()) {
+
+                        Label errorLabel = new Label(
+                                response == null
+                                ? "Could not load conversations."
+                                : response.getMessage()
+                        );
+
+                        conversationsContainer.getChildren().add(errorLabel);
+                        return;
+                    }
+
+                    List<ConversationDTO> conversations =
+                            response.getConversations();
+
+                    if (conversations == null || conversations.isEmpty()) {
+
+                        conversationsContainer.getChildren().add(
+                                new Label("No secret conversations yet.")
+                        );
+
+                        return;
+                    }
+
+                    for (ConversationDTO conversation : conversations) {
+
+                        if (conversation.getGiftId() == null) {
+                            continue;
+                        }
+
+                        Button conversationButton = new Button(
+                                conversation.getTitle()
+                        );
+
+                        conversationButton.setMaxWidth(Double.MAX_VALUE);
+
+                        conversationButton.setStyle(
+                                "-fx-background-color: #F2F2F2;"
+                                + "-fx-padding: 12;"
+                                + "-fx-alignment: CENTER_LEFT;"
+                                + "-fx-background-radius: 8;"
+                        );
+
+                        conversationButton.setOnAction(event ->
+                                setActiveSecretGroup(
+                                        conversation.getGiftId()
+                                )
+                        );
+
+                        conversationsContainer.getChildren().add(
+                                conversationButton
+                        );
+                    }
+                });
+
+            } catch (Exception e) {
+
+                Platform.runLater(() ->
+                        showAlert(
+                                Alert.AlertType.ERROR,
+                                "Connection Error",
+                                e.getMessage()
+                        )
+                );
+            }
+
+        });
+
+        thread.setDaemon(true);
+        thread.start();
     }
 
     public void setActiveSecretGroup(long giftId) {
@@ -107,6 +197,72 @@ public class ChatController implements Initializable {
         if (messagesContainer != null) {
             messagesContainer.getChildren().clear();
         }
+
+        loadMessages(giftId);
+    }
+
+    private void loadMessages(long giftId) {
+
+        Thread thread = new Thread(() -> {
+
+            try {
+
+                SecretChatResponse response =
+                        clientNetwork.getSecretChatMessages(giftId);
+
+                Platform.runLater(() -> {
+
+                    if (selectedGiftId == null
+                            || selectedGiftId != giftId) {
+                        return;
+                    }
+
+                    if (response == null || !response.isSuccess()) {
+
+                        showAlert(
+                                Alert.AlertType.ERROR,
+                                "Messages Error",
+                                response == null
+                                ? "Could not load messages."
+                                : response.getMessage()
+                        );
+
+                        return;
+                    }
+
+                    List<SecretChatMessageDTO> messages =
+                            response.getMessages();
+
+                    if (messages == null) {
+                        return;
+                    }
+
+                    messagesContainer.getChildren().clear();
+
+                    for (SecretChatMessageDTO message : messages) {
+
+                        addMessageToScreen(
+                                message.getMessage(),
+                                message.getSenderName()
+                        );
+                    }
+                });
+
+            } catch (Exception e) {
+
+                Platform.runLater(() ->
+                        showAlert(
+                                Alert.AlertType.ERROR,
+                                "Connection Error",
+                                e.getMessage()
+                        )
+                );
+            }
+
+        });
+
+        thread.setDaemon(true);
+        thread.start();
     }
 
     @FXML
@@ -151,12 +307,16 @@ public class ChatController implements Initializable {
 
                 Platform.runLater(() -> {
 
-                    if (response.isSuccess()) {
+                    if (response != null && response.isSuccess()) {
 
-                        addMessageToScreen(
-                                messageToSend,
-                                "You"
-                        );
+                        if (selectedGiftId != null
+                                && selectedGiftId == giftId) {
+
+                            addMessageToScreen(
+                                    messageToSend,
+                                    "You"
+                            );
+                        }
 
                     } else {
 
@@ -165,7 +325,9 @@ public class ChatController implements Initializable {
                         showAlert(
                                 Alert.AlertType.ERROR,
                                 "Message Failed",
-                                response.getMessage()
+                                response == null
+                                ? "Could not send message."
+                                : response.getMessage()
                         );
                     }
 

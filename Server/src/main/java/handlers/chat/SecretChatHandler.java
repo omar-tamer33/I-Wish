@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.nio.file.DirectoryStream;
 
 public class SecretChatHandler {
 
@@ -126,6 +127,48 @@ public class SecretChatHandler {
 
         return true;
     }
+    
+    
+    public static synchronized List<Long> getGiftIdsForMember(
+        int userId) throws IOException {
+
+    if (userId <= 0) {
+        throw new IllegalArgumentException("Invalid user ID.");
+    }
+
+    List<Long> giftIds = new ArrayList<>();
+
+    if (!Files.exists(CHAT_DIRECTORY)) {
+        return giftIds;
+    }
+
+    try (DirectoryStream<Path> files =
+            Files.newDirectoryStream(CHAT_DIRECTORY, "*.members")) {
+
+        for (Path file : files) {
+
+            String fileName = file.getFileName().toString();
+            String idText = fileName.substring(
+                    0, fileName.length() - ".members".length()
+            );
+
+            try {
+                long giftId = Long.parseLong(idText);
+
+                if (giftId > 0 && isMember(giftId, userId)) {
+                    giftIds.add(giftId);
+                }
+
+            } catch (NumberFormatException ignored) {
+            }
+        }
+    }
+
+    giftIds.sort(Long::compareTo);
+
+    return giftIds;
+}
+    
 
     public static synchronized StoredMessage saveMessage(
             long giftId,

@@ -179,4 +179,48 @@ public class ClientNetwork {
                 "Invalid secret chat join response from server."
         );
     }
+    
+    
+    public SecretChatResponse getSecretConversations() throws IOException {
+
+    if (!Session.isLoggedIn()) {
+        return null;
+    }
+
+    SecretChatRequest request =
+            new SecretChatRequest(SecretChatRequest.Action.GET_CONVERSATIONS);
+
+    request.setSessionToken(Session.getSessionToken());
+
+    Object response = sendRequest(request);
+
+    if (response instanceof SecretChatResponse) {
+        return (SecretChatResponse) response;
+    }
+
+    return null;
 }
+
+public SecretChatResponse getSecretChatMessages(long giftId)throws IOException {
+
+    if (!Session.isLoggedIn() || giftId <= 0) {
+        return null;
+    }
+
+    SecretChatRequest request =
+            new SecretChatRequest(SecretChatRequest.Action.GET_MESSAGES);
+
+    request.setGiftId(giftId);
+    request.setSessionToken(Session.getSessionToken());
+
+    Object response = sendRequest(request);
+
+    if (response instanceof SecretChatResponse) {
+        return (SecretChatResponse) response;
+    }
+
+    return null;
+}
+
+}
+

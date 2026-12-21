@@ -47,8 +47,8 @@ public class EditProfileController implements Initializable {
 
     private MainLayoutController mainLayoutController;
 
-    // Stores the currently selected avatar ID.
-    private String selectedAvatarId;
+    // Stores the currently selected avatar URL.
+    private String selectedAvatarUrl;
 
     // Stores each avatar's visual container.
     private final Map<String, StackPane> avatarTiles =
@@ -74,27 +74,23 @@ public class EditProfileController implements Initializable {
         avatarContainer.getChildren().clear();
         avatarTiles.clear();
 
-        String[] avatarIds = {
-            "avatar1",
-            "avatar2",
-            "avatar3",
-            "avatar4",
-            "avatar5",
-            "avatar6"
+        String[] avatarUrls = {
+            "/images/Avatars/peeps-avatar-alpha (4).png",
+            "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png",
+            "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png",
+            "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png",
+            "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png",
+            "/images/Avatars/jonna-1796810988624.png"
         };
 
-        for (String avatarId : avatarIds) {
+        for (String avatarUrl : avatarUrls) {
 
-            String imagePath = getAvatarPath(avatarId);
-
-            URL imageUrl = imagePath == null
-                    ? null
-                    : getClass().getResource(imagePath);
+            URL imageUrl = getClass().getResource(avatarUrl);
 
             if (imageUrl == null) {
 
                 System.err.println(
-                        "Avatar image not found: " + imagePath
+                        "Avatar image not found: " + avatarUrl
                 );
 
                 continue;
@@ -111,7 +107,7 @@ public class EditProfileController implements Initializable {
             if (image.isError()) {
 
                 System.err.println(
-                        "Could not load avatar: " + imagePath
+                        "Could not load avatar: " + avatarUrl
                 );
 
                 continue;
@@ -144,37 +140,37 @@ public class EditProfileController implements Initializable {
             // Correct way to attach a Tooltip to a StackPane.
             Tooltip.install(
                     avatarTile,
-                    new Tooltip("Choose " + avatarId)
+                    new Tooltip("Choose avatar")
             );
 
             // Select the avatar when the user clicks it.
             avatarTile.setOnMouseClicked(event -> {
-                selectAvatar(avatarId);
+                selectAvatar(avatarUrl);
             });
 
-            avatarTiles.put(avatarId, avatarTile);
+            avatarTiles.put(avatarUrl, avatarTile);
 
             avatarContainer.getChildren().add(avatarTile);
         }
     }
 
     // Selects an avatar and highlights it visually.
-    private void selectAvatar(String avatarId) {
+    private void selectAvatar(String avatarUrl) {
 
-        if (avatarId == null ||
-                !avatarTiles.containsKey(avatarId)) {
+        if (avatarUrl == null ||
+                !avatarTiles.containsKey(avatarUrl)) {
 
             return;
         }
 
-        selectedAvatarId = avatarId;
+        selectedAvatarUrl = avatarUrl;
 
         for (Map.Entry<String, StackPane> entry
                 : avatarTiles.entrySet()) {
 
             StackPane tile = entry.getValue();
 
-            if (entry.getKey().equals(selectedAvatarId)) {
+            if (entry.getKey().equals(selectedAvatarUrl)) {
 
                 tile.setStyle(
                         "-fx-background-color: #EAF2EB;"
@@ -273,39 +269,7 @@ public class EditProfileController implements Initializable {
 
         birthdayPicker.setValue(user.getBirthDate());
 
-        selectAvatar(user.getAvatarId());
-    }
-
-    // Returns the resource path for each avatar ID.
-    private String getAvatarPath(String avatarId) {
-
-        if (avatarId == null) {
-            return null;
-        }
-
-        switch (avatarId) {
-
-            case "avatar1":
-                return "/images/Avatars/peeps-avatar-alpha (4).png";
-
-            case "avatar2":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png";
-
-            case "avatar3":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png";
-
-            case "avatar4":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png";
-
-            case "avatar5":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png";
-
-            case "avatar6":
-                return "/images/Avatars/jonna-1796810988624.png";
-
-            default:
-                return null;
-        }
+        selectAvatar(user.getAvatarUrl());
     }
 
     // Returns to the profile screen without saving changes.
@@ -337,7 +301,7 @@ public class EditProfileController implements Initializable {
 
         LocalDate birthDate = birthdayPicker.getValue();
 
-        String avatarId = selectedAvatarId;
+        String avatarUrl = selectedAvatarUrl;
 
         if (fullName == null || fullName.isBlank()) {
 
@@ -361,7 +325,7 @@ public class EditProfileController implements Initializable {
             return;
         }
 
-        if (avatarId == null || avatarId.isBlank()) {
+        if (avatarUrl == null || avatarUrl.isBlank()) {
 
             App.showToast(
                     "Please select an avatar.",
@@ -386,7 +350,7 @@ public class EditProfileController implements Initializable {
                         userId,
                         fullName,
                         birthDate,
-                        avatarId
+                        avatarUrl
                 );
 
         Task<UpdateProfileResponse> task = new Task<>() {
@@ -414,16 +378,16 @@ public class EditProfileController implements Initializable {
                 return;
             }
 
-App.showToast(
-        "Profile updated successfully.",
-        true
-);
+            App.showToast(
+                    "Profile updated successfully.",
+                    true
+            );
 
-mainLayoutController.refreshHeaderProfile();
+            mainLayoutController.refreshHeaderProfile();
 
-mainLayoutController.changeScreen(
-        "/views/profile/Profile.fxml"
-);
+            mainLayoutController.changeScreen(
+                    "/views/profile/Profile.fxml"
+            );
         });
 
         task.setOnFailed(event -> {

@@ -1,3 +1,4 @@
+
 package services;
 
 import com.iwish.server.dao.UserDAO;
@@ -60,9 +61,9 @@ public class UpdateProfileService {
             );
         }
 
-        String avatarId = request.getAvatarId();
+        String avatarUrl = request.getAvatarUrl();
 
-        if (!isValidAvatar(avatarId)) {
+        if (!isValidAvatar(avatarUrl)) {
 
             return new UpdateProfileResponse(
                     false,
@@ -76,7 +77,7 @@ public class UpdateProfileService {
                     request.getUserId(),
                     fullName,
                     birthDate,
-                    avatarId
+                    avatarUrl
             );
 
             if (!updated) {
@@ -103,13 +104,13 @@ public class UpdateProfileService {
         }
     }
 
-    private boolean isValidAvatar(String avatarId) {
+    private boolean isValidAvatar(String avatarUrl) {
 
-        return "avatar1".equals(avatarId)
-                || "avatar2".equals(avatarId)
-                || "avatar3".equals(avatarId)
-                || "avatar4".equals(avatarId)
-                || "avatar5".equals(avatarId)
-                || "avatar6".equals(avatarId);
+        return "/images/Avatars/peeps-avatar-alpha (4).png".equals(avatarUrl)
+                || "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png".equals(avatarUrl)
+                || "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png".equals(avatarUrl)
+                || "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png".equals(avatarUrl)
+                || "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png".equals(avatarUrl)
+                || "/images/Avatars/jonna-1796810988624.png".equals(avatarUrl);
     }
 }

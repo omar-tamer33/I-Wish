@@ -1,4 +1,3 @@
-
 package com.iwish.client.controllers.components;
 
 import com.iwish.client.MainLayoutController;
@@ -136,7 +135,7 @@ public class HeaderController implements Initializable {
                 profileMenuButton.setText(fullName);
             }
 
-            loadAvatar(user.getAvatarId());
+            loadAvatar(user.getAvatarUrl());
         });
 
         task.setOnFailed(event ->
@@ -148,45 +147,16 @@ public class HeaderController implements Initializable {
         thread.start();
     }
 
-    private void loadAvatar(String avatarId) {
+    private void loadAvatar(String avatarUrl) {
 
-        String imagePath;
-
-        switch (avatarId == null ? "" : avatarId) {
-
-            case "avatar1":
-                imagePath = "/images/Avatars/peeps-avatar-alpha (4).png";
-                break;
-
-            case "avatar2":
-                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png";
-                break;
-
-            case "avatar3":
-                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png";
-                break;
-
-            case "avatar4":
-                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png";
-                break;
-
-            case "avatar5":
-                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png";
-                break;
-
-            case "avatar6":
-                imagePath = "/images/Avatars/jonna-1796810988624.png";
-                break;
-
-            default:
-                System.err.println("Unknown avatar ID: " + avatarId);
-                return;
+        if (avatarUrl == null || avatarUrl.isBlank()) {
+            return;
         }
 
-        URL imageUrl = getClass().getResource(imagePath);
+        URL imageUrl = getClass().getResource(avatarUrl);
 
         if (imageUrl == null) {
-            System.err.println("Avatar image not found: " + imagePath);
+            System.err.println("Avatar image not found: " + avatarUrl);
             return;
         }
 
@@ -200,7 +170,7 @@ public class HeaderController implements Initializable {
         );
 
         if (image.isError()) {
-            System.err.println("Failed to load avatar: " + imagePath);
+            System.err.println("Failed to load avatar: " + avatarUrl);
 
             if (image.getException() != null) {
                 image.getException().printStackTrace();

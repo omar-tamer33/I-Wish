@@ -235,6 +235,64 @@ public class ClientHandler {
                             }
 
                         } else if (secretChatRequest.getAction()
+                                == SecretChatRequest.Action.GET_CONVERSATIONS) {
+
+                            try {
+
+                                List<com.iwish.shared.dto.ConversationDTO> conversations
+                                        = new ArrayList<>();
+
+                                for (Long giftId :
+                                        SecretChatHandler.getGiftIdsForMember(
+                                                authenticatedUserId)) {
+
+                                    com.iwish.shared.dto.ConversationDTO conversation
+                                            = new com.iwish.shared.dto.ConversationDTO();
+
+                                    conversation.setConversationId("GIFT_" + giftId);
+                                    conversation.setType(enums.ConversationType.SECRET_GROUP);
+                                    conversation.setTitle("Secret Group " + giftId);
+                                    conversation.setSubtitle("Private group chat");
+                                    conversation.setGiftId(giftId);
+                                    conversation.setUnreadCount(0);
+
+                                    conversation.setParticipantCount(
+                                            SecretChatHandler.getMembers(giftId).size()
+                                    );
+
+                                    List<SecretChatHandler.StoredMessage> messages
+                                            = SecretChatHandler.getMessagesForMember(
+                                                    giftId,
+                                                    authenticatedUserId
+                                            );
+
+                                    if (!messages.isEmpty()) {
+                                        conversation.setLastMessage(
+                                                messages.get(messages.size() - 1).getMessage()
+                                        );
+                                    }
+
+                                    conversations.add(conversation);
+                                }
+
+                                secretChatResponse.setConversations(conversations);
+                                secretChatResponse.setSuccess(true);
+                                secretChatResponse.setMessage(
+                                        "Secret conversations loaded successfully."
+                                );
+
+                            } catch (IOException e) {
+
+                                e.printStackTrace();
+
+                                secretChatResponse.setSuccess(false);
+                                secretChatResponse.setMessage(
+                                        "Failed to load secret conversations: "
+                                        + e.getMessage()
+                                );
+                            }
+
+                        } else if (secretChatRequest.getAction()
                                 == SecretChatRequest.Action.GET_MESSAGES) {
 
                             Long giftId = secretChatRequest.getGiftId();

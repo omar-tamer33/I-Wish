@@ -1,4 +1,3 @@
-
 package com.iwish.client.controllers.profile;
 
 import com.iwish.client.utils.Session;
@@ -123,23 +122,21 @@ public class ProfileController implements Initializable {
             );
         }
 
-        loadAvatar(user.getAvatarId());
+        loadAvatar(user.getAvatarUrl());
     }
 
-    private void loadAvatar(String avatarId) {
+    private void loadAvatar(String avatarUrl) {
 
-        String imagePath = getAvatarPath(avatarId);
-
-        if (imagePath == null) {
+        if (avatarUrl == null || avatarUrl.isBlank()) {
             avatarImage.setImage(null);
             return;
         }
 
-        URL imageUrl = getClass().getResource(imagePath);
+        URL imageUrl = getClass().getResource(avatarUrl);
 
         if (imageUrl == null) {
             avatarImage.setImage(null);
-            System.err.println("Avatar image not found: " + imagePath);
+            System.err.println("Avatar image not found: " + avatarUrl);
             return;
         }
 
@@ -148,57 +145,24 @@ public class ProfileController implements Initializable {
         );
     }
 
-    private String getAvatarPath(String avatarId) {
-
-        if (avatarId == null) {
-            return null;
-        }
-
-        switch (avatarId) {
-
-            case "avatar1":
-                return "/images/Avatars/peeps-avatar-alpha (4).png";
-
-            case "avatar2":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png";
-
-            case "avatar3":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png";
-
-            case "avatar4":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png";
-
-            case "avatar5":
-                return "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png";
-
-            case "avatar6":
-                return "/images/Avatars/jonna-1796810988624.png";
-
-            default:
-                return null;
-        }
-    }
-
     @FXML
-private void handleEditProfile() {
+    private void handleEditProfile() {
 
-    if (mainLayoutController == null) {
-        System.err.println("MainLayoutController is not available.");
-        return;
+        if (mainLayoutController == null) {
+            System.err.println("MainLayoutController is not available.");
+            return;
+        }
+
+        mainLayoutController.changeScreen(
+                "/views/profile/EditProfile.fxml"
+        );
     }
 
-    mainLayoutController.changeScreen(
-            "/views/profile/EditProfile.fxml"
-    );
-}
+    private MainLayoutController mainLayoutController;
 
-    
-  private MainLayoutController mainLayoutController;
+    public void setMainLayoutController(
+            MainLayoutController mainLayoutController) {
 
-public void setMainLayoutController(
-        MainLayoutController mainLayoutController) {
-
-    this.mainLayoutController = mainLayoutController;
-}
-
+        this.mainLayoutController = mainLayoutController;
+    }
 }
