@@ -21,6 +21,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import com.iwish.client.MainLayoutController;
 
 /**
  * FXML Controller class
@@ -49,7 +50,13 @@ public class FriendCardController implements Initializable {
 
     private FriendDTO friend;
     
+    private MainLayoutController mainLayoutController;
+    
     private FriendService friendService = new FriendService();
+    
+    public void setMainLayoutController(MainLayoutController mainLayoutController) {
+        this.mainLayoutController = mainLayoutController;
+    }
     
     public void setData(FriendDTO friend){
         this.friend = friend;
@@ -118,6 +125,12 @@ public class FriendCardController implements Initializable {
         Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();
+    });
+    
+    messageBtn.setOnAction(event -> {
+    if (mainLayoutController != null && friend != null) {
+        mainLayoutController.openChat(friend);
+    }
     });
     }
 }

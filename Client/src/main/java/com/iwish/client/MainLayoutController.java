@@ -20,6 +20,8 @@ import javafx.scene.media.MediaView;
 import com.iwish.client.controllers.profile.ProfileController;
 import com.iwish.client.controllers.profile.EditProfileController;
 import javafx.scene.Parent;
+import com.iwish.client.controllers.chat.ChatController;
+import com.iwish.shared.dto.FriendDTO;
 /**
  * FXML Controller class
  *
@@ -89,6 +91,26 @@ public class MainLayoutController implements Initializable {
                 .log(System.Logger.Level.ERROR, (String) null, ex);
     }
 }
+   
+   public void openChat(FriendDTO friend) {
+
+    try {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/views/chat/Chat.fxml"));
+
+        Parent screen = loader.load();
+
+        ChatController controller = loader.getController();
+        controller.setFriend(friend);
+
+        mainLayout.setCenter(screen);
+
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
+}
+   
+   
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         

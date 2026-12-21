@@ -101,4 +101,13 @@ public boolean removeFriend(int userId, int friendId) throws SQLException {
 
     return friendDAO.removeFriend(userId, friendId);
 }
+
+public boolean isFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        return false;
+    }
+
+    return friendDAO.isFriend(userId, friendId);
+}
 }
