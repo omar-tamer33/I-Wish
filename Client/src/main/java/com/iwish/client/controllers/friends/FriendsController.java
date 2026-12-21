@@ -159,6 +159,7 @@ public class FriendsController implements Initializable {
     FriendCardController controller = loader.getController();
 
     controller.setData(friend);
+    controller.setMainLayoutController(mainLayoutController);
 
     friendsContainer.getChildren().add(card);
 }

@@ -100,4 +100,31 @@ return friends;
         return ps.executeUpdate() > 0;
     }
 }
+    
+    
+public boolean isFriend(int userId, int friendId) throws SQLException {
+
+    if (userId <= 0 || friendId <= 0 || userId == friendId) {
+        return false;
+    }
+
+    String sql =
+            "SELECT 1 FROM FRIEND_REQUESTS " +
+            "WHERE STATUS = 'accepted' " +
+            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
+            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
+
+    try (Connection con = DatabaseConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, userId);
+        ps.setInt(2, friendId);
+        ps.setInt(3, friendId);
+        ps.setInt(4, userId);
+
+        try (ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    }
+}
 }

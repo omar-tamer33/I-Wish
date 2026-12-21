@@ -1,5 +1,6 @@
 package network;
 
+import com.iwish.client.network.ServerConnection;
 import dto.requests.LoginRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.ProfileRequest;
@@ -20,39 +21,18 @@ public class ClientNetwork {
     private static final String HOST = "127.0.0.1";
     private static final int PORT = 5005;
 
-    private Object sendRequest(Object request) throws IOException {
+private Object sendRequest(Object request) throws IOException {
 
-        try (Socket socket = new Socket()) {
+    try {
+        return ServerConnection.send(request);
 
-            socket.connect(
-                    new InetSocketAddress(HOST, PORT),
-                    5000
-            );
-
-            socket.setSoTimeout(10000);
-
-            ObjectOutputStream output =
-                    new ObjectOutputStream(socket.getOutputStream());
-
-            output.flush();
-
-            ObjectInputStream input =
-                    new ObjectInputStream(socket.getInputStream());
-
-            output.writeObject(request);
-            output.flush();
-
-            return input.readObject();
-
-        } catch (ClassNotFoundException e) {
-
-            throw new IOException(
-                    "Could not read server response.", e
-            );
-        }
+    } catch (ClassNotFoundException e) {
+        throw new IOException(
+                "Could not read server response.", e
+        );
     }
+}
 
-    // LOGIN
     public LoginResponse login(String email, String password)
             throws IOException {
 
@@ -68,7 +48,6 @@ public class ClientNetwork {
         throw new IOException("Invalid login response from server.");
     }
 
-    // REGISTER
     public RegisterResponse register(RegisterRequest request)
             throws IOException {
 
@@ -83,7 +62,6 @@ public class ClientNetwork {
         );
     }
 
-    // GET USER PROFILE
     public ProfileResponse getProfile(int userId)
             throws IOException {
 
