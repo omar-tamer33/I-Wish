@@ -1,4 +1,3 @@
-
 package com.iwish.client.controllers.components;
 
 import com.iwish.client.MainLayoutController;

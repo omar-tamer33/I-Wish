@@ -5,7 +5,6 @@ module com.iwish.client {
     requires java.base;
     requires javafx.media;
     requires Shared;
-    requires java.sql;
 
     opens com.iwish.client to javafx.fxml;
     opens com.iwish.client.controllers.authentication to javafx.fxml;
@@ -16,6 +15,5 @@ module com.iwish.client {
     opens com.iwish.client.controllers.notifications to javafx.fxml;
     opens com.iwish.client.controllers.catalog to javafx.fxml;
     opens com.iwish.client.controllers.chat to javafx.fxml;
-
     exports com.iwish.client;
 }

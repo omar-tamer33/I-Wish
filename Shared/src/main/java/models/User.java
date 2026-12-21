@@ -12,7 +12,7 @@ public class User implements Serializable {
     private String fullName;
     private String email;
     private LocalDate birthDate;
-    private String avatarUrl;
+    private String avatarId;
 
     public User() {
     }
@@ -22,14 +22,15 @@ public class User implements Serializable {
             String fullName,
             String email,
             LocalDate birthDate,
-            String avatarUrl) {
+            String avatarId) {
 
         this.userId = userId;
         this.fullName = fullName;
         this.email = email;
         this.birthDate = birthDate;
-        this.avatarUrl = avatarUrl;
+        this.avatarId = avatarId;
     }
+
 
     public int getUserId() {
         return userId;
@@ -63,13 +64,14 @@ public class User implements Serializable {
         this.birthDate = birthDate;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatarId() {
+        return avatarId;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setAvatarId(String avatarId) {
+        this.avatarId = avatarId;
     }
+
 
     public String getBirthdayMonth() {
         return birthDate == null ? null

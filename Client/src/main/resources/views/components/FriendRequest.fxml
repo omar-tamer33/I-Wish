@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 
 
-<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="0.0" prefHeight="74.0" prefWidth="350.0" spacing="10.0" styleClass="request-card" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.friends.FriendRequestController">
+<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="0.0" prefHeight="74.0" prefWidth="350.0" spacing="10.0" styleClass="request-card" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minWidth="0.0" prefHeight="200.0" spacing="4.0" HBox.hgrow="ALWAYS">
          <children>
@@ -16,8 +16,8 @@
       </VBox>
       <HBox alignment="CENTER_RIGHT" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="100.0" spacing="8.0" HBox.hgrow="NEVER">
          <children>
-            <Button fx:id = "acceptBtn" mnemonicParsing="false" prefHeight="34.0" prefWidth="72.0" styleClass="accept-btn" text="Accept" />
-            <Button fx:id = "declineBtn" mnemonicParsing="false" prefHeight="34.0" prefWidth="76.0" styleClass="decline-btn" text="Decline" />
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="72.0" styleClass="accept-btn" text="Accept" />
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="76.0" styleClass="decline-btn" text="Decline" />
          </children>
       </HBox>
       <Label styleClass="pending-badge" text="Pending" visible="false" managed="false" />

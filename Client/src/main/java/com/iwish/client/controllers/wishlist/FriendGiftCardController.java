@@ -1,3 +1,4 @@
+
 package com.iwish.client.controllers.wishlist;
 
 import java.net.URL;
@@ -12,9 +13,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import com.iwish.client.utils.Money;
-import java.util.function.Consumer;
-import models.Wish;
+import java.io.InputStream;
 
 public class FriendGiftCardController implements Initializable {
 
@@ -31,34 +30,21 @@ public class FriendGiftCardController implements Initializable {
   @FXML private Button contributeButton;
   @FXML private  Button secretChatButton;
   private boolean selected;
-  private long wishId;
-  private Consumer<Long> onContribute = id -> {};
   private Runnable onSelectionChanged = () -> {};
 
   @Override
   public void initialize(URL url, ResourceBundle rb) {
     selectLabel.setOnMouseClicked(e -> setSelected(!selected));
-    contributeButton.setOnAction(e -> onContribute.accept(wishId));
   }
 
-  public void setData(Wish wish) {
-    wishId = wish.getId();
-    Double price = wish.getTargetPrice();
-    double funded = wish.getFunded();
-    String currency = wish.getCurrency();
-    boolean full = price != null && funded >= price;
-
-    nameLabel.setText(wish.getName());
-    priceLabel.setText(price == null ? "No price" : Money.format(price, currency));
-    fundedLabel.setText(Money.format(funded, currency) + " funded");
-    remainingLabel.setText(price == null ? ""
-        : Money.format(Math.max(price - funded, 0), currency) + " remaining");
-    fundingBar.setProgress(price != null && price > 0 ? Math.min(funded / price, 1) : 0);
-    contributeButton.setDisable(full);
-    selectLabel.setVisible(!full);
-
-    String url = wish.getImageUrl();
-    giftImage.setImage(url == null || url.isBlank() ? null : new Image(url, true));
+  public void setData(String name, double price, double funded, String imagePath) {
+    nameLabel.setText(name);
+    priceLabel.setText(String.format("$%.0f", price));
+    fundedLabel.setText(String.format("$%.0f funded", funded));
+    remainingLabel.setText(String.format("$%.0f remaining", price - funded));
+    fundingBar.setProgress(price > 0 ? funded / price : 0);
+    InputStream in = getClass().getResourceAsStream(imagePath);
+    giftImage.setImage(in == null ? null : new Image(in));
   }
 
   public void setSelected(boolean value) {
@@ -69,14 +55,6 @@ public class FriendGiftCardController implements Initializable {
     checkMark.setVisible(value);
     cardRoot.setStyle(value ? "-fx-border-color: #087F35; -fx-border-width: 2;" : "");
     onSelectionChanged.run();
-  }
-
-  public long getWishId() {
-    return wishId;
-  }
-
-  public void setOnContribute(Consumer<Long> action) {
-    onContribute = action;
   }
 
   public boolean isSelected() {

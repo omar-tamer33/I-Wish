@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+
 <VBox maxWidth="380.0" minWidth="380.0" prefWidth="380.0" style="-fx-spacing: 16; -fx-padding: 24;" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.NewListController">
    <styleClass>
       <String fx:value="root" />
@@ -21,20 +22,19 @@
                   <Label styleClass="subtitle" text="Create a new list and switch to it immediately." wrapText="true" />
                </children>
             </VBox>
-            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleClose" styleClass="icon-button" text="✕" />
+            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" text="✕" />
          </children>
       </HBox>
       <VBox style="-fx-spacing: 6;">
          <children>
             <Label styleClass="field-label" text="List title" />
-            <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" />
             <TextField fx:id="titleField" promptText="e.g. Winter Solstice Wishes" />
          </children>
       </VBox>
       <HBox alignment="CENTER_RIGHT" style="-fx-spacing: 8;">
          <children>
-            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleClose" styleClass="secondary-button" text="Cancel" />
-            <Button fx:id="createButton" mnemonicParsing="false" onAction="#handleCreate" styleClass="primary-button" text="Create list" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="createButton" mnemonicParsing="false" styleClass="primary-button" text="Create list" />
          </children>
       </HBox>
    </children>

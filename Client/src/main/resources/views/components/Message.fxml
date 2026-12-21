@@ -9,12 +9,12 @@
 <?import javafx.scene.layout.*?>
 
 
-<HBox fx:id="messageRow" fx:controller="com.iwish.client.controllers.chat.MessageController" alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="600.0" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<HBox alignment="CENTER_LEFT" fillHeight="false" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="600.0" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <VBox fx:id="messageBubble" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="400.0" spacing="4.0" styleClass="chat-message-in" HBox.hgrow="NEVER">
+      <VBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="400.0" spacing="4.0" styleClass="chat-message-in" HBox.hgrow="NEVER">
          <children>
-            <Label fx:id="messageText" maxWidth="1.7976931348623157E308" styleClass="message-text" text="Hello Omar" wrapText="true" />
-            <Label fx:id="messageTime" alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" styleClass="chat-time" text="10:35 PM" />
+            <Label maxWidth="1.7976931348623157E308" styleClass="message-text" text="Hello Omar" wrapText="true" />
+            <Label alignment="CENTER_RIGHT" maxWidth="1.7976931348623157E308" styleClass="chat-time" text="10:35 PM" />
          </children>
          <padding>
             <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />

@@ -9,5 +9,5 @@ package com.iwish.client.services;
  * @author yahia_936a
  */
 public class SecretChatService {
-
+    
 }

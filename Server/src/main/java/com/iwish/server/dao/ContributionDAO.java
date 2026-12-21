@@ -21,7 +21,7 @@ public class ContributionDAO {
         this.connection = connection;
     }
 
-
+    
     public ContributionItemDTO findItem(long itemId) throws SQLException {
         String sql = "SELECT w.id, w.owner_id, w.name_snapshot, w.image_url_snapshot, w.target_price, "
                 + "w.currency, w.status, u.full_name, "
@@ -40,7 +40,7 @@ public class ContributionDAO {
         }
     }
 
-
+    
     public long insert(long itemId, int contributorId, BigDecimal amount, String videoPath) throws SQLException {
         String sql = "INSERT INTO contributions (wishlist_item_id, contributor_id, amount, video_path) VALUES (?,?,?,?)";
         try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -56,7 +56,7 @@ public class ContributionDAO {
             }
         }
     }
-
+    
     public boolean hasContributed(long itemId, int contributorId)
         throws SQLException {
 
@@ -73,5 +73,5 @@ public class ContributionDAO {
         }
     }
 }
-
+    
 }

@@ -36,7 +36,7 @@ public class LoginResponse implements Serializable {
     public int getUserId() {
         return userId;
     }
-
+    
     public String getSessionToken() {
         return sessionToken;
     }
@@ -44,5 +44,5 @@ public class LoginResponse implements Serializable {
     public void setSessionToken(String sessionToken) {
         this.sessionToken = sessionToken;
     }
-
+    
 }

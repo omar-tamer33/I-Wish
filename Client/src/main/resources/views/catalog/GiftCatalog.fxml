@@ -29,13 +29,7 @@
                   <VBox alignment="BOTTOM_LEFT" prefWidth="300.0" style="-fx-spacing: 6;" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="field-label" stylesheets="@../../css/iwish.css" text="Search catalog" />
-                        <TextField fx:id="searchField" promptText="Search" styleClass="search-field" stylesheets="@../../css/iwish.css" VBox.vgrow="NEVER" />
-                     </children>
-                  </VBox>
-                  <VBox alignment="BOTTOM_LEFT" prefWidth="120.0" style="-fx-spacing: 6;" HBox.hgrow="NEVER">
-                     <children>
-                        <Label styleClass="field-label" text="Max price" />
-                        <TextField fx:id="priceField" promptText="e.g. 100" styleClass="amount-field" />
+                        <TextField fx:id="searchField" styleClass="search-field" stylesheets="@../../css/iwish.css" />
                      </children>
                   </VBox>
                </children>

@@ -1,30 +1,24 @@
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
  */
 package com.iwish.client;
 
-import com.iwish.client.controllers.chat.ChatController;
 import com.iwish.client.controllers.components.HeaderController;
-import com.iwish.client.controllers.friends.FriendWishesController;
-import com.iwish.client.controllers.friends.FriendsController;
-import com.iwish.client.controllers.profile.EditProfileController;
-import com.iwish.client.controllers.profile.ProfileController;
-import com.iwish.shared.dto.FriendDTO;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
-
+import com.iwish.client.controllers.profile.ProfileController;
+import com.iwish.client.controllers.profile.EditProfileController;
+import javafx.scene.Parent;
 /**
  * FXML Controller class
  *
@@ -32,120 +26,79 @@ import javafx.scene.media.MediaView;
  */
 public class MainLayoutController implements Initializable {
 
-    @FXML
-    private StackPane rootPane;
+   @FXML
+   private StackPane rootPane;
+   @FXML
+   private MediaView backgroundVideo;
+   @FXML
+   private BorderPane mainLayout;
+   @FXML
+   private HeaderController headerController;
+   
+   private MediaPlayer mediaPlayer;
+   
+   private void playBackground(){
+       String path = getClass().getResource("/videos/winter.mp4").toExternalForm();
+       Media media = new Media(path);
+       mediaPlayer = new MediaPlayer(media);
+       backgroundVideo.setMediaPlayer(mediaPlayer);
+       
+       mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+       mediaPlayer.setMute(true);
+       backgroundVideo.fitWidthProperty().bind(rootPane.widthProperty());
+       backgroundVideo.fitHeightProperty().bind(rootPane.heightProperty());
+       mediaPlayer.play();
+   }
+   
+   public void changeScreen(String path) {
 
-    @FXML
-    private MediaView backgroundVideo;
+    URL location = getClass().getResource(path);
 
-    @FXML
-    private BorderPane mainLayout;
-
-    @FXML
-    private HeaderController headerController;
-
-    private MediaPlayer mediaPlayer;
-
-    private void playBackground() {
-        String path = getClass().getResource("/videos/winter.mp4").toExternalForm();
-        Media media = new Media(path);
-        mediaPlayer = new MediaPlayer(media);
-        backgroundVideo.setMediaPlayer(mediaPlayer);
-        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        mediaPlayer.setMute(true);
-        backgroundVideo.fitWidthProperty().bind(rootPane.widthProperty());
-        backgroundVideo.fitHeightProperty().bind(rootPane.heightProperty());
-        mediaPlayer.play();
+    if (location == null) {
+        System.err.println("Screen not found: " + path);
+        return;
     }
 
-    public void changeScreen(String path) {
+    try {
 
-        URL location = getClass().getResource(path);
+        FXMLLoader loader = new FXMLLoader(location);
 
-        if (location == null) {
-            System.err.println("Screen not found: " + path);
-            return;
+        Parent screen = loader.load();
+
+        Object controller = loader.getController();
+
+        if (controller instanceof ProfileController) {
+
+            ((ProfileController) controller)
+                    .setMainLayoutController(this);
+
+        } else if (controller instanceof EditProfileController) {
+
+            ((EditProfileController) controller)
+                    .setMainLayoutController(this);
         }
 
-        try {
+        mainLayout.setCenter(screen);
 
-            FXMLLoader loader = new FXMLLoader(location);
+    } catch (IOException ex) {
 
-            Parent screen = loader.load();
-
-            Object controller = loader.getController();
-
-            if (controller instanceof ProfileController) {
-
-                ((ProfileController) controller)
-                        .setMainLayoutController(this);
-
-            } else if (controller instanceof EditProfileController) {
-
-                ((EditProfileController) controller)
-                        .setMainLayoutController(this);
-
-            } else if (controller instanceof FriendsController) {
-
-                ((FriendsController) controller)
-                        .setMainLayoutController(this);
-            }
-
-            mainLayout.setCenter(screen);
-
-        } catch (IOException ex) {
-
-            System.getLogger(MainLayoutController.class.getName())
-                    .log(System.Logger.Level.ERROR, (String) null, ex);
-        }
+        System.getLogger(MainLayoutController.class.getName())
+                .log(System.Logger.Level.ERROR, (String) null, ex);
     }
+    
+}
+   public void refreshHeaderProfile() {
 
-    public void openChat(FriendDTO friend) {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/chat/Chat.fxml"));
-
-            Parent screen = loader.load();
-
-            ChatController controller = loader.getController();
-            controller.setFriend(friend);
-
-            mainLayout.setCenter(screen);
-
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
+    if (headerController != null) {
+        headerController.refreshHeaderProfile();
     }
-
-    public void showFriendWishes(FriendDTO friend) {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/friends/FriendWishes.fxml"));
-
-            Parent screen = loader.load();
-
-            FriendWishesController controller = loader.getController();
-            controller.setFriend(friend);
-
-            mainLayout.setCenter(screen);
-
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-    }
-
-    public void refreshHeaderProfile() {
-
-        if (headerController != null) {
-            headerController.refreshHeaderProfile();
-        }
-    }
-
+}
+   
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        
         headerController.setMainLayoutController(this);
         playBackground();
-    }
+    }    
+    
 }

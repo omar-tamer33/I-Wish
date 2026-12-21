@@ -12,7 +12,7 @@ public class RegisterRequest implements Serializable {
     private String email;
     private String password;
     private LocalDate birthDate;
-    private String avatarUrl;
+    private String avatarId;
 
     public RegisterRequest() {
     }
@@ -22,13 +22,13 @@ public class RegisterRequest implements Serializable {
             String email,
             String password,
             LocalDate birthDate,
-            String avatarUrl) {
+            String avatarId) {
 
         this.fullName = fullName;
         this.email = email;
         this.password = password;
         this.birthDate = birthDate;
-        this.avatarUrl = avatarUrl;
+        this.avatarId = avatarId;
     }
 
     public String getFullName() {
@@ -47,7 +47,7 @@ public class RegisterRequest implements Serializable {
         return birthDate;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatarId() {
+        return avatarId;
     }
 }

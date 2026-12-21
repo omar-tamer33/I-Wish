@@ -11,7 +11,7 @@ public class UpdateProfileRequest implements Serializable {
     private int userId;
     private String fullName;
     private LocalDate birthDate;
-    private String avatarUrl;
+    private String avatarId;
 
     public UpdateProfileRequest() {
     }
@@ -20,12 +20,12 @@ public class UpdateProfileRequest implements Serializable {
             int userId,
             String fullName,
             LocalDate birthDate,
-            String avatarUrl) {
+            String avatarId) {
 
         this.userId = userId;
         this.fullName = fullName;
         this.birthDate = birthDate;
-        this.avatarUrl = avatarUrl;
+        this.avatarId = avatarId;
     }
 
     public int getUserId() {
@@ -40,7 +40,7 @@ public class UpdateProfileRequest implements Serializable {
         return birthDate;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatarId() {
+        return avatarId;
     }
 }

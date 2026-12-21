@@ -25,7 +25,7 @@ public class NotificationDAO {
         this.connection = connection;
     }
 
-    
+    /** All notifications of one user, newest first, ready for the screens. */
     public List<NotificationDTO> findFor(int userId) throws SQLException {
         String sql = "SELECT n.id, n.type, n.friend_request_id, n.wishlist_item_id, n.progress_percent, n.read_at, "
                 + "f.status, u.full_name, u.email, u.avatar_url, "
@@ -45,7 +45,7 @@ public class NotificationDAO {
                     dto.setId(r.getLong("id"));
                     dto.setType(NotificationType.valueOf(r.getString("type")));
                     dto.setFriendRequestId(getLongOrNull(r, "friend_request_id"));
-                    dto.setPending("PENDING".equalsIgnoreCase(r.getString("status")));
+                    dto.setPending("PENDING".equals(r.getString("status")));
                     dto.setActorName(r.getString("full_name"));
                     dto.setActorEmail(r.getString("email"));
                     dto.setActorAvatarUrl(r.getString("avatar_url"));
@@ -53,7 +53,7 @@ public class NotificationDAO {
                     dto.setWishlistItemId(itemId);
                     dto.setGiftName(r.getString("name_snapshot"));
                     dto.setGiftImageUrl(r.getString("image_url_snapshot"));
-                    dto.setProgress(r.getInt("progress_percent")); 
+                    dto.setProgress(r.getInt("progress_percent")); // null becomes 0
                     dto.setUnread(r.getTimestamp("read_at") == null);
                     BigDecimal funded = r.getBigDecimal("funded");
                     dto.setFundedAmount(funded == null ? BigDecimal.ZERO : funded);
@@ -80,7 +80,7 @@ public class NotificationDAO {
         return String.join(", ", names);
     }
 
-    
+    /** Creates a notification (the server calls this when something happens). */
     public void insert(Notification n) throws SQLException {
         String sql = "INSERT INTO notifications(recipient_id, actor_id, type, friend_request_id, "
                 + "wishlist_item_id, contribution_id, progress_percent, title, body) "
@@ -108,7 +108,7 @@ public class NotificationDAO {
         }
     }
 
-    
+    // helpers for columns that can be NULL
     private static Long getLongOrNull(ResultSet r, String column) throws SQLException {
         long value = r.getLong(column);
         return r.wasNull() ? null : value;

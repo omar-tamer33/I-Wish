@@ -11,24 +11,24 @@ public class FriendDTO implements Serializable {
     private int id;
     private String fullName;
     private String email;
-    private String avatarUrl;
+    private String avatarId;
     private LocalDate birthDate;
+
+    public FriendDTO() {
+    }
 
     public FriendDTO(
             int id,
             String fullName,
             String email,
-            String avatarUrl,
+            String avatarId,
             LocalDate birthDate) {
 
         this.id = id;
         this.fullName = fullName;
         this.email = email;
-        this.avatarUrl = avatarUrl;
+        this.avatarId = avatarId;
         this.birthDate = birthDate;
-    }
-
-    public FriendDTO() {
     }
 
     public int getId() {
@@ -55,12 +55,12 @@ public class FriendDTO implements Serializable {
         this.email = email;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatarId() {
+        return avatarId;
     }
 
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setAvatarId(String avatarId) {
+        this.avatarId = avatarId;
     }
 
     public LocalDate getBirthDate() {

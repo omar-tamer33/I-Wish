@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
@@ -16,9 +14,9 @@
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Circle?>
 
-<StackPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.wishlist.MyWishesController">
+<StackPane prefHeight="800.0" stylesheets="@../../css/wishlist.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.wishlist.MyWishesController">
    <children>
-      <ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="catalog-scroll">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
          <content>
             <VBox spacing="24.0">
                <padding>
@@ -40,9 +38,8 @@
                               <Label fx:id="listTitleLabel" styleClass="hero-title" text="Christmas wishes" />
                               <HBox spacing="12.0">
                                  <children>
-                                    <Button fx:id="editListButton" focusTraversable="false" mnemonicParsing="false" onAction="#handleEditList" styleClass="outline-button" text="Edit list" />
-                                    <Button fx:id="newListButton" focusTraversable="false" mnemonicParsing="false" onAction="#handleNewList" styleClass="outline-button" text="+ New list" />
-                                    <ComboBox fx:id="listCombo" prefWidth="150.0" promptText="Switch list" />
+                                    <Button focusTraversable="false" mnemonicParsing="false" text="Edit list" />
+                                    <Button focusTraversable="false" mnemonicParsing="false" text="+ New list" />
                                  </children>
                               </HBox>
                            </children>
@@ -77,15 +74,21 @@
                   <HBox>
                      <children>
                         <Label maxWidth="1.7976931348623157E308" styleClass="section-title" text="My wishes" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="addWishButton" mnemonicParsing="false" onAction="#handleAddWish" styleClass="primary-button" text="+ Add a wish" />
+                        <Button mnemonicParsing="false" styleClass="primary-button" text="+ Add a wish" />
                      </children>
                   </HBox>
 
                   <!-- ===== Wish cards ===== -->
-                  <FlowPane fx:id="wishesPane" hgap="20.0" vgap="20.0" />
+                  <FlowPane fx:id="wishesPane" hgap="20.0" vgap="20.0">
+                     <children>
+                        <fx:include fx:id="card1" source="../../fxml/WishCard.fxml" />
+                        <fx:include fx:id="card2" source="../../fxml/WishCard.fxml" />
+                        <fx:include fx:id="card3" source="../../fxml/WishCard.fxml" />
+                     </children>
+                  </FlowPane>
 
                   <!-- ===== Empty state (visibility handled by the controller) ===== -->
-                  <VBox fx:id="emptyState" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="300.0" spacing="12.0" styleClass="glass-card">
+                  <VBox fx:id="emptyState" alignment="CENTER" maxWidth="1.7976931348623157E308" minHeight="300.0" prefHeight="200.0" prefWidth="100.0" spacing="12.0" styleClass="glass-card">
                      <children>
                         <StackPane maxHeight="48.0" maxWidth="48.0" minHeight="48.0" minWidth="48.0" prefHeight="48.0" prefWidth="48.0">
                            <children>
@@ -99,7 +102,7 @@
                         </StackPane>
                         <Label styleClass="card-title" text="Your new wish list is empty" />
                         <Label maxWidth="360.0" styleClass="caption" text="Browse the seasonal gift catalog to add your first wish and share it with friends." textAlignment="CENTER" wrapText="true" />
-                        <Button fx:id="browseCatalogButton" graphicTextGap="8.0" mnemonicParsing="false" onAction="#handleBrowseCatalog" styleClass="primary-button" text="Browse gift catalog">
+                        <Button fx:id="browseCatalogButton" graphicTextGap="8.0" mnemonicParsing="false" styleClass="primary-button" text="Browse gift catalog">
                            <graphic>
                               <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -116,8 +119,4 @@
          </content>
       </ScrollPane>
    </children>
-   <stylesheets>
-      <URL value="@../../css/wishlist.css" />
-      <URL value="@../../css/iwish.css" />
-   </stylesheets>
 </StackPane>
