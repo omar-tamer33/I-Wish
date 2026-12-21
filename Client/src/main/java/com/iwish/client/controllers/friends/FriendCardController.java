@@ -11,6 +11,7 @@ import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.function.Consumer;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -49,6 +50,12 @@ public class FriendCardController implements Initializable {
     private Button removeBtn;
 
     private FriendDTO friend;
+
+    private Consumer<FriendDTO> onViewWishlist;
+
+    public void setOnViewWishlist(Consumer<FriendDTO> action) {
+        onViewWishlist = action;
+    }
     
     private MainLayoutController mainLayoutController;
     
@@ -63,7 +70,8 @@ public class FriendCardController implements Initializable {
         
         friendNameLabel.setText(friend.getFullName());
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM d", Locale.ENGLISH);
-        birthdayLabel.setText(friend.getBirthDate().format(formatter));
+        birthdayLabel.setText(friend.getBirthDate() == null
+                ? "" : friend.getBirthDate().format(formatter));
         String avatarUrl = friend.getAvatarUrl();
 
         if (avatarUrl == null || avatarUrl.isBlank() || avatarUrl.equals("null")) {
@@ -78,6 +86,12 @@ public class FriendCardController implements Initializable {
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+
+    wishlistBtn.setOnAction(event -> {
+        if (onViewWishlist != null) {
+            onViewWishlist.accept(friend);
+        }
+    });
 
     removeBtn.setOnAction(event -> {
 

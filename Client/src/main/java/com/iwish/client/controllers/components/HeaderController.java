@@ -183,7 +183,7 @@ public class HeaderController implements Initializable {
             profileAvatarCircle.setFill(new ImagePattern(image));
         }
     }
-
+    
     @FXML
     private void handleProfile() {
 

@@ -1,5 +1,6 @@
 package com.iwish.client.controllers.wishlist;
 
+import com.iwish.client.MainLayoutController;
 import com.iwish.client.controllers.components.WishCardController;
 import com.iwish.client.services.ListService;
 import com.iwish.client.services.WishService;
@@ -238,15 +239,13 @@ public class MyWishesController{
         long id = current.getId();
         ListDialogs.openEditList(window(), current, fresh -> showLists(fresh, id));
     }
-
+    
     @FXML
     private void handleAddWish() {
-        // TODO: open the "add a wish" flow
     }
 
     @FXML
     private void handleBrowseCatalog() {
-        // TODO: navigate to the gift catalog (top navigation bar comes later)
     }
     
     private Window window() {
