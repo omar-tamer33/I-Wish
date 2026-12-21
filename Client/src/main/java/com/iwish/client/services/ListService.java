@@ -25,6 +25,9 @@ public class ListService {
     public ListResponse getLists() throws IOException, ClassNotFoundException {
         return send(ListRequest.get(Session.getCurrentUserId()));
     }
+    public ListResponse getLists(int ownerId) throws IOException, ClassNotFoundException {
+        return send(ListRequest.get(ownerId));
+    }
     public ListResponse createList(String name) throws IOException, ClassNotFoundException {
         return send(ListRequest.create(Session.getCurrentUserId(), name));
     }

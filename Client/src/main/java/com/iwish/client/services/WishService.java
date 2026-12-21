@@ -11,7 +11,6 @@ import dto.response.AddWishResponse;
 import dto.response.GetWishesResponse;
 import java.io.IOException;
 import network.ServerClient;
-
 /**
  *
  * @author Hany
@@ -22,6 +21,11 @@ public class WishService {
         AddWishRequest request = new AddWishRequest(
                 Session.getCurrentUserId(), catalogProductId, listId);
         return (AddWishResponse) ServerClient.send(request);
+    }
+    public GetWishesResponse getWishes(int ownerId, long listId)
+            throws IOException, ClassNotFoundException {
+        return (GetWishesResponse) ServerClient.send(
+                new GetWishesRequest(ownerId, listId));
     }
     public GetWishesResponse getWishes(long listId)
             throws IOException, ClassNotFoundException {

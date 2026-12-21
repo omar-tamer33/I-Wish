@@ -6,6 +6,8 @@ package com.iwish.client;
 
 import com.iwish.client.controllers.components.HeaderController;
 import com.iwish.client.controllers.friends.FriendsController;
+import com.iwish.client.controllers.friends.FriendWishesController;
+import com.iwish.shared.dto.FriendDTO;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -43,7 +45,6 @@ public class MainLayoutController implements Initializable {
        Media media = new Media(path);
        mediaPlayer = new MediaPlayer(media);
        backgroundVideo.setMediaPlayer(mediaPlayer);
-       
        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
        mediaPlayer.setMute(true);
        backgroundVideo.fitWidthProperty().bind(rootPane.widthProperty());
@@ -88,7 +89,20 @@ public class MainLayoutController implements Initializable {
         System.getLogger(MainLayoutController.class.getName())
                 .log(System.Logger.Level.ERROR, (String) null, ex);
     }
-}
+}  
+    public void showFriendWishes(FriendDTO friend) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/views/friends/FriendWishes.fxml"));
+            Parent screen = loader.load();
+            FriendWishesController controller = loader.getController();
+            controller.setFriend(friend);
+            mainLayout.setCenter(screen);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         

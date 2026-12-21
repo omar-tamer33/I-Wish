@@ -90,6 +90,14 @@ public class FriendsController implements Initializable {
     private FriendService friendService;
 
     private List<FriendDTO> friends = new ArrayList<>();
+
+    private FriendDTO birthdayFriend;
+
+    private void openWishlist(FriendDTO friend) {
+        if (friend != null && mainLayoutController != null) {
+            mainLayoutController.showFriendWishes(friend);
+        }
+    }
     
     private void displayOutgoingRequests(
         List<OutgoingFriendRequestDTO> requests) {
@@ -159,6 +167,7 @@ public class FriendsController implements Initializable {
     FriendCardController controller = loader.getController();
 
     controller.setData(friend);
+    controller.setOnViewWishlist(this::openWishlist);
 
     friendsContainer.getChildren().add(card);
 }
@@ -391,6 +400,8 @@ private void filterFriends(String searchText) {
         return;
     }
 
+    birthdayFriend = nearestFriend;
+    viewWishlistBtn.setDisable(false);
     nearestFriendLabel.setText(nearestFriend.getFullName());
 
     String birthdayText = nearestDate.format(
@@ -451,6 +462,9 @@ private void filterFriends(String searchText) {
         } 
         );
         
+        viewWishlistBtn.setDisable(true);
+        viewWishlistBtn.setOnAction(event -> openWishlist(birthdayFriend));
+
         editBirthdayBtn.setOnAction(event -> {
 
         if (mainLayoutController != null) {
