@@ -5,6 +5,7 @@
 package com.iwish.client;
 
 import com.iwish.client.controllers.components.HeaderController;
+import com.iwish.client.controllers.friends.FriendsController;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -76,6 +77,8 @@ public class MainLayoutController implements Initializable {
 
             ((EditProfileController) controller)
                     .setMainLayoutController(this);
+        } else if (controller instanceof FriendsController) {
+            ((FriendsController) controller).setMainLayoutController(this);
         }
 
         mainLayout.setCenter(screen);

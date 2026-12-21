@@ -14,11 +14,13 @@ import com.iwish.shared.dto.OutgoingFriendRequestDTO;
 import dto.requests.AcceptFriendRequestRequest;
 import dto.requests.CancelFriendRequestRequest;
 import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.RemoveFriendRequest;
 import dto.requests.SendFriendRequestRequest;
 import dto.response.CancelFriendRequestResponse;
 import dto.response.FriendResponse;
 import dto.response.IncomingFriendRequestResponse;
 import dto.response.OutgoingFriendRequestResponse;
+import dto.response.RemoveFriendResponse;
 import dto.response.SendFriendRequestResponse;
 import java.io.IOException;
 import java.util.List;
@@ -118,4 +120,17 @@ public class FriendService {
         return (FriendRequestActionResponse) received;
     }
 
+    public RemoveFriendResponse removeFriend(int friendId)
+            throws IOException, ClassNotFoundException {
+
+        RemoveFriendRequest request = new RemoveFriendRequest(friendId);
+
+        Object received = ServerConnection.send(request);
+
+        if (!(received instanceof RemoveFriendResponse)) {
+            throw new IOException("Invalid response from server");
+        }
+
+        return (RemoveFriendResponse) received;
+    }
 }

@@ -11,11 +11,13 @@ import com.iwish.shared.dto.OutgoingFriendRequestDTO;
 import dto.requests.AcceptFriendRequestRequest;
 import dto.requests.CancelFriendRequestRequest;
 import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.RemoveFriendRequest;
 import dto.requests.SendFriendRequestRequest;
 import dto.response.CancelFriendRequestResponse;
 import dto.response.FriendResponse;
 import dto.response.IncomingFriendRequestResponse;
 import dto.response.OutgoingFriendRequestResponse;
+import dto.response.RemoveFriendResponse;
 import dto.response.SendFriendRequestResponse;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
@@ -174,6 +176,26 @@ public class FriendHandler {
         response.setSuccess(declined);
         response.setMessage(declined ? "Friend request declined successfully" : "Request not found or already processed");
     } catch (SQLException | IllegalArgumentException ex) {
+        response.setSuccess(false);
+        response.setMessage(ex.getMessage());
+        ex.printStackTrace();
+    }
+
+    out.writeObject(response);
+    out.flush();
+}
+    
+    
+public void handleRemoveFriend(int userId, RemoveFriendRequest request, ObjectOutputStream out) throws IOException {
+    RemoveFriendResponse response = new RemoveFriendResponse();
+
+    try {
+        boolean removed = friendService.removeFriend( userId, request.getFriendId());
+        response.setSuccess(removed);
+        response.setMessage(removed ? "Friend removed successfully" : "Friendship not found");
+
+    } catch (SQLException | IllegalArgumentException ex) {
+
         response.setSuccess(false);
         response.setMessage(ex.getMessage());
         ex.printStackTrace();
