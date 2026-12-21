@@ -1,4 +1,3 @@
-
 package com.iwish.client.controllers.wishlist;
 
 import java.net.URL;
@@ -14,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import com.iwish.client.utils.Money;
+import java.util.function.Consumer;
 import models.Wish;
 
 public class FriendGiftCardController implements Initializable {
@@ -31,14 +31,18 @@ public class FriendGiftCardController implements Initializable {
   @FXML private Button contributeButton;
   @FXML private  Button secretChatButton;
   private boolean selected;
+  private long wishId;
+  private Consumer<Long> onContribute = id -> {};
   private Runnable onSelectionChanged = () -> {};
 
   @Override
   public void initialize(URL url, ResourceBundle rb) {
     selectLabel.setOnMouseClicked(e -> setSelected(!selected));
+    contributeButton.setOnAction(e -> onContribute.accept(wishId));
   }
 
   public void setData(Wish wish) {
+    wishId = wish.getId();
     Double price = wish.getTargetPrice();
     double funded = wish.getFunded();
     String currency = wish.getCurrency();
@@ -65,6 +69,14 @@ public class FriendGiftCardController implements Initializable {
     checkMark.setVisible(value);
     cardRoot.setStyle(value ? "-fx-border-color: #087F35; -fx-border-width: 2;" : "");
     onSelectionChanged.run();
+  }
+
+  public long getWishId() {
+    return wishId;
+  }
+
+  public void setOnContribute(Consumer<Long> action) {
+    onContribute = action;
   }
 
   public boolean isSelected() {

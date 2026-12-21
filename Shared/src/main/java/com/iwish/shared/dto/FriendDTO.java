@@ -1,136 +1,73 @@
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package com.iwish.server.dao;
+package com.iwish.shared.dto;
 
-import com.iwish.shared.dto.FriendDTO;
-import database.DatabaseConnection;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.Serializable;
+import java.time.LocalDate;
 
-/**
- *
- * @author OMAR
- */
-public class FriendDAO {
-    public List<FriendDTO> getFriends(int userId) throws SQLException {
+public class FriendDTO implements Serializable {
 
-    List<FriendDTO> friends = new ArrayList<>();
+    private static final long serialVersionUID = 1L;
 
-    Connection con = null;
-    PreparedStatement ps = null;
-    ResultSet rs = null;
+    private int id;
+    private String fullName;
+    private String email;
+    private String avatarUrl;
+    private LocalDate birthDate;
 
-    String sql =
-    "SELECT U.ID, U.FULL_NAME, U.EMAIL, " +
-    "U.AVATAR_URL, U.BIRTHDATE " +
-    "FROM USERS U " +
-    "JOIN FRIEND_REQUESTS F " +
-    "ON U.ID = CASE " +
-    "WHEN F.REQUESTER_ID = ? THEN F.RECEIVER_ID " +
-    "ELSE F.REQUESTER_ID END " +
-    "WHERE (F.REQUESTER_ID = ? OR F.RECEIVER_ID = ?) " +
-    "AND F.STATUS = 'accepted' " +
-    "AND U.IS_ACTIVE = TRUE";
+    public FriendDTO(
+            int id,
+            String fullName,
+            String email,
+            String avatarUrl,
+            LocalDate birthDate) {
 
-    try {
-    con = DatabaseConnection.getConnection();
-
-    ps = con.prepareStatement(sql);
-
-    ps.setInt(1, userId);
-    ps.setInt(2, userId);
-    ps.setInt(3, userId);
-
-    rs = ps.executeQuery();
-
-    while (rs.next()) {
-
-        FriendDTO friend = new FriendDTO();
-
-        friend.setId(rs.getInt("ID"));
-        friend.setFullName(rs.getString("FULL_NAME"));
-        friend.setEmail(rs.getString("EMAIL"));
-        friend.setAvatarUrl(rs.getString("AVATAR_URL"));
-
-        java.sql.Date birthDate = rs.getDate("BIRTHDATE");
-
-        if (birthDate != null) {
-            friend.setBirthDate(birthDate.toLocalDate());
-        }
-
-        friends.add(friend);
+        this.id = id;
+        this.fullName = fullName;
+        this.email = email;
+        this.avatarUrl = avatarUrl;
+        this.birthDate = birthDate;
     }
 
-}finally {
-    try {
-        if (rs != null) rs.close();
-    } finally {
-        try {
-            if (ps != null) ps.close();
-        } finally {
-            if (con != null) con.close();
-        }
-    }
-}
-return friends;
+    public FriendDTO() {
     }
 
-
-    public boolean removeFriend(int userId, int friendId) throws SQLException {
-
-    if (userId <= 0 || friendId <= 0 || userId == friendId) {
-        throw new IllegalArgumentException("Invalid user IDs");
+    public int getId() {
+        return id;
     }
 
-    String sql =
-            "DELETE FROM FRIEND_REQUESTS " +
-            "WHERE STATUS = 'accepted' " +
-            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
-            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
-
-    try (Connection con = DatabaseConnection.getConnection();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-
-        ps.setInt(1, userId);
-        ps.setInt(2, friendId);
-        ps.setInt(3, friendId);
-        ps.setInt(4, userId);
-
-        return ps.executeUpdate() > 0;
-    }
-}
-
-
-public boolean isFriend(int userId, int friendId) throws SQLException {
-
-    if (userId <= 0 || friendId <= 0 || userId == friendId) {
-        return false;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    String sql =
-            "SELECT 1 FROM FRIEND_REQUESTS " +
-            "WHERE STATUS = 'accepted' " +
-            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
-            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
-
-    try (Connection con = DatabaseConnection.getConnection();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-
-        ps.setInt(1, userId);
-        ps.setInt(2, friendId);
-        ps.setInt(3, friendId);
-        ps.setInt(4, userId);
-
-        try (ResultSet rs = ps.executeQuery()) {
-            return rs.next();
-        }
+    public String getFullName() {
+        return fullName;
     }
-}
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
 }
