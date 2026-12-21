@@ -21,7 +21,7 @@ public class RegisterService {
             request.getEmail() == null ||
             request.getPassword() == null ||
             request.getBirthDate() == null ||
-            request.getAvatarId() == null) {
+            request.getAvatarUrl() == null) {
 
             return new RegisterResponse(
                     false, "All registration fields are required."
@@ -32,12 +32,12 @@ public class RegisterService {
         String email = request.getEmail().trim();
         String password = request.getPassword();
         LocalDate birthDate = request.getBirthDate();
-        String avatarId = request.getAvatarId().trim();
+        String avatarUrl = request.getAvatarUrl().trim();
 
         if (fullName.isEmpty() ||
             email.isEmpty() ||
             password.isEmpty() ||
-            avatarId.isEmpty()) {
+            avatarUrl.isEmpty()) {
 
             return new RegisterResponse(
                     false, "All registration fields are required."
@@ -72,7 +72,7 @@ public class RegisterService {
                     email,
                     passwordHash,
                     birthDate,
-                    avatarId
+                    avatarUrl
             );
 
             if (inserted) {

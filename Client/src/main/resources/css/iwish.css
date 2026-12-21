@@ -595,3 +595,10 @@
 .catalog-scroll > .viewport {
     -fx-background-color: transparent;
 }
+
+.button.primary-button:disabled {
+    -fx-background-color: -iw-cranberry;
+    -fx-text-fill: white;
+    -fx-border-color: -iw-gold;
+    -fx-opacity: 1.0;
+}

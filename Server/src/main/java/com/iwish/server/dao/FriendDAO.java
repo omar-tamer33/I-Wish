@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
@@ -21,14 +22,14 @@ public class FriendDAO {
     public List<FriendDTO> getFriends(int userId) throws SQLException {
 
     List<FriendDTO> friends = new ArrayList<>();
-    
+
     Connection con = null;
     PreparedStatement ps = null;
     ResultSet rs = null;
 
     String sql =
     "SELECT U.ID, U.FULL_NAME, U.EMAIL, " +
-    "U.AVATAR_URL, U.BIRTH_DATE " +
+    "U.AVATAR_URL, U.BIRTHDATE " +
     "FROM USERS U " +
     "JOIN FRIEND_REQUESTS F " +
     "ON U.ID = CASE " +
@@ -37,7 +38,7 @@ public class FriendDAO {
     "WHERE (F.REQUESTER_ID = ? OR F.RECEIVER_ID = ?) " +
     "AND F.STATUS = 'accepted' " +
     "AND U.IS_ACTIVE = TRUE";
-    
+
     try {
     con = DatabaseConnection.getConnection();
 
@@ -57,7 +58,12 @@ public class FriendDAO {
         friend.setFullName(rs.getString("FULL_NAME"));
         friend.setEmail(rs.getString("EMAIL"));
         friend.setAvatarUrl(rs.getString("AVATAR_URL"));
-        friend.setBirthDate(rs.getDate("BIRTH_DATE").toLocalDate());
+
+        java.sql.Date birthDate = rs.getDate("BIRTHDATE");
+
+        if (birthDate != null) {
+            friend.setBirthDate(birthDate.toLocalDate());
+        }
 
         friends.add(friend);
     }
@@ -75,8 +81,8 @@ public class FriendDAO {
 }
 return friends;
     }
-    
-    
+
+
     public boolean removeFriend(int userId, int friendId) throws SQLException {
 
     if (userId <= 0 || friendId <= 0 || userId == friendId) {
@@ -100,8 +106,8 @@ return friends;
         return ps.executeUpdate() > 0;
     }
 }
-    
-    
+
+
 public boolean isFriend(int userId, int friendId) throws SQLException {
 
     if (userId <= 0 || friendId <= 0 || userId == friendId) {

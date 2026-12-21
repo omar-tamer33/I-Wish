@@ -1,3 +1,4 @@
+
 package network;
 
 import dto.requests.AcceptFriendRequestRequest;
@@ -10,7 +11,6 @@ import dto.requests.GetWishesRequest;
 import dto.requests.ListRequest;
 import dto.requests.LoginRequest;
 import dto.requests.NotificationRequest;
-import dto.requests.ContributionRequest;
 import dto.requests.GetChatHistoryRequest;
 import dto.requests.RemoveFriendRequest;
 import dto.requests.SendChatMessageRequest;
@@ -18,28 +18,33 @@ import dto.requests.UpdateProfileRequest;
 import dto.requests.VideoRequest;
 import dto.requests.ProfileRequest;
 import dto.requests.RegisterRequest;
-import dto.requests.RemoveFriendRequest;
 import dto.requests.SendFriendRequestRequest;
-import dto.requests.UpdateProfileRequest;
-import dto.requests.VideoRequest;
+import dto.requests.SecretChatRequest;
+
 import dto.response.AddWishResponse;
 import dto.response.GetWishesResponse;
 import dto.response.ListResponse;
 import dto.response.LoginResponse;
+import dto.response.SecretChatResponse;
+
+import com.iwish.shared.dto.SecretChatMessageDTO;
+import com.iwish.shared.dto.ContributionItemDTO;
+import com.iwish.shared.dto.ConversationDTO;
+import com.iwish.server.dao.ContributionDAO;
+
+import database.DatabaseConnection;
 
 import handlers.ProfileHandler;
 import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
-import handlers.ProfileHandler;
 import handlers.chat.ChatHandler;
+import handlers.chat.SecretChatHandler;
 import handlers.friends.FriendHandler;
 import handlers.notifications.NotificationHandler;
 import handlers.catalog.CatalogHandler;
 import handlers.contributions.ContributionHandler;
 import handlers.contributions.VideoHandler;
-import handlers.friends.FriendHandler;
-import handlers.notifications.NotificationHandler;
 import handlers.wishlist.ListHandler;
 import handlers.wishlist.WishHandler;
 
@@ -49,6 +54,9 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.SocketException;
+import java.sql.Connection;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -121,9 +129,15 @@ public class ClientHandler {
 
                         response = loginHandler.handleLogin(loginRequest);
 
-                        if (response instanceof LoginResponse loginResponse && loginResponse.isSuccess()) {
+                        if (response instanceof LoginResponse loginResponse
+                                && loginResponse.isSuccess()) {
+
                             currentUserId = loginResponse.getUserId();
-                            System.out.println("Logged in on this connection: user " + currentUserId);
+
+                            System.out.println(
+                                    "Logged in on this connection: user "
+                                    + currentUserId
+                            );
                         }
 
                     } else if (request instanceof RegisterRequest registerRequest) {
@@ -146,18 +160,399 @@ public class ClientHandler {
 
                         response = ContributionHandler.handle(contributionRequest);
 
+                    // =========================
+                    // Secret Chat
+                    // =========================
+
+                    } else if (request instanceof SecretChatRequest secretChatRequest) {
+
+                        SecretChatResponse secretChatResponse =
+                                new SecretChatResponse();
+
+                        int authenticatedUserId = userId();
+
+                        if (authenticatedUserId <= 0) {
+
+                            secretChatResponse.setSuccess(false);
+                            secretChatResponse.setMessage(
+                                    "Please login before using secret chat."
+                            );
+
+                        } else if (secretChatRequest.getAction()
+                                == SecretChatRequest.Action.JOIN_AFTER_CONTRIBUTION) {
+
+                            Long giftId = secretChatRequest.getGiftId();
+
+                            if (giftId == null || giftId <= 0) {
+
+                                secretChatResponse.setSuccess(false);
+                                secretChatResponse.setMessage(
+                                        "Invalid gift ID."
+                                );
+
+                            } else {
+
+                                try (Connection con =
+                                        DatabaseConnection.getConnection()) {
+
+                                    ContributionDAO contributionDAO =
+                                            new ContributionDAO(con);
+
+                                    ContributionItemDTO item =
+                                            contributionDAO.findItem(giftId);
+
+                                    if (item == null) {
+
+                                        secretChatResponse.setSuccess(false);
+                                        secretChatResponse.setMessage(
+                                                "Gift not found."
+                                        );
+
+                                    } else if (item.getOwnerId()
+                                            == authenticatedUserId) {
+
+                                        secretChatResponse.setSuccess(false);
+                                        secretChatResponse.setMessage(
+                                                "Gift owner cannot join the secret chat."
+                                        );
+
+                                    } else if (!contributionDAO.hasContributed(
+                                            giftId, authenticatedUserId)) {
+
+                                        secretChatResponse.setSuccess(false);
+                                        secretChatResponse.setMessage(
+                                                "You must contribute to join this secret chat."
+                                        );
+
+                                    } else {
+
+                                        boolean added =
+                                                SecretChatHandler.addMember(
+                                                        giftId,
+                                                        authenticatedUserId
+                                                );
+
+                                        secretChatResponse.setSuccess(true);
+
+                                        secretChatResponse.setMessage(
+                                                added
+                                                        ? "You joined the secret chat successfully."
+                                                        : "You are already a member of this secret chat."
+                                        );
+                                    }
+
+                                } catch (Exception e) {
+
+                                    e.printStackTrace();
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            "Failed to join secret chat."
+                                    );
+                                }
+                            }
+
+                        } else if (secretChatRequest.getAction()
+                                == SecretChatRequest.Action.GET_CONVERSATIONS) {
+
+                            try {
+
+                                List<ConversationDTO> conversations =
+                                        new ArrayList<>();
+
+                                for (Long giftId :
+                                        SecretChatHandler.getGiftIdsForMember(
+                                                authenticatedUserId
+                                        )) {
+
+                                    ConversationDTO conversation =
+                                            new ConversationDTO();
+
+                                    conversation.setConversationId(
+                                            "GIFT_" + giftId
+                                    );
+
+                                    conversation.setType(
+                                            enums.ConversationType.SECRET_GROUP
+                                    );
+
+                                    conversation.setTitle(
+                                            "Secret Group " + giftId
+                                    );
+
+                                    conversation.setSubtitle(
+                                            "Private group chat"
+                                    );
+
+                                    conversation.setGiftId(giftId);
+                                    conversation.setUnreadCount(0);
+
+                                    conversation.setParticipantCount(
+                                            SecretChatHandler.getMembers(
+                                                    giftId
+                                            ).size()
+                                    );
+
+                                    List<SecretChatHandler.StoredMessage> messages =
+                                            SecretChatHandler.getMessagesForMember(
+                                                    giftId,
+                                                    authenticatedUserId
+                                            );
+
+                                    if (!messages.isEmpty()) {
+
+                                        conversation.setLastMessage(
+                                                messages.get(
+                                                        messages.size() - 1
+                                                ).getMessage()
+                                        );
+                                    }
+
+                                    conversations.add(conversation);
+                                }
+
+                                secretChatResponse.setConversations(
+                                        conversations
+                                );
+
+                                secretChatResponse.setSuccess(true);
+
+                                secretChatResponse.setMessage(
+                                        "Secret conversations loaded successfully."
+                                );
+
+                            } catch (IOException e) {
+
+                                e.printStackTrace();
+
+                                secretChatResponse.setSuccess(false);
+
+                                secretChatResponse.setMessage(
+                                        "Failed to load secret conversations: "
+                                        + e.getMessage()
+                                );
+                            }
+
+                        } else if (secretChatRequest.getAction()
+                                == SecretChatRequest.Action.GET_MESSAGES) {
+
+                            Long giftId = secretChatRequest.getGiftId();
+
+                            if (giftId == null || giftId <= 0) {
+
+                                secretChatResponse.setSuccess(false);
+                                secretChatResponse.setMessage(
+                                        "Invalid gift ID."
+                                );
+
+                            } else {
+
+                                try {
+
+                                    List<SecretChatHandler.StoredMessage> storedMessages =
+                                            SecretChatHandler.getMessagesForMember(
+                                                    giftId,
+                                                    authenticatedUserId
+                                            );
+
+                                    List<SecretChatMessageDTO> messages =
+                                            new ArrayList<>();
+
+                                    for (SecretChatHandler.StoredMessage stored
+                                            : storedMessages) {
+
+                                        SecretChatMessageDTO messageDTO =
+                                                new SecretChatMessageDTO();
+
+                                        messageDTO.setMessageId(
+                                                stored.getMessageId()
+                                        );
+
+                                        messageDTO.setConversationId(
+                                                "GIFT_" + giftId
+                                        );
+
+                                        messageDTO.setSenderId(
+                                                stored.getSenderId()
+                                        );
+
+                                        messageDTO.setSenderName(
+                                                "User " + stored.getSenderId()
+                                        );
+
+                                        messageDTO.setMessage(
+                                                stored.getMessage()
+                                        );
+
+                                        messageDTO.setTimestamp(
+                                                stored.getTimestamp()
+                                        );
+
+                                        messages.add(messageDTO);
+                                    }
+
+                                    secretChatResponse.setSuccess(true);
+
+                                    secretChatResponse.setMessage(
+                                            "Messages loaded successfully."
+                                    );
+
+                                    secretChatResponse.setMessages(messages);
+
+                                } catch (SecurityException e) {
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            "You are not a member of this secret chat."
+                                    );
+
+                                } catch (IOException e) {
+
+                                    e.printStackTrace();
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            "Could not load secret chat messages."
+                                    );
+                                }
+                            }
+
+                        } else if (secretChatRequest.getAction()
+                                == SecretChatRequest.Action.SEND_MESSAGE) {
+
+                            Long giftId = secretChatRequest.getGiftId();
+                            String message = secretChatRequest.getMessage();
+
+                            if (giftId == null || giftId <= 0) {
+
+                                secretChatResponse.setSuccess(false);
+                                secretChatResponse.setMessage(
+                                        "Invalid gift ID."
+                                );
+
+                            } else if (message == null || message.isBlank()) {
+
+                                secretChatResponse.setSuccess(false);
+                                secretChatResponse.setMessage(
+                                        "Message cannot be empty."
+                                );
+
+                            } else {
+
+                                try {
+
+                                    SecretChatHandler.StoredMessage stored =
+                                            SecretChatHandler.saveMessage(
+                                                    giftId,
+                                                    authenticatedUserId,
+                                                    message.trim()
+                                            );
+
+                                    SecretChatMessageDTO messageDTO =
+                                            new SecretChatMessageDTO();
+
+                                    messageDTO.setMessageId(
+                                            stored.getMessageId()
+                                    );
+
+                                    messageDTO.setConversationId(
+                                            "GIFT_" + giftId
+                                    );
+
+                                    messageDTO.setSenderId(
+                                            authenticatedUserId
+                                    );
+
+                                    messageDTO.setSenderName(
+                                            "User " + authenticatedUserId
+                                    );
+
+                                    messageDTO.setMessage(
+                                            stored.getMessage()
+                                    );
+
+                                    messageDTO.setTimestamp(
+                                            stored.getTimestamp()
+                                    );
+
+                                    List<SecretChatMessageDTO> sentMessages =
+                                            new ArrayList<>();
+
+                                    sentMessages.add(messageDTO);
+
+                                    secretChatResponse.setSuccess(true);
+
+                                    secretChatResponse.setMessage(
+                                            "Message sent successfully."
+                                    );
+
+                                    secretChatResponse.setMessages(
+                                            sentMessages
+                                    );
+
+                                } catch (SecurityException e) {
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            "You are not a member of this secret chat."
+                                    );
+
+                                } catch (IllegalArgumentException e) {
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            e.getMessage()
+                                    );
+
+                                } catch (IOException e) {
+
+                                    e.printStackTrace();
+
+                                    secretChatResponse.setSuccess(false);
+                                    secretChatResponse.setMessage(
+                                            "Could not save your message."
+                                    );
+                                }
+                            }
+
+                        } else {
+
+                            secretChatResponse.setSuccess(false);
+                            secretChatResponse.setMessage(
+                                    "This chat action is not implemented yet."
+                            );
+                        }
+
+                        response = secretChatResponse;
+
+                    // =========================
+                    // Existing Video and Chat Features
+                    // =========================
+
                     } else if (request instanceof VideoRequest videoRequest) {
 
                         response = VideoHandler.handle(videoRequest);
 
                     } else if (request instanceof SendChatMessageRequest sendChatMessageRequest){
-                        
-                        chatHandler.handleSendMessage(userId(), sendChatMessageRequest, out);
+
+                        chatHandler.handleSendMessage(
+                                userId(),
+                                sendChatMessageRequest,
+                                out
+                        );
+
                         continue;
+
                     } else if (request instanceof GetChatHistoryRequest historyRequest) {
-                        
-                        chatHandler.handleGetChatHistory(userId(), historyRequest, out);
+
+                        chatHandler.handleGetChatHistory(
+                                userId(),
+                                historyRequest,
+                                out
+                        );
+
                         continue;
+
                     } else if (request instanceof CatalogRequest catalogRequest) {
 
                         response = catalogHandler.handle(catalogRequest);
@@ -165,53 +560,98 @@ public class ClientHandler {
                     } else if (request instanceof AddWishRequest addWishRequest) {
 
                         try {
+
                             response = wishHandler.handle(addWishRequest);
+
                         } catch (Exception e) {
+
                             e.printStackTrace();
-                            response = AddWishResponse.error("Server error. Please try again.");
+
+                            response = AddWishResponse.error(
+                                    "Server error. Please try again."
+                            );
                         }
 
                     } else if (request instanceof GetWishesRequest getWishesRequest) {
 
                         try {
+
                             response = wishHandler.handle(getWishesRequest);
+
                         } catch (Exception e) {
+
                             e.printStackTrace();
-                            response = GetWishesResponse.error("Server error. Please try again.");
+
+                            response = GetWishesResponse.error(
+                                    "Server error. Please try again."
+                            );
                         }
 
                     } else if (request instanceof ListRequest listRequest) {
 
                         try {
+
                             response = listHandler.handle(listRequest);
+
                         } catch (Exception e) {
+
                             e.printStackTrace();
-                            response = ListResponse.error("Server error. Please try again.");
+
+                            response = ListResponse.error(
+                                    "Server error. Please try again."
+                            );
                         }
 
                     } else if (request instanceof SendFriendRequestRequest sendRequest) {
 
                         if (!requireLogin(out)) continue;
-                        friendHandler.handleSendFriendRequest(userId(), sendRequest, out);
+
+                        friendHandler.handleSendFriendRequest(
+                                userId(),
+                                sendRequest,
+                                out
+                        );
+
                         continue;
 
                     } else if (request instanceof CancelFriendRequestRequest cancelRequest) {
 
-                        friendHandler.handleCancelOutgoingRequest(userId(), cancelRequest, out);
+                        friendHandler.handleCancelOutgoingRequest(
+                                userId(),
+                                cancelRequest,
+                                out
+                        );
+
                         continue;
 
                     } else if (request instanceof AcceptFriendRequestRequest acceptRequest) {
 
-                        friendHandler.handleAcceptIncomingRequest(userId(), acceptRequest, out);
+                        friendHandler.handleAcceptIncomingRequest(
+                                userId(),
+                                acceptRequest,
+                                out
+                        );
+
                         continue;
 
                     } else if (request instanceof DeclineFriendRequestRequest declineRequest) {
 
-                        friendHandler.handleDeclineIncomingRequest(userId(), declineRequest, out);
+                        friendHandler.handleDeclineIncomingRequest(
+                                userId(),
+                                declineRequest,
+                                out
+                        );
+
                         continue;
 
                     } else if (request instanceof RemoveFriendRequest removeFriendRequest) {
-                        friendHandler.handleRemoveFriend(userId(), removeFriendRequest, out);
+
+                        friendHandler.handleRemoveFriend(
+                                userId(),
+                                removeFriendRequest,
+                                out
+                        );
+
                         continue;
 
                     } else if (request instanceof String command) {
@@ -222,22 +662,36 @@ public class ClientHandler {
 
                         } else if ("GET_FRIENDS".equals(command)) {
 
-                            friendHandler.handleGetFriends(userId(), out);
+                            friendHandler.handleGetFriends(
+                                    userId(),
+                                    out
+                            );
+
                             continue;
 
                         } else if ("GET_OUTGOING_REQUESTS".equals(command)) {
 
-                            friendHandler.handleGetOutgoingRequests(userId(), out);
+                            friendHandler.handleGetOutgoingRequests(
+                                    userId(),
+                                    out
+                            );
+
                             continue;
 
                         } else if ("GET_INCOMING_REQUESTS".equals(command)) {
 
-                            friendHandler.handleGetIncomingRequests(userId(), out);
+                            friendHandler.handleGetIncomingRequests(
+                                    userId(),
+                                    out
+                            );
+
                             continue;
 
                         } else {
 
-                            throw new IOException("Unsupported command: " + command);
+                            throw new IOException(
+                                    "Unsupported command: " + command
+                            );
                         }
 
                     } else {
@@ -262,11 +716,15 @@ public class ClientHandler {
 
         } catch (ClassNotFoundException e) {
 
-            System.out.println("Unknown request object: " + e.getMessage());
+            System.out.println(
+                    "Unknown request object: " + e.getMessage()
+            );
 
         } catch (IOException e) {
 
-            System.out.println("Client communication error: " + e.getMessage());
+            System.out.println(
+                    "Client communication error: " + e.getMessage()
+            );
         }
     }
 }

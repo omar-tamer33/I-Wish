@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
@@ -31,104 +32,120 @@ import javafx.scene.media.MediaView;
  */
 public class MainLayoutController implements Initializable {
 
-   @FXML
-   private StackPane rootPane;
-   @FXML
-   private MediaView backgroundVideo;
-   @FXML
-   private BorderPane mainLayout;
-   @FXML
-   private HeaderController headerController;
-   
-   private MediaPlayer mediaPlayer;
-   
-   private void playBackground(){
-       String path = getClass().getResource("/videos/winter.mp4").toExternalForm();
-       Media media = new Media(path);
-       mediaPlayer = new MediaPlayer(media);
-       backgroundVideo.setMediaPlayer(mediaPlayer);
-       mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-       mediaPlayer.setMute(true);
-       backgroundVideo.fitWidthProperty().bind(rootPane.widthProperty());
-       backgroundVideo.fitHeightProperty().bind(rootPane.heightProperty());
-       mediaPlayer.play();
-   }
-   
-   public void changeScreen(String path) {
+    @FXML
+    private StackPane rootPane;
 
-    URL location = getClass().getResource(path);
+    @FXML
+    private MediaView backgroundVideo;
 
-    if (location == null) {
-        System.err.println("Screen not found: " + path);
-        return;
+    @FXML
+    private BorderPane mainLayout;
+
+    @FXML
+    private HeaderController headerController;
+
+    private MediaPlayer mediaPlayer;
+
+    private void playBackground() {
+        String path = getClass().getResource("/videos/winter.mp4").toExternalForm();
+        Media media = new Media(path);
+        mediaPlayer = new MediaPlayer(media);
+        backgroundVideo.setMediaPlayer(mediaPlayer);
+        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        mediaPlayer.setMute(true);
+        backgroundVideo.fitWidthProperty().bind(rootPane.widthProperty());
+        backgroundVideo.fitHeightProperty().bind(rootPane.heightProperty());
+        mediaPlayer.play();
     }
 
-    try {
+    public void changeScreen(String path) {
 
-        FXMLLoader loader = new FXMLLoader(location);
+        URL location = getClass().getResource(path);
 
-        Parent screen = loader.load();
-
-        Object controller = loader.getController();
-
-        if (controller instanceof ProfileController) {
-
-            ((ProfileController) controller)
-                    .setMainLayoutController(this);
-
-        } else if (controller instanceof EditProfileController) {
-
-            ((EditProfileController) controller)
-                    .setMainLayoutController(this);
-        } else if (controller instanceof FriendsController) {
-            ((FriendsController) controller).setMainLayoutController(this);
+        if (location == null) {
+            System.err.println("Screen not found: " + path);
+            return;
         }
 
-        mainLayout.setCenter(screen);
+        try {
 
-    } catch (IOException ex) {
+            FXMLLoader loader = new FXMLLoader(location);
 
-        System.getLogger(MainLayoutController.class.getName())
-                .log(System.Logger.Level.ERROR, (String) null, ex);
+            Parent screen = loader.load();
+
+            Object controller = loader.getController();
+
+            if (controller instanceof ProfileController) {
+
+                ((ProfileController) controller)
+                        .setMainLayoutController(this);
+
+            } else if (controller instanceof EditProfileController) {
+
+                ((EditProfileController) controller)
+                        .setMainLayoutController(this);
+
+            } else if (controller instanceof FriendsController) {
+
+                ((FriendsController) controller)
+                        .setMainLayoutController(this);
+            }
+
+            mainLayout.setCenter(screen);
+
+        } catch (IOException ex) {
+
+            System.getLogger(MainLayoutController.class.getName())
+                    .log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
-}
-   
-   public void openChat(FriendDTO friend) {
 
-    try {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/views/chat/Chat.fxml"));
+    public void openChat(FriendDTO friend) {
 
-        Parent screen = loader.load();
-
-        ChatController controller = loader.getController();
-        controller.setFriend(friend);
-
-        mainLayout.setCenter(screen);
-
-    } catch (IOException ex) {
-        ex.printStackTrace();
-    }
-}
-
-    public void showFriendWishes(FriendDTO friend) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/friends/FriendWishes.fxml"));
+                    getClass().getResource("/views/chat/Chat.fxml"));
+
             Parent screen = loader.load();
-            FriendWishesController controller = loader.getController();
+
+            ChatController controller = loader.getController();
             controller.setFriend(friend);
+
             mainLayout.setCenter(screen);
+
         } catch (IOException ex) {
             ex.printStackTrace();
         }
     }
 
+    public void showFriendWishes(FriendDTO friend) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/views/friends/FriendWishes.fxml"));
+
+            Parent screen = loader.load();
+
+            FriendWishesController controller = loader.getController();
+            controller.setFriend(friend);
+
+            mainLayout.setCenter(screen);
+
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    public void refreshHeaderProfile() {
+
+        if (headerController != null) {
+            headerController.refreshHeaderProfile();
+        }
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
+
         headerController.setMainLayoutController(this);
         playBackground();
-    }    
-    
+    }
 }
