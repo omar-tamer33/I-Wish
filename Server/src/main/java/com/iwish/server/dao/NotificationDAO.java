@@ -45,7 +45,7 @@ public class NotificationDAO {
                     dto.setId(r.getLong("id"));
                     dto.setType(NotificationType.valueOf(r.getString("type")));
                     dto.setFriendRequestId(getLongOrNull(r, "friend_request_id"));
-                    dto.setPending("PENDING".equalsIgnoreCase(r.getString("status")));
+                    dto.setPending("pending".equalsIgnoreCase(r.getString("status")));
                     dto.setActorName(r.getString("full_name"));
                     dto.setActorEmail(r.getString("email"));
                     dto.setActorAvatarUrl(r.getString("avatar_url"));
