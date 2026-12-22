@@ -55,7 +55,7 @@
          <children>
             <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" styleClass="secondary-button" stylesheets="@../../css/iwish.css" text="Edit wish" />
             <Region prefWidth="0.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="backButton" mnemonicParsing="false" prefWidth="108.0" styleClass="primary-button" text="Back to list" />
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleClose" styleClass="primary-button" text="Back to list" wrapText="true" />
          </children>
       </HBox>
    </children>

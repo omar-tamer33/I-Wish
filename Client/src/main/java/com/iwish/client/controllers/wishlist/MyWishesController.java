@@ -1,11 +1,15 @@
 package com.iwish.client.controllers.wishlist;
 
-import com.iwish.client.MainLayoutController;
+import com.iwish.client.controllers.components.EditWishController;
+import com.iwish.client.controllers.components.ListDialog;
 import com.iwish.client.controllers.components.WishCardController;
+import com.iwish.client.controllers.components.WishDetailsController;
 import com.iwish.client.services.ListService;
 import com.iwish.client.services.WishService;
+import com.iwish.client.utils.DialogHelper;
 import com.iwish.client.utils.ListDialogs;
 import com.iwish.client.utils.Money;
+import dto.response.EditWishResponse;
 import dto.response.GetWishesResponse;
 import dto.response.ListResponse;
 import java.io.IOException;
@@ -16,7 +20,9 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBase;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -30,6 +36,8 @@ import models.WishList;
 public class MyWishesController{
 
     private static final String WISH_CARD_FXML = "/views/components/WishCard.fxml";
+    private static final String WISH_DETAILS_FXML = "/views/components/wishDetails.fxml";
+    private static final String EDIT_WISH_FXML = "/views/components/editWish.fxml";
     @FXML
     private ScrollPane scrollPane;
     @FXML
@@ -61,6 +69,7 @@ public class MyWishesController{
     private final WishService wishService = new WishService();
     private List<WishList> lists = new ArrayList<>();
     private long loadingListId = -1;
+    private Runnable onOpenCatalog;
     
     @FXML
     private void initialize() {
@@ -71,29 +80,9 @@ public class MyWishesController{
 
         listCombo.valueProperty().addListener((obs, oldList, newList) -> showSelectedList());
         showSelectedList();
-        loadLists();
+        loadLists(-1);
     }
-    
-    private void loadLists() {
-        Thread thread = new Thread(() -> {
-            try {
-                ListResponse response = listService.getLists();
-                Platform.runLater(() -> {
-                    if (response.isSuccess()) {
-                        showLists(response.getLists(), -1);
-                    } else {
-                        listTitleLabel.setText(response.getMessage());
-                    }
-                });
-            } catch (Exception e) {
-                e.printStackTrace();
-                Platform.runLater(() -> listTitleLabel.setText("Could not load your lists."));
-            }
-        });
-        thread.setDaemon(true);
-        thread.start();
-    }
-    
+     
     private void showLists(List<WishList> fresh, long selectId) {
         lists = fresh;
         WishList toSelect = null;
@@ -194,14 +183,11 @@ public class MyWishesController{
         setEmpty(false);
     }
     
-    private void editWish(Wish wish) {
-        // TODO: open the "Edit wish" pop-up
-        System.out.println("Edit wish " + wish.getName());
-    }
-    
     private void viewWish(Wish wish) {
-        // TODO: open the "Wish detail" pop-up
-        System.out.println("View wish " + wish.getName());
+        WishList list = listCombo.getValue();
+        String eyebrow = list == null ? "MY WISH LIST" : list.getName().toUpperCase();
+        DialogHelper.<WishDetailsController>show(WISH_DETAILS_FXML, window(),
+                c -> c.setData(eyebrow, wish, () -> editWish(wish)));
     }
     
     private void setEmpty(boolean empty) {
@@ -211,7 +197,7 @@ public class MyWishesController{
     
     private void showSummary(double funded, double total, int wishCount) {
         double fraction = total <= 0 ? 0 : Math.min(funded / total, 1.0);
-        progressArc.setLength(-360.0 * fraction);   // minus = clockwise
+        progressArc.setLength(-360.0 * fraction);   
         percentLabel.setText(Math.round(fraction * 100) + "%");
         totalFundedLabel.setText(money(funded));
         String wishes = wishCount == 1 ? "wish" : "wishes";
@@ -240,12 +226,43 @@ public class MyWishesController{
         ListDialogs.openEditList(window(), current, fresh -> showLists(fresh, id));
     }
     
+    public void setOnOpenCatalog(Runnable onOpenCatalog) {
+        this.onOpenCatalog = onOpenCatalog;
+    }
+
     @FXML
     private void handleAddWish() {
+        openCatalog();
     }
 
     @FXML
     private void handleBrowseCatalog() {
+        openCatalog();
+    }
+
+    private ButtonBase findButton(Node node, String text) {
+        if (node instanceof ButtonBase button && button.getText() != null
+                && button.getText().trim().equals(text)) {
+            return button;
+        }
+        if (node instanceof Parent parent) {
+            for (Node child : parent.getChildrenUnmodifiable()) {
+                ButtonBase found = findButton(child, text);
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+    
+    private void openCatalog() {
+        ButtonBase tab = findButton(scrollPane.getScene().getRoot(), "Gift catalog");
+        if (tab != null) {
+            tab.fire();
+        } else {
+            System.out.println("Could not find the Gift catalog tab.");
+        }
     }
     
     private Window window() {
@@ -265,5 +282,85 @@ public class MyWishesController{
             }
         }
         return -1;
+    }
+    
+    private long findListId(String name, long fallback) {
+        for (WishList l : lists) {
+            if (l.getName().equals(name)) {
+                return l.getId();
+            }
+        }
+        return fallback;
+    }
+    
+    private void editWish(Wish wish) {
+        WishList current = listCombo.getValue();
+        if (current == null) {
+            return;
+        }
+        long currentId = current.getId();
+        List<String> names = new ArrayList<>();
+        for (WishList l : lists) {
+            names.add(l.getName());
+        }
+        DialogHelper.<EditWishController>show(EDIT_WISH_FXML, window(), c ->
+                c.setData(wish.getName(), names, current.getName(), wish.getFunded(),
+                        (newName, listName) -> {
+                            long targetId = findListId(listName, currentId);
+                            sendWishChange(() -> wishService.updateWish(
+                                    wish.getId(), newName, targetId), c, currentId);
+                        },
+                        () -> sendWishChange(() -> wishService.removeWish(wish.getId()),
+                                c, currentId)));
+    }
+    
+    private interface WishCall {
+        EditWishResponse run() throws Exception;
+    }
+    
+    private void loadLists(long selectId) {
+        Thread thread = new Thread(() -> {
+            try {
+                ListResponse response = listService.getLists();
+                Platform.runLater(() -> {
+                    if (response.isSuccess()) {
+                        showLists(response.getLists(), selectId);
+                    } else {
+                        listTitleLabel.setText(response.getMessage());
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Platform.runLater(() -> listTitleLabel.setText("Could not load your lists."));
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
+    }
+    
+    private void sendWishChange(WishCall call, ListDialog dialog, long listId) {
+        dialog.setBusy(true);
+        Thread thread = new Thread(() -> {
+            try {
+                EditWishResponse response = call.run();
+                Platform.runLater(() -> {
+                    if (response.isSuccess()) {
+                        dialog.close();
+                        loadLists(listId);
+                    } else {
+                        dialog.setBusy(false);
+                        dialog.showError(response.getMessage());
+                    }
+                });
+            } catch (Exception e) {
+                e.printStackTrace();
+                Platform.runLater(() -> {
+                    dialog.setBusy(false);
+                    dialog.showError("Could not reach the server.");
+                });
+            }
+        });
+        thread.setDaemon(true);
+        thread.start();
     }
 }

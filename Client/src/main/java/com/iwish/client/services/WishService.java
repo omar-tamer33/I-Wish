@@ -6,8 +6,10 @@ package com.iwish.client.services;
 
 import com.iwish.client.utils.Session;
 import dto.requests.AddWishRequest;
+import dto.requests.EditWishRequest;
 import dto.requests.GetWishesRequest;
 import dto.response.AddWishResponse;
+import dto.response.EditWishResponse;
 import dto.response.GetWishesResponse;
 import java.io.IOException;
 import network.ServerClient;
@@ -32,5 +34,15 @@ public class WishService {
         GetWishesRequest request = new GetWishesRequest(
                 Session.getCurrentUserId(), listId);
         return (GetWishesResponse) ServerClient.send(request);
+    }
+    public EditWishResponse updateWish(long wishId, String name, long listId)
+            throws IOException, ClassNotFoundException {
+        return (EditWishResponse) ServerClient.send(EditWishRequest.update(
+                Session.getCurrentUserId(), wishId, name, listId));
+    }
+    public EditWishResponse removeWish(long wishId)
+            throws IOException, ClassNotFoundException {
+        return (EditWishResponse) ServerClient.send(EditWishRequest.remove(
+                Session.getCurrentUserId(), wishId));
     }
 }

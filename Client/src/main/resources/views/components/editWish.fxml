@@ -23,13 +23,14 @@
                   <Label styleClass="subtitle" text="Rename or move this wish to another list" wrapText="true" />
                </children>
             </VBox>
-            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" text="✕" />
+            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleClose" styleClass="icon-button" text="✕" />
          </children>
       </HBox>
       <VBox style="-fx-spacing: 6;">
          <children>
             <Label styleClass="field-label" text="Wish name" />
             <TextField fx:id="nameField" promptText="Wish name" />
+            <Label fx:id="errorLabel" styleClass="error-text" wrapText="true" />
          </children>
       </VBox>
       <VBox style="-fx-spacing: 6;">
@@ -42,13 +43,13 @@
          <children>
             <Label fx:id="contributionsLabel" styleClass="muted-text" text="Contributions" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="removeButton" mnemonicParsing="false" styleClass="danger-button" text="Remove wish" />
+            <Button fx:id="removeButton" mnemonicParsing="false" onAction="#handleRemove" styleClass="danger-button" text="Remove wish" />
          </children>
       </HBox>
       <HBox alignment="CENTER_RIGHT" style="-fx-spacing: 8;">
          <children>
-            <Button fx:id="cancelButton" mnemonicParsing="false" styleClass="secondary-button" text="Cancel" />
-            <Button fx:id="saveButton" mnemonicParsing="false" styleClass="primary-button" text="Save wish" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleClose" styleClass="secondary-button" text="Cancel" />
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave" styleClass="primary-button" text="Save wish" />
          </children>
       </HBox>
    </children>

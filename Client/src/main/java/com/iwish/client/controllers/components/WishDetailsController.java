@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.iwish.client.controllers.components;
 
 import com.iwish.client.utils.Money;
@@ -16,7 +12,7 @@ import javafx.scene.shape.Rectangle;
 import models.Wish;
 
 /**
- *
+ * Pop-up "Wish detail". Only shows data.
  * @author Hany
  */
 public class WishDetailsController {
@@ -42,8 +38,9 @@ public class WishDetailsController {
     private Button editButton;
     @FXML
     private Button backButton;
+
     private Runnable onEdit;
-    
+
     @FXML
     private void initialize() {
         // rounded corners for the picture
@@ -64,17 +61,15 @@ public class WishDetailsController {
         Double target = wish.getTargetPrice();
         double funded = wish.getFunded();
         priceLabel.setText(Money.format(target, wish.getCurrency()));
-        fundedLabel.setText(Money.format(funded, wish.getCurrency()) + " funded");
+        fundedLabel.setText(Money.format(funded, wish.getCurrency()));
 
         double fraction = 0;
         if (target != null && target > 0) {
             fraction = Math.min(funded / target, 1.0);
             double remaining = Math.max(target - funded, 0);
-            remainingLabel.setText(remaining == 0
-                    ? "Fully funded"
-                    : Money.format(remaining, wish.getCurrency()) + " to go");
+            remainingLabel.setText(Money.format(remaining, wish.getCurrency()));
         } else {
-            remainingLabel.setText("No target price");
+            remainingLabel.setText("-");
         }
         progressBar.setProgress(fraction);
 

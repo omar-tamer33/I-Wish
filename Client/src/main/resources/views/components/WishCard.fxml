@@ -29,9 +29,9 @@
                   <Region HBox.hgrow="ALWAYS" />
                   <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" style="-fx-background-color: white; -fx-background-radius: 50%; -fx-min-width: 28; -fx-min-height: 28; -fx-padding: 0;">
                      <graphic>
-                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true" styleClass="icon-button">
+                        <ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../icons/Icon_pen.png" />
+                              <Image url="@../../icons/Icon_pen.png" />
                            </image>
                         </ImageView>
                      </graphic>
@@ -57,7 +57,7 @@
          <graphic>
             <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../icons/icon_arrow_up_right.png" />
+                  <Image url="@../../icons/icon_arrow_up_right.png" />
                </image>
             </ImageView>
          </graphic>

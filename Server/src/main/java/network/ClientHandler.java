@@ -6,23 +6,21 @@ import dto.requests.CancelFriendRequestRequest;
 import dto.requests.CatalogRequest;
 import dto.requests.ContributionRequest;
 import dto.requests.DeclineFriendRequestRequest;
+import dto.requests.EditWishRequest;
+import dto.requests.GetChatHistoryRequest;
 import dto.requests.GetWishesRequest;
 import dto.requests.ListRequest;
 import dto.requests.LoginRequest;
 import dto.requests.NotificationRequest;
-import dto.requests.ContributionRequest;
-import dto.requests.GetChatHistoryRequest;
-import dto.requests.RemoveFriendRequest;
-import dto.requests.SendChatMessageRequest;
-import dto.requests.UpdateProfileRequest;
-import dto.requests.VideoRequest;
 import dto.requests.ProfileRequest;
 import dto.requests.RegisterRequest;
 import dto.requests.RemoveFriendRequest;
+import dto.requests.SendChatMessageRequest;
 import dto.requests.SendFriendRequestRequest;
 import dto.requests.UpdateProfileRequest;
 import dto.requests.VideoRequest;
 import dto.response.AddWishResponse;
+import dto.response.EditWishResponse;
 import dto.response.GetWishesResponse;
 import dto.response.ListResponse;
 import dto.response.LoginResponse;
@@ -31,11 +29,8 @@ import handlers.ProfileHandler;
 import handlers.UpdateProfileHandler;
 import handlers.authentication.LoginHandler;
 import handlers.authentication.RegisterHandler;
-import handlers.ProfileHandler;
-import handlers.chat.ChatHandler;
-import handlers.friends.FriendHandler;
-import handlers.notifications.NotificationHandler;
 import handlers.catalog.CatalogHandler;
+import handlers.chat.ChatHandler;
 import handlers.contributions.ContributionHandler;
 import handlers.contributions.VideoHandler;
 import handlers.friends.FriendHandler;
@@ -150,14 +145,16 @@ public class ClientHandler {
 
                         response = VideoHandler.handle(videoRequest);
 
-                    } else if (request instanceof SendChatMessageRequest sendChatMessageRequest){
-                        
+                    } else if (request instanceof SendChatMessageRequest sendChatMessageRequest) {
+
                         chatHandler.handleSendMessage(userId(), sendChatMessageRequest, out);
                         continue;
+
                     } else if (request instanceof GetChatHistoryRequest historyRequest) {
-                        
+
                         chatHandler.handleGetChatHistory(userId(), historyRequest, out);
                         continue;
+
                     } else if (request instanceof CatalogRequest catalogRequest) {
 
                         response = catalogHandler.handle(catalogRequest);
@@ -178,6 +175,15 @@ public class ClientHandler {
                         } catch (Exception e) {
                             e.printStackTrace();
                             response = GetWishesResponse.error("Server error. Please try again.");
+                        }
+
+                    } else if (request instanceof EditWishRequest editWishRequest) {
+
+                        try {
+                            response = wishHandler.handle(editWishRequest);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            response = EditWishResponse.error("Server error. Please try again.");
                         }
 
                     } else if (request instanceof ListRequest listRequest) {
@@ -211,6 +217,7 @@ public class ClientHandler {
                         continue;
 
                     } else if (request instanceof RemoveFriendRequest removeFriendRequest) {
+
                         friendHandler.handleRemoveFriend(userId(), removeFriendRequest, out);
                         continue;
 
