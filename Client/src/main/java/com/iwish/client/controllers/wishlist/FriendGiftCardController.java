@@ -1,5 +1,12 @@
 package com.iwish.client.controllers.wishlist;
 
+import com.iwish.client.controllers.chat.ChatController;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
@@ -39,6 +46,28 @@ public class FriendGiftCardController implements Initializable {
   public void initialize(URL url, ResourceBundle rb) {
     selectLabel.setOnMouseClicked(e -> setSelected(!selected));
     contributeButton.setOnAction(e -> onContribute.accept(wishId));
+    secretChatButton.setOnAction(e -> openSecretChat());
+  }
+
+  /** Opens the Messages screen in its own window, on this gift's secret chat. */
+  private void openSecretChat() {
+    try {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/chat/Chat.fxml"));
+      Parent root = loader.load();
+      ChatController chat = loader.getController();
+      chat.showSecretChatFor(wishId);
+      Scene scene = new Scene(root, 900, 600);
+      scene.getStylesheets().addAll(secretChatButton.getScene().getStylesheets());
+      scene.getStylesheets().addAll(secretChatButton.getScene().getRoot().getStylesheets());
+      Stage stage = new Stage();
+      stage.initOwner(secretChatButton.getScene().getWindow());
+      stage.setTitle("Secret chat");
+      stage.setScene(scene);
+      stage.setOnHidden(e -> scene.setRoot(new Pane())); // stops the message refresh
+      stage.show();
+    } catch (IOException ex) {
+      ex.printStackTrace();
+    }
   }
 
   public void setData(Wish wish) {

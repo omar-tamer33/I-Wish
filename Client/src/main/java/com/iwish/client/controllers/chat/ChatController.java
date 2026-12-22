@@ -86,6 +86,7 @@ public class ChatController implements Initializable {
     private List<ConversationDTO> secretChats = new ArrayList<>();
     private Long secretGiftId; // not null while a secret chat is open
     private int shownSecretMessages = -1;
+    private Long requestedGiftId; // gift whose secret chat should open once the list arrives
     
     public void setFriend(FriendDTO friend) {
         this.friend = friend;
@@ -318,6 +319,7 @@ public class ChatController implements Initializable {
        runSecret(secretChatService::getConversations, response -> {
            secretChats = response.getConversations();
            showSecretChats();
+           openRequestedSecretChat();
        });
        Timeline refresh = new Timeline(new KeyFrame(Duration.seconds(3), e -> loadSecretMessages()));
        refresh.setCycleCount(Timeline.INDEFINITE);
@@ -326,6 +328,25 @@ public class ChatController implements Initializable {
            if (newScene == null) refresh.stop();
        });
        sendButton.setOnAction(event -> sendMessage());
+    }
+
+    /** Call right after loading the screen. */
+    public void showSecretChatFor(long giftId) {
+        requestedGiftId = giftId;
+    }
+
+    private void openRequestedSecretChat() {
+        if (requestedGiftId == null) return;
+        for (ConversationDTO chat : secretChats) {
+            if (requestedGiftId.equals(chat.getGiftId())) {
+                openSecretChat(chat);
+                return;
+            }
+        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText(null);
+        alert.setContentText("Contribute to this gift first to join its secret chat.");
+        alert.show();
     }
 
     private void showSecretChats() {
