@@ -83,21 +83,53 @@ return friends;
         throw new IllegalArgumentException("Invalid user IDs");
     }
 
-    String sql =
+    String updateNotifications =
+            "UPDATE NOTIFICATIONS SET FRIEND_REQUEST_ID = NULL " +
+            "WHERE FRIEND_REQUEST_ID IN (" +
+            "SELECT ID FROM FRIEND_REQUESTS " +
+            "WHERE STATUS = 'accepted' " +
+            "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
+            "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?)))";
+
+    String deleteFriendship =
             "DELETE FROM FRIEND_REQUESTS " +
             "WHERE STATUS = 'accepted' " +
             "AND ((REQUESTER_ID = ? AND RECEIVER_ID = ?) " +
             "OR (REQUESTER_ID = ? AND RECEIVER_ID = ?))";
 
-    try (Connection con = DatabaseConnection.getConnection();
-         PreparedStatement ps = con.prepareStatement(sql)) {
+    try (Connection con = DatabaseConnection.getConnection()) {
 
-        ps.setInt(1, userId);
-        ps.setInt(2, friendId);
-        ps.setInt(3, friendId);
-        ps.setInt(4, userId);
+        con.setAutoCommit(false);
 
-        return ps.executeUpdate() > 0;
+        try {
+            // Preserve notifications but remove their FK reference.
+            try (PreparedStatement ps = con.prepareStatement(updateNotifications)) {
+                ps.setInt(1, userId);
+                ps.setInt(2, friendId);
+                ps.setInt(3, friendId);
+                ps.setInt(4, userId);
+                ps.executeUpdate();
+            }
+
+            // Delete the friendship.
+            int deleted;
+
+            try (PreparedStatement ps = con.prepareStatement(deleteFriendship)) {
+                ps.setInt(1, userId);
+                ps.setInt(2, friendId);
+                ps.setInt(3, friendId);
+                ps.setInt(4, userId);
+
+                deleted = ps.executeUpdate();
+            }
+
+            con.commit();
+            return deleted > 0;
+
+        } catch (SQLException e) {
+            con.rollback();
+            throw e;
+        }
     }
 }
     

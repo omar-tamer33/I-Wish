@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.paint.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
@@ -22,7 +29,7 @@
          <children>
             <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../css/winter.jpg" />
+                  <Image url="@../../images/i-wish-logo.png" />
                </image>
             </ImageView>
             <Label styleClass="brand-name" text="i-Wish" />
@@ -69,36 +76,24 @@
 
       <!-- ===== Profile menu ===== -->
     
-<MenuButton fx:id="profileMenuButton"
-            graphicTextGap="10.0"
-            minWidth="-Infinity"
-            mnemonicParsing="false"
-            prefHeight="48.0"
-            styleClass="profile-menu"
-            text="My Profile"
-            HBox.hgrow="NEVER">
+<MenuButton fx:id="profileMenuButton" graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="profile-menu" text="My Profile" HBox.hgrow="NEVER">
 
     <items>
-        <MenuItem mnemonicParsing="false"
-                  text="Profile"
-                  onAction="#handleProfile"/>
+        <MenuItem mnemonicParsing="false" onAction="#handleProfile" text="Profile" />
 
-        <MenuItem mnemonicParsing="false" text="Wallet"/>
+        <MenuItem mnemonicParsing="false" text="Wallet" />
 
-        <SeparatorMenuItem mnemonicParsing="false"/>
+        <SeparatorMenuItem mnemonicParsing="false" />
 
-        <MenuItem mnemonicParsing="false" text="Sign out" onAction="#handleSignOut" />
+        <MenuItem mnemonicParsing="false" onAction="#handleSignOut" text="Sign out" />
     </items>
 
     <graphic>
-        <Circle fx:id="profileAvatarCircle"
-        radius="20"
-        stroke="#D4AF37"
-        strokeWidth="1.5">
+        <Circle fx:id="profileAvatarCircle" radius="20" stroke="#D4AF37" strokeWidth="1.5">
             <fill>
                 <ImagePattern>
                     <image>
-                        <Image url="@../../css/winter.jpg"/>
+                        <Image url="@../../css/winter.jpg" />
                     </image>
                 </ImagePattern>
             </fill>

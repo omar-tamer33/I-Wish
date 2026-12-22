@@ -6,9 +6,11 @@ package com.iwish.client.controllers.friends;
 
 import com.iwish.client.MainLayoutController;
 import com.iwish.client.services.FriendService;
+import com.iwish.client.utils.Session;
 import com.iwish.shared.dto.FriendDTO;
 import com.iwish.shared.dto.IncomingFriendRequestDTO;
 import com.iwish.shared.dto.OutgoingFriendRequestDTO;
+import dto.response.ProfileResponse;
 import dto.response.SendFriendRequestResponse;
 import java.io.IOException;
 import java.net.URL;
@@ -33,6 +35,8 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
+import models.User;
+import network.ClientNetwork;
 
 /**
  * FXML Controller class
@@ -168,6 +172,7 @@ public class FriendsController implements Initializable {
 
     controller.setData(friend);
     controller.setOnViewWishlist(this::openWishlist);
+    controller.setMainLayoutController(mainLayoutController);
 
     friendsContainer.getChildren().add(card);
 }
@@ -447,6 +452,63 @@ private void filterFriends(String searchText) {
     }
 }
     
+    private void loadMyBirthday() {
+
+    int userId = Session.getCurrentUserId();
+
+    if (userId <= 0) {
+        myBirthdayLabel.setText("Not set");
+        return;
+    }
+
+    Task<ProfileResponse> task = new Task<>() {
+
+        @Override
+        protected ProfileResponse call() throws Exception {
+            return new ClientNetwork().getProfile(userId);
+        }
+    };
+
+    task.setOnSucceeded(event -> {
+
+        ProfileResponse response = task.getValue();
+
+        if (response == null ||
+                !response.isSuccess() ||
+                response.getUser() == null) {
+
+            myBirthdayLabel.setText("Not set");
+            return;
+        }
+
+        User user = response.getUser();
+        LocalDate birthDate = user.getBirthDate();
+
+        if (birthDate == null) {
+            myBirthdayLabel.setText("Not set");
+        } else {
+            myBirthdayLabel.setText(
+                    birthDate.format(
+                            DateTimeFormatter.ofPattern(
+                                    "MMMM d",
+                                    Locale.ENGLISH
+                            )
+                    )
+            );
+        }
+    });
+
+    task.setOnFailed(event -> {
+        myBirthdayLabel.setText("Not set");
+        task.getException().printStackTrace();
+    });
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.setName("My-Birthday-Loading-Thread");
+    thread.start();
+}
+    
     public void setMainLayoutController(
         MainLayoutController mainLayoutController) {
 
@@ -456,6 +518,7 @@ private void filterFriends(String searchText) {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         friendService = new FriendService();
+        loadMyBirthday();
         
         searchField.textProperty().addListener(
                 (observable, oldValue, newValue) -> {
