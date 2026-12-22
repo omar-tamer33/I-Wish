@@ -84,8 +84,8 @@ public class UserDAO {
         String query =
                 "INSERT INTO USERS "
                 + "(FULL_NAME, EMAIL, PASSWORD_HASH, "
-                + "BIRTH_DATE, AVATAR_ID) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "BIRTH_DATE, AVATAR_ID, AVATAR_URL) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement =
@@ -96,6 +96,7 @@ public class UserDAO {
             statement.setString(3, passwordHash);
             statement.setDate(4, Date.valueOf(birthDate));
             statement.setString(5, avatarId);
+            statement.setString(6, avatarUrl(avatarId));
 
             return statement.executeUpdate() == 1;
         }
@@ -151,7 +152,8 @@ public class UserDAO {
                 "UPDATE USERS SET "
                 + "FULL_NAME = ?, "
                 + "BIRTH_DATE = ?, "
-                + "AVATAR_ID = ? "
+                + "AVATAR_ID = ?, "
+                + "AVATAR_URL = ? "
                 + "WHERE ID = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
@@ -161,10 +163,24 @@ public class UserDAO {
             statement.setString(1, fullName);
             statement.setDate(2, Date.valueOf(birthDate));
             statement.setString(3, avatarId);
-            statement.setInt(4, userId);
+            statement.setString(4, avatarUrl(avatarId));
+            statement.setInt(5, userId);
 
             return statement.executeUpdate() == 1;
         }
     }
 
+    /** Friends, chat and notification screens read AVATAR_URL, not AVATAR_ID. */
+    private static String avatarUrl(String avatarId) {
+        String file = switch (avatarId == null ? "" : avatarId) {
+            case "avatar1" -> "peeps-avatar-alpha (4).png";
+            case "avatar2" -> "Gemini_Generated_Image_vyar1qvyar1qvyar (3).png";
+            case "avatar3" -> "Gemini_Generated_Image_vyar1qvyar1qvyar (1).png";
+            case "avatar4" -> "Gemini_Generated_Image_vyar1qvyar1qvyar (2).png";
+            case "avatar5" -> "Gemini_Generated_Image_vyar1qvyar1qvyar.png";
+            case "avatar6" -> "jonna-1796810988624.png";
+            default -> null;
+        };
+        return file == null ? null : "/images/Avatars/" + file;
+    }
 }

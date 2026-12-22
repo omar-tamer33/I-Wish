@@ -26,9 +26,9 @@ public class NotifUserDAO {
     public NotifBirthdayDTO nearestBirthday(int userId) throws SQLException {
         String sql = "SELECT u.id, u.full_name, u.avatar_url, u.birth_date FROM users u "
                 + "WHERE u.id IN ("
-                + "SELECT receiver_id FROM friend_requests WHERE requester_id = ? AND status = 'ACCEPTED' "
+                + "SELECT receiver_id FROM friend_requests WHERE requester_id = ? AND status = 'accepted' "
                 + "UNION "
-                + "SELECT requester_id FROM friend_requests WHERE receiver_id = ? AND status = 'ACCEPTED')";
+                + "SELECT requester_id FROM friend_requests WHERE receiver_id = ? AND status = 'accepted')";
         LocalDate today = LocalDate.now();
         NotifBirthdayDTO nearest = null;
         try (PreparedStatement ps = connection.prepareStatement(sql)) {

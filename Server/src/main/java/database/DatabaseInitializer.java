@@ -16,6 +16,7 @@ public class DatabaseInitializer {
             + "PASSWORD_HASH VARCHAR(255) NOT NULL, "
             + "BIRTH_DATE DATE NOT NULL, "
             + "AVATAR_ID VARCHAR(100), "
+            + "AVATAR_URL VARCHAR(500), "
             + "IS_ACTIVE BOOLEAN NOT NULL DEFAULT TRUE"
             + ")";
 
@@ -32,6 +33,7 @@ public class DatabaseInitializer {
 
             addColumnIfMissing(connection, "FULL_NAME", "VARCHAR(100)");
             addColumnIfMissing(connection, "AVATAR_ID", "VARCHAR(100)");
+            addColumnIfMissing(connection, "AVATAR_URL", "VARCHAR(500)");
 
             requireColumn(connection, "ID");
             requireColumn(connection, "EMAIL");

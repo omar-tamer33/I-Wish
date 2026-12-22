@@ -33,12 +33,14 @@ public class FriendGiftCardController implements Initializable {
   private boolean selected;
   private long wishId;
   private Consumer<Long> onContribute = id -> {};
+  private Consumer<Long> onSecretChat = id -> {};
   private Runnable onSelectionChanged = () -> {};
 
   @Override
   public void initialize(URL url, ResourceBundle rb) {
     selectLabel.setOnMouseClicked(e -> setSelected(!selected));
     contributeButton.setOnAction(e -> onContribute.accept(wishId));
+    secretChatButton.setOnAction(e -> onSecretChat.accept(wishId));
   }
 
   public void setData(Wish wish) {
@@ -73,6 +75,10 @@ public class FriendGiftCardController implements Initializable {
 
   public long getWishId() {
     return wishId;
+  }
+
+  public void setOnSecretChat(Consumer<Long> action) {
+    onSecretChat = action;
   }
 
   public void setOnContribute(Consumer<Long> action) {

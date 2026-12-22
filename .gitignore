@@ -12,3 +12,4 @@ nb-configuration.xml
 *.log
 Thumbs.dbtarget/ 
 **/target/
+secret-chat-data/

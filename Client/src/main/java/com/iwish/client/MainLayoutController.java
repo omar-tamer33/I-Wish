@@ -111,6 +111,21 @@ public class MainLayoutController implements Initializable {
     }
 }
 
+    /** Opens the Messages screen on this gift's secret chat. */
+    public void openSecretChat(long giftId) {
+        headerController.selectMessages();
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/views/chat/Chat.fxml"));
+            Parent screen = loader.load();
+            ChatController controller = loader.getController();
+            controller.showSecretChatFor(giftId);
+            mainLayout.setCenter(screen);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        }
+    }
+
     public void showFriendWishes(FriendDTO friend) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -118,6 +133,7 @@ public class MainLayoutController implements Initializable {
             Parent screen = loader.load();
             FriendWishesController controller = loader.getController();
             controller.setFriend(friend);
+            controller.setOnSecretChat(this::openSecretChat);
             mainLayout.setCenter(screen);
         } catch (IOException ex) {
             ex.printStackTrace();

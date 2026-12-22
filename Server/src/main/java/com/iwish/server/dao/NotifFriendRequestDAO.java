@@ -21,12 +21,12 @@ public class NotifFriendRequestDAO {
         this.connection = connection;
     }
 
-    /** Only the receiver can answer, and only while the request is still PENDING. */
+    /** Only the receiver can answer, and only while the request is still pending. */
     public boolean respond(long requestId, int userId, boolean accept) throws SQLException {
         String sql = "UPDATE friend_requests SET status = ?, responded_at = CURRENT_TIMESTAMP "
-                + "WHERE id = ? AND receiver_id = ? AND status = 'PENDING'";
+                + "WHERE id = ? AND receiver_id = ? AND status = 'pending'";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, accept ? "ACCEPTED" : "DECLINED");
+            ps.setString(1, accept ? "accepted" : "declined");
             ps.setLong(2, requestId);
             ps.setInt(3, userId);
             return ps.executeUpdate() == 1;
