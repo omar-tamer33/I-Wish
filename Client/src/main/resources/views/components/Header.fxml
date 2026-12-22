@@ -57,6 +57,7 @@
                   <ImageView fx:id="profileImage" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" smooth="true" styleClass="message-icon" />
                </graphic>
             </ToggleButton>
+            <ToggleButton fx:id="secretChatBtn" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Secret Chat" toggleGroup="$navigationGroup" />
             <ToggleButton fx:id="notificationsBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Notifications" toggleGroup="$navigationGroup">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="notification-icon" />

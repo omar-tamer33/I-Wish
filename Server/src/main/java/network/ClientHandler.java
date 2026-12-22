@@ -1,5 +1,7 @@
 package network;
 
+import dto.requests.SecretChatRequest;
+import handlers.chat.SecretChatRequestHandler;
 import dto.requests.AcceptFriendRequestRequest;
 import dto.requests.AddWishRequest;
 import dto.requests.CancelFriendRequestRequest;
@@ -145,6 +147,10 @@ public class ClientHandler {
                     } else if (request instanceof ContributionRequest contributionRequest) {
 
                         response = ContributionHandler.handle(contributionRequest);
+
+                    } else if (request instanceof SecretChatRequest secretChatRequest) {
+
+                        response = SecretChatRequestHandler.handle(userId(), secretChatRequest);
 
                     } else if (request instanceof VideoRequest videoRequest) {
 

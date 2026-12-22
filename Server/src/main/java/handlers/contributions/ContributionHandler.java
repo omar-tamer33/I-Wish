@@ -16,6 +16,7 @@ import database.DatabaseConnection;
 import dto.requests.ContributionRequest;
 import com.iwish.shared.dto.ContributionItemDTO;
 import dto.response.ContributionResponse;
+import handlers.chat.SecretChatHandler;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -92,6 +93,14 @@ public class ContributionHandler {
                 con.rollback();
                 deleteQuietly(videoPath);   
                 throw e;
+            }
+        }
+        // every contributor joins the gift's secret chat
+        for (long giftId : request.getAmounts().keySet()) {
+            try {
+                SecretChatHandler.addMember(giftId, request.getUserId());
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
         return reply(true, "Contribution saved.", null);
