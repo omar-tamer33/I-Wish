@@ -80,9 +80,6 @@ public class HeaderController implements Initializable {
                                     "/views/friends/Friends.fxml");
                             break;
 
-                        case "secretChatBtn":
-                            mainLayout.changeScreen("/views/chat/SecretChat.fxml");
-                            break;
                         case "messagesBtn":
                             mainLayout.changeScreen(
                                     "/views/chat/Chat.fxml");
