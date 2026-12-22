@@ -35,8 +35,28 @@ public class NotifBirthdayController {
         friendBirthday.setText(dto.getDate()
                 .format(DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)).toUpperCase());
         if (dto.getAvatarUrl() != null && !dto.getAvatarUrl().isBlank()) {
-            friendBirthdatAvatar.setImage(new Image(dto.getAvatarUrl(), true));
-        }
+String avatarUrl = dto.getAvatarUrl();
+
+if (avatarUrl != null && !avatarUrl.isBlank()
+        && !avatarUrl.equals("null")) {
+
+    java.net.URL imageResource = getClass().getResource(avatarUrl);
+
+    if (imageResource != null) {
+        friendBirthdatAvatar.setImage(
+                new Image(imageResource.toExternalForm(), true)
+        );
+    } else if (avatarUrl.startsWith("http://")
+            || avatarUrl.startsWith("https://")) {
+        friendBirthdatAvatar.setImage(new Image(avatarUrl, true));
+    } else {
+        System.out.println("Birthday avatar not found: " + avatarUrl);
+        friendBirthdatAvatar.setImage(null);
+    }
+
+} else {
+    friendBirthdatAvatar.setImage(null);
+}        }
     }
 
     @FXML

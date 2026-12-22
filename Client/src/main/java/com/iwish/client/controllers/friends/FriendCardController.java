@@ -78,10 +78,16 @@ public class FriendCardController implements Initializable {
             
             avatarCircle.setFill(Color.web("#D5E8DF"));
         } else {
-            Image image = new Image(avatarUrl);
+    URL imageResource = getClass().getResource(avatarUrl);
 
-            avatarCircle.setFill(new ImagePattern(image));
-        }
+    if (imageResource != null) {
+        Image image = new Image(imageResource.toExternalForm());
+        avatarCircle.setFill(new ImagePattern(image));
+    } else {
+        System.out.println("Avatar not found: " + avatarUrl);
+        avatarCircle.setFill(Color.web("#D5E8DF"));
+    }
+}
     }
     
     @Override

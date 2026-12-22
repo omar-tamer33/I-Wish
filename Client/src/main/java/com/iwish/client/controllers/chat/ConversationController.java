@@ -47,13 +47,25 @@ public class ConversationController implements Initializable {
 
     friendNameLabel.setText(friend.getFullName());
 
-    String avatarUrl = friend.getAvatarUrl();
+ String avatarUrl = friend.getAvatarUrl();
 
-    if (avatarUrl != null && !avatarUrl.isBlank()) {
+if (avatarUrl != null && !avatarUrl.isBlank()
+        && !avatarUrl.equals("null")) {
+
+    URL imageResource = getClass().getResource(avatarUrl);
+
+    if (imageResource != null) {
+        friendImage.setImage(new Image(imageResource.toExternalForm(), true));
+    } else if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) {
         friendImage.setImage(new Image(avatarUrl, true));
     } else {
+        System.out.println("Avatar not found: " + avatarUrl);
         friendImage.setImage(null);
     }
+
+} else {
+    friendImage.setImage(null);
+}
     loadLastMessage();
 }
     
