@@ -16,6 +16,7 @@ module com.iwish.client {
     opens com.iwish.client.controllers.notifications to javafx.fxml;
     opens com.iwish.client.controllers.catalog to javafx.fxml;
     opens com.iwish.client.controllers.chat to javafx.fxml;
+    opens com.iwish.client.controllers.contributions to javafx.fxml;
 
     exports com.iwish.client;
 }

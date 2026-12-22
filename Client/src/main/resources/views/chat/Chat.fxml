@@ -49,7 +49,6 @@
                         <Label styleClass="success-text" />
                      </children>
                   </VBox>
-                  <Button mnemonicParsing="false" prefHeight="40.0" styleClass="secondary-button" text="View wish list" />
                </children>
             </HBox>
          </top>
