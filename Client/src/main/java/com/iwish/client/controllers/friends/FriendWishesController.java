@@ -20,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.shape.Arc;
 import javafx.stage.Window;
+import java.util.function.Consumer;
 import models.Wish;
 import models.WishList;
 
@@ -33,6 +34,11 @@ public class FriendWishesController {
     @FXML private Label percentLabel, groupFundedLabel, groupOfLabel;
     @FXML private Arc progressArc;
     @FXML private Button contributeSelectedButton;
+    private Consumer<Long> onSecretChat = id -> {};
+
+    public void setOnSecretChat(Consumer<Long> action) {
+        onSecretChat = action;
+    }
 
     private final List<FriendGiftCardController> cards = new ArrayList<>();
     private final ListService listService = new ListService();
@@ -117,6 +123,7 @@ public class FriendWishesController {
                 card.setData(wish);
                 card.setOnSelectionChanged(this::updateSelection);
                 card.setOnContribute(id -> openContribution(id));
+                card.setOnSecretChat(onSecretChat);
                 cards.add(card);
             } catch (IOException ex) {
                 ex.printStackTrace();

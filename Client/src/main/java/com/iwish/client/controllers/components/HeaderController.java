@@ -43,10 +43,18 @@ public class HeaderController implements Initializable {
     private Circle profileAvatarCircle;
 
     private MainLayoutController mainLayout;
+    private boolean selectingOnly;
 
     public void setMainLayoutController(
             MainLayoutController mainLayout) {
         this.mainLayout = mainLayout;
+    }
+
+    /** Highlights Messages without loading its screen again. */
+    public void selectMessages() {
+        selectingOnly = true;
+        navigationGroup.selectToggle(messagesBtn);
+        selectingOnly = false;
     }
 
     @Override
@@ -57,6 +65,10 @@ public class HeaderController implements Initializable {
 
                     if (newValue == null) {
                         navigationGroup.selectToggle(oldValue);
+                        return;
+                    }
+
+                    if (selectingOnly) {
                         return;
                     }
 
