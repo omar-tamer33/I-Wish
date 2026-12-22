@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
+<?import java.net.URL?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressBar?>
@@ -10,46 +10,42 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxWidth="420.0" minWidth="420.0" prefWidth="420.0" style="-fx-spacing: 16; -fx-padding: 24;" stylesheets="@../../css/winter.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.WishDetailsController">
-   <styleClass>
-      <String fx:value="glass-card" />
-      <String fx:value="root" />
-   </styleClass>
+<VBox maxWidth="420.0" minWidth="420.0" prefWidth="420.0" style="-fx-spacing: 16; -fx-padding: 24;" styleClass="glass-card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.WishDetailsController">
    <children>
       <HBox>
          <children>
             <VBox style="-fx-spacing: 2;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label fx:id="eyebrowLabel" styleClass="caption" stylesheets="@../../css/iwish.css" text="CHRISTMAS WISHES" />
-                  <Label fx:id="titleLabel" styleClass="page-title" stylesheets="@../../css/iwish.css" text="Wireless headphones" />
+                  <Label fx:id="eyebrowLabel" styleClass="caption" text="CHRISTMAS WISHES" />
+                  <Label fx:id="titleLabel" styleClass="page-title" text="Wireless headphones" wrapText="true" />
                </children>
             </VBox>
-            <Button fx:id="closeButton" mnemonicParsing="false" styleClass="icon-button" stylesheets="@../../css/iwish.css" text="X" />
+            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleClose" styleClass="icon-button" stylesheets="@../../css/iwish.css" text="×" />
          </children>
       </HBox>
-      <StackPane fx:id="imageBox" minHeight="200.0" prefHeight="200.0" prefWidth="200.0">
+      <StackPane fx:id="imageBox">
          <children>
-            <ImageView fx:id="itemImage" fitHeight="200.0" fitWidth="371.0" pickOnBounds="true" />
+            <ImageView fx:id="itemImage" fitHeight="200.0" fitWidth="372.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </StackPane>
       <HBox alignment="CENTER" style="-fx-padding: 12;" styleClass="summary-card" stylesheets="@../../css/iwish.css">
          <children>
-            <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefWidth="0.0" style="-fx-spacing: 4;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label styleClass="caption" stylesheets="@../../css/iwish.css" text="Price" />
-                  <Label fx:id="priceLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="199$" />
+                  <Label styleClass="caption" text="Price" />
+                  <Label fx:id="priceLabel" styleClass="section-title" text="199$" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefWidth="0.0" style="-fx-spacing: 4;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label styleClass="caption" stylesheets="@../../css/iwish.css" text="Funded" />
-                  <Label fx:id="fundedLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="10$" />
+                  <Label styleClass="caption" text="Funded" />
+                  <Label fx:id="fundedLabel" styleClass="section-title" text="10$" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" prefWidth="0.0" style="-fx-spacing: 4;" HBox.hgrow="ALWAYS">
                <children>
-                  <Label styleClass="caption" stylesheets="@../../css/iwish.css" text="Remaining" />
-                  <Label fx:id="remainingLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="10$" />
+                  <Label styleClass="caption" text="Remaining" />
+                  <Label fx:id="remainingLabel" styleClass="section-title" text="10$" />
                </children>
             </VBox>
          </children>
@@ -57,10 +53,14 @@
       <ProgressBar fx:id="progressBar" maxWidth="1.7976931348623157E308" prefWidth="200.0" progress="0.4" />
       <HBox alignment="CENTER_LEFT">
          <children>
-            <Button fx:id="editButton" mnemonicParsing="false" styleClass="secondary-button" stylesheets="@../../css/iwish.css" text="Edit wish" />
+            <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" styleClass="secondary-button" stylesheets="@../../css/iwish.css" text="Edit wish" />
             <Region prefWidth="0.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="backButton" mnemonicParsing="false" prefWidth="108.0" styleClass="primary-button" text="Back to list" />
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleClose" styleClass="primary-button" text="Back to list" wrapText="true" />
          </children>
       </HBox>
    </children>
+   <stylesheets>
+      <URL value="@../../css/iwish.css" />
+      <URL value="@../../css/winter.css" />
+   </stylesheets>
 </VBox>

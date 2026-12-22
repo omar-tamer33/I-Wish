@@ -1,20 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.paint.*?>
 <?import javafx.scene.shape.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.image.*?>
-<?import java.lang.*?>
-<?import java.net.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.Circle?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.paint.ImagePattern?>
+<?import javafx.scene.shape.Circle?>
 
-<HBox fx:controller="com.iwish.client.controllers.components.HeaderController" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="74.0" minWidth="-Infinity" prefHeight="74.0" prefWidth="1200.0" spacing="16.0" styleClass="nav-bar" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="74.0" minWidth="-Infinity" prefHeight="74.0" prefWidth="1200.0" spacing="16.0" styleClass="nav-bar" stylesheets="@../../css/iwish.css" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.components.HeaderController">
    <children>
+
+      <!-- ===== Brand ===== -->
       <HBox alignment="CENTER_LEFT" minWidth="-Infinity" prefHeight="100.0" prefWidth="200.0" spacing="10.0" HBox.hgrow="NEVER">
          <children>
             <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
@@ -25,7 +35,10 @@
             <Label styleClass="brand-name" text="i-Wish" />
          </children>
       </HBox>
+
       <Region maxWidth="1.7976931348623157E308" minWidth="0.0" mouseTransparent="true" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
+
+      <!-- ===== Navigation ===== -->
       <HBox alignment="CENTER" minWidth="-Infinity" prefHeight="100.0" prefWidth="200.0" spacing="6.0" HBox.hgrow="NEVER">
          <children>
             <ToggleButton fx:id="myWishesBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" selected="true" styleClass="nav-button" text="My wishes">
@@ -47,9 +60,10 @@
                </graphic>
             </ToggleButton>
             <ToggleButton fx:id="messagesBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Messages" toggleGroup="$navigationGroup">
-              <graphic>
-    <ImageView fx:id="profileImage" fitHeight="20.0" fitWidth="20.0" preserveRatio="true" smooth="true" styleClass="message-icon" />
-</graphic>            </ToggleButton>
+               <graphic>
+                  <ImageView fx:id="profileImage" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" smooth="true" styleClass="message-icon" />
+               </graphic>
+            </ToggleButton>
             <ToggleButton fx:id="notificationsBtn" graphicTextGap="8.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" styleClass="nav-button" text="Notifications" toggleGroup="$navigationGroup">
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" styleClass="notification-icon" />
@@ -57,26 +71,35 @@
             </ToggleButton>
          </children>
       </HBox>
+
       <Region maxWidth="1.7976931348623157E308" minWidth="0.0" mouseTransparent="true" prefHeight="200.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-      <MenuButton graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="profile-menu" text="Omar Tamer" HBox.hgrow="NEVER">
-        <items>
-          <MenuItem mnemonicParsing="false" text="Profile" />
-          <MenuItem mnemonicParsing="false" text="Wallet" />
-            <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem mnemonicParsing="false" text="Sign out" />
-        </items>
-       <graphic>
-    <Circle radius="20" stroke="#D4AF37" strokeWidth="1.5">
-        <fill>
-            <ImagePattern>
-                <image>
-                    <Image url="@../../css/winter.jpg" />
-                </image>
-            </ImagePattern>
-        </fill>
-    </Circle>
-</graphic>
-      </MenuButton>
+
+      <!-- ===== Profile menu ===== -->
+    
+<MenuButton fx:id="profileMenuButton" graphicTextGap="10.0" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" styleClass="profile-menu" text="My Profile" HBox.hgrow="NEVER">
+
+    <items>
+        <MenuItem mnemonicParsing="false" onAction="#handleProfile" text="Profile" />
+
+        <MenuItem mnemonicParsing="false" text="Wallet" />
+
+        <SeparatorMenuItem mnemonicParsing="false" />
+
+        <MenuItem mnemonicParsing="false" onAction="#handleSignOut" text="Sign out" />
+    </items>
+
+    <graphic>
+        <Circle fx:id="profileAvatarCircle" radius="20" stroke="#D4AF37" strokeWidth="1.5">
+            <fill>
+                <ImagePattern>
+                    <image>
+                        <Image url="@../../css/winter.jpg" />
+                    </image>
+                </ImagePattern>
+            </fill>
+        </Circle>
+    </graphic>
+</MenuButton>
    </children>
    <padding>
       <Insets bottom="14.0" left="22.0" right="22.0" top="14.0" />

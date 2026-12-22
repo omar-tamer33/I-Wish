@@ -11,3 +11,10 @@
 .page-scroll .scroll-bar .thumb { -fx-background-color: rgba(6,60,38,0.28); -fx-background-radius: 8; }
 .page-scroll .scroll-bar .increment-button,
 .page-scroll .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; }
+
+
+
+.icon-circle { -fx-fill: #D5E8DF; }
+.chip { -fx-background-color: #EAF4F4; -fx-background-radius: 999; -fx-padding: 4 10; -fx-font-size: 11px; }
+.ghost-button { -fx-background-color: #EAF4F4; -fx-text-fill: #063C26; -fx-background-radius: 12; -fx-font-weight: bold; }
+.selected-card { -fx-border-color: #087F35; -fx-border-width: 2; -fx-border-radius: 24; }

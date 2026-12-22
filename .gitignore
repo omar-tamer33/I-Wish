@@ -11,3 +11,5 @@ nb-configuration.xml
 .vscode/
 *.log
 Thumbs.dbtarget/ 
+**/target/
+secret-chat-data/

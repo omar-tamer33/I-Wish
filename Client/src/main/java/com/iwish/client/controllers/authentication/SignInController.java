@@ -8,6 +8,11 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import network.ClientNetwork;
+import dto.response.LoginResponse;
+import java.io.IOException;
+import com.iwish.client.App;
+import com.iwish.client.utils.Session;
 
 public class SignInController implements Initializable {
 
@@ -26,21 +31,64 @@ public class SignInController implements Initializable {
     private Image eyeShowImage;
     private Image eyeHideImage;
 
-    @FXML
-    private void handleSignIn() {
-        String email = emailField.getText().trim();
+   @FXML
+private void handleCreateAccount() throws IOException {
+    App.setRoot("/views/authentication/CreateAccount.fxml");
+}
+    
 
-        String password = visiblePasswordField.isVisible()
-                ? visiblePasswordField.getText()
-                : passwordField.getText();
+@FXML
+private void handleSignIn() {
 
-        if (email.isEmpty() || password.isEmpty()) {
-            System.out.println("Email and password are required.");
+    String email = emailField.getText().trim();
+
+    String password = visiblePasswordField.isVisible()
+            ? visiblePasswordField.getText()
+            : passwordField.getText();
+
+    if (email.isEmpty() || password.isEmpty()) {
+        App.showToast("Please enter your email and password.", false);
+        return;
+    }
+
+    if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+        App.showToast("Please enter a valid email address.", false);
+        return;
+    }
+
+    try {
+
+        ClientNetwork clientNetwork = new ClientNetwork();
+
+        LoginResponse response =
+                clientNetwork.login(email, password);
+
+        if (response == null || !response.isSuccess()) {
+
+            App.showToast(
+                    response == null
+                            ? "Login failed. Please try again."
+                            : response.getMessage(),
+                    false
+            );
+
             return;
         }
 
-        System.out.println("The form is filled.");
+        Session.setCurrentUserId(response.getUserId());
+
+        App.setRoot("/fxml/MainLayout.fxml");
+
+        App.showToast("Welcome back!", true);
+
+    } catch (IOException e) {
+
+        App.showToast(
+                "Cannot connect to server. Please check the connection.",
+                false
+        );
     }
+}
 
     @FXML
     private void togglePasswordVisibility() {
@@ -82,3 +130,5 @@ public class SignInController implements Initializable {
         passwordEyeIcon.setImage(eyeShowImage);
     }
 }
+
+

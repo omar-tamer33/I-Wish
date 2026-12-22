@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.iwish.client.controllers.friends.FriendWishesController">
+   <children>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" layoutX="10.0" layoutY="10.0" styleClass="catalog-scroll" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <content>
+            <VBox spacing="24.0">
+               <padding>
+                  <Insets bottom="32.0" left="32.0" right="32.0" top="24.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" styleClass="summary-card">
+                     <children>
+                        <StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="64.0" prefWidth="64.0">
+                           <HBox.margin>
+                              <Insets right="16.0" />
+                           </HBox.margin>
+                           <children>
+                              <Circle fx:id="avatarCircle" fill="#ffffffb5" radius="30.0" stroke="#d4af37" strokeType="INSIDE" strokeWidth="2.0" />
+                           </children>
+                        </StackPane>
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="eyebrow" text="FRIEND'S WISH LIST · BUYER VIEW" />
+                              <Label fx:id="friendTitleLabel" styleClass="hero-title" text="Maya Chen’s birthday" />
+                              <Label fx:id="privacyNoteLabel" styleClass="caption" text="Maya cannot see contributions or secret planning rooms." />
+                           </children>
+                        </VBox>
+                        <HBox alignment="CENTER" spacing="20.0">
+                           <children>
+                              <StackPane maxHeight="96.0" maxWidth="96.0" minHeight="96.0" minWidth="96.0" prefHeight="96.0" prefWidth="96.0">
+                                 <children>
+                                    <Pane prefHeight="20.0" prefWidth="20.0">
+                                       <children>
+                                          <Circle centerX="48.0" centerY="48.0" fill="#ffffff05" radius="44.0" stroke="#e8c25a" strokeWidth="1.5" />
+                                          <Circle centerX="48.0" centerY="48.0" fill="TRANSPARENT" radius="39.0" stroke="#D5E8DF" strokeWidth="7.0" />
+                                          <Arc fx:id="progressArc" centerX="48.0" centerY="48.0" fill="TRANSPARENT" length="-129.6" radiusX="39.0" radiusY="39.0" startAngle="90.0" stroke="#087F35" strokeWidth="7.0" style="-fx-stroke-line-cap: round;" type="OPEN" />
+                                       </children>
+                                    </Pane>
+                                    <Label fx:id="percentLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;" styleClass="metric-value" text="36%" />
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" minWidth="-Infinity" spacing="4.0">
+                                 <children>
+                                    <Label minWidth="-Infinity" styleClass="caption" text="Group funded" />
+                                    <Label fx:id="groupFundedLabel" minWidth="-Infinity" styleClass="metric-value" text="\$119" />
+                                    <Label fx:id="groupOfLabel" minWidth="-Infinity" styleClass="caption" text="of $328 across 3 wishes" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="section-title" text="Available gifts" HBox.hgrow="NEVER" />
+                              <Label fx:id="selectionChip" styleClass="chip" text="2 selected for group gift" />
+                           </children>
+                        </HBox>
+                        <ComboBox fx:id="listCombo" prefWidth="200.0" promptText="Choose a list">
+                           <HBox.margin>
+                              <Insets right="12.0" />
+                           </HBox.margin>
+                        </ComboBox>
+                        <Button fx:id="contributeSelectedButton" mnemonicParsing="false" styleClass="primary-button" text="Contribute to selected (2)" />
+                     </children>
+                  </HBox>
+                  <FlowPane fx:id="wishesPane" hgap="20.0" vgap="20.0" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+   <stylesheets>
+      <URL value="@../../css/iwish.css" />
+      <URL value="@../../css/wishlist.css" />
+   </stylesheets>
+</AnchorPane>

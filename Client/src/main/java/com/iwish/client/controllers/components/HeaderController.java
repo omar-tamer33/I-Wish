@@ -1,67 +1,229 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
+
 package com.iwish.client.controllers.components;
 
 import com.iwish.client.MainLayoutController;
+import com.iwish.client.utils.Session;
+
+import dto.response.ProfileResponse;
+import models.User;
+import network.ClientNetwork;
+
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.MenuButton;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.image.Image;
+import javafx.scene.paint.ImagePattern;
+import javafx.scene.shape.Circle;
+import com.iwish.client.App;
+import java.io.IOException;
+import com.iwish.client.utils.Session;
 
-/**
- * FXML Controller class
- *
- * @author OMAR
- */
 public class HeaderController implements Initializable {
 
-   @FXML
-   private ToggleGroup navigationGroup;
-   @FXML
-   private ToggleButton myWishesBtn,giftCatalogBtn,friendsBtn,messagesBtn,notificationsBtn;
-   
+    @FXML
+    private ToggleGroup navigationGroup;
+
+    @FXML
+    private ToggleButton myWishesBtn,
+            giftCatalogBtn,
+            friendsBtn,
+            messagesBtn,
+            notificationsBtn;
+
+    @FXML
+    private MenuButton profileMenuButton;
+
+    @FXML
+    private Circle profileAvatarCircle;
+
     private MainLayoutController mainLayout;
-    
-    public void setMainLayoutController(MainLayoutController mainLayout){
-            this.mainLayout = mainLayout;
-        }
+    private boolean selectingOnly;
+
+    public void setMainLayoutController(
+            MainLayoutController mainLayout) {
+        this.mainLayout = mainLayout;
+    }
+
+    /** Highlights Messages without loading its screen again. */
+    public void selectMessages() {
+        selectingOnly = true;
+        navigationGroup.selectToggle(messagesBtn);
+        selectingOnly = false;
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+
         navigationGroup.selectedToggleProperty().addListener(
-        (Observable, oldValue, newValue) ->{
-            ToggleButton selectedBtn = (ToggleButton) newValue;
-            if (selectedBtn == null) {
-                navigationGroup.selectToggle(oldValue);
+                (observable, oldValue, newValue) -> {
+
+                    if (newValue == null) {
+                        navigationGroup.selectToggle(oldValue);
+                        return;
+                    }
+
+                    if (selectingOnly) {
+                        return;
+                    }
+
+                    ToggleButton selectedBtn =
+                            (ToggleButton) newValue;
+
+                    switch (selectedBtn.getId()) {
+
+                        case "myWishesBtn":
+                            mainLayout.changeScreen(
+                                    "/views/wishlist/MyWishes.fxml");
+                            break;
+
+                        case "giftCatalogBtn":
+                            mainLayout.changeScreen(
+                                    "/views/catalog/GiftCatalog.fxml");
+                            break;
+
+                        case "friendsBtn":
+                            mainLayout.changeScreen(
+                                    "/views/friends/Friends.fxml");
+                            break;
+
+                        case "messagesBtn":
+                            mainLayout.changeScreen(
+                                    "/views/chat/Chat.fxml");
+                            break;
+
+                        case "notificationsBtn":
+                            mainLayout.changeScreen(
+                                    "/views/notifications/notifications.fxml");
+                            break;
+                    }
+                }
+        );
+
+        loadHeaderProfile();
+    }
+
+    private void loadHeaderProfile() {
+
+        int userId = Session.getCurrentUserId();
+
+        if (userId <= 0) {
+            return;
+        }
+
+        Task<ProfileResponse> task = new Task<>() {
+
+            @Override
+            protected ProfileResponse call() throws Exception {
+                return new ClientNetwork().getProfile(userId);
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+
+            ProfileResponse response = task.getValue();
+
+            if (response == null ||
+                    !response.isSuccess() ||
+                    response.getUser() == null) {
                 return;
             }
-            switch (selectedBtn.getId()) {
-                case "myWishesBtn":{
-                    mainLayout.changeScreen("/views/wishlist/MyWishes.fxml");
-                    break;
-                }
-                case "giftCatalogBtn":{
-                    mainLayout.changeScreen("/views/catalog/GiftCatalog.fxml");
-                    break;
-                }
-                case "friendsBtn":{
-                    mainLayout.changeScreen("/views/friends/Friends.fxml");
-                    break;
-                }
-                case "messagesBtn":{
-                    mainLayout.changeScreen("/views/chat/Chat.fxml");
-                    break;
-                }
-                case "notificationsBtn":{
-                    mainLayout.changeScreen("/views/notifications/notifications.fxml");
-                    break;
-                }
-                default : throw new IllegalStateException("Unexpected value: " + newValue);
+
+            User user = response.getUser();
+
+            String fullName = user.getFullName();
+
+            if (fullName != null && !fullName.isBlank()) {
+                profileMenuButton.setText(fullName);
             }
-    });
-    }    
+
+            loadAvatar(user.getAvatarId());
+        });
+
+        task.setOnFailed(event ->
+                task.getException().printStackTrace()
+        );
+
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
+    }
+
+    private void loadAvatar(String avatarId) {
+
+        String imagePath;
+
+        switch (avatarId == null ? "" : avatarId) {
+
+            case "avatar1":
+                imagePath = "/images/Avatars/peeps-avatar-alpha (4).png";
+                break;
+
+            case "avatar2":
+                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (3).png";
+                break;
+
+            case "avatar3":
+                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (1).png";
+                break;
+
+            case "avatar4":
+                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar (2).png";
+                break;
+
+            case "avatar5":
+                imagePath = "/images/Avatars/Gemini_Generated_Image_vyar1qvyar1qvyar.png";
+                break;
+
+            case "avatar6":
+                imagePath = "/images/Avatars/jonna-1796810988624.png";
+                break;
+
+            default:
+                return;
+        }
+
+        URL imageUrl = getClass().getResource(imagePath);
+
+        if (imageUrl != null) {
+            Image image = new Image(imageUrl.toExternalForm());
+            profileAvatarCircle.setFill(new ImagePattern(image));
+        }
+    }
+    
+    @FXML
+    private void handleProfile() {
+
+       System.out.println("PROFILE MENU ITEM CLICKED");
+
+    if (mainLayout != null) {
+        mainLayout.changeScreen("/views/profile/Profile.fxml");
+    } else {
+        System.out.println("MainLayout is NULL!");
+    }
+    }
+    
+ 
+@FXML
+private void handleSignOut() {
+
+    Session.clear();
+
+    try {
+        App.setRoot("/views/authentication/SignIn.fxml");
+
+        App.showToast("You have signed out successfully.", true);
+
+    } catch (IOException e) {
+        App.showToast("Unable to sign out.", false);
+        e.printStackTrace();
+    }
+}
+   
     
 }

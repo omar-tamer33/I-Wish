@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.iwish.client.controllers.profile.EditProfileController"
+      alignment="TOP_CENTER"
+      spacing="24"
+      style="-fx-background-color: #F3F7F3;
+             -fx-padding: 32 40 32 40;">
+
+    <HBox alignment="CENTER_LEFT"
+          spacing="10"
+          maxWidth="850">
+
+        <Label text="Edit Profile"
+               style="-fx-text-fill: #174D3B;
+                      -fx-font-size: 30px;
+                      -fx-font-weight: bold;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+    </HBox>
+
+    <VBox alignment="TOP_LEFT"
+          spacing="22"
+          maxWidth="700"
+          style="-fx-background-color: #FFFFFF;
+                 -fx-background-radius: 24;
+                 -fx-padding: 32;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0, 0, 5);">
+
+        <Label text="Personal Information"
+               style="-fx-text-fill: #174D3B;
+                      -fx-font-size: 21px;
+                      -fx-font-weight: bold;"/>
+
+        <VBox spacing="8">
+
+            <Label text="Full Name"
+                   style="-fx-text-fill: #718078;
+                          -fx-font-size: 14px;"/>
+
+            <TextField fx:id="fullNameField"
+                       promptText="Enter your full name"
+                       prefHeight="42"
+                       style="-fx-background-radius: 10;
+                              -fx-border-radius: 10;
+                              -fx-border-color: #DCE8DE;"/>
+
+        </VBox>
+
+        <VBox spacing="8">
+
+            <Label text="Birthday"
+                   style="-fx-text-fill: #718078;
+                          -fx-font-size: 14px;"/>
+
+            <DatePicker fx:id="birthdayPicker"
+                        promptText="Select your birthday"
+                        prefHeight="42"
+                        maxWidth="1.7976931348623157E308"/>
+
+        </VBox>
+
+        <VBox spacing="8">
+
+            <Label text="Avatar"
+                   style="-fx-text-fill: #718078;
+                          -fx-font-size: 14px;"/>
+
+            <ComboBox fx:id="avatarComboBox"
+                      promptText="Choose your avatar"
+                      prefHeight="42"
+                      maxWidth="1.7976931348623157E308"/>
+
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT"
+              spacing="12">
+
+            <Button text="Cancel"
+                    onAction="#handleCancel"
+                    prefWidth="110"
+                    prefHeight="42"
+                    style="-fx-background-color: #EAF2EB;
+                           -fx-text-fill: #174D3B;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-cursor: hand;"/>
+
+            <Button text="Save Changes"
+                    onAction="#handleSave"
+                    prefWidth="145"
+                    prefHeight="42"
+                    style="-fx-background-color: #174D3B;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 10;
+                           -fx-cursor: hand;"/>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>
