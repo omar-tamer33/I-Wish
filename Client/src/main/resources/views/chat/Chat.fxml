@@ -32,7 +32,6 @@
                <content>
                   <VBox spacing="8">
                      <children>
-                        <Label styleClass="card-title" text="Direct chats" />
                         <VBox fx:id="conversationsContainer" maxWidth="1.7976931348623157E308" spacing="8" />
                         <Label styleClass="card-title" text="Secret chats" />
                         <VBox fx:id="secretContainer" maxWidth="1.7976931348623157E308" spacing="8" />
