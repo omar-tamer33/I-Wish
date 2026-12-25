@@ -12,6 +12,7 @@ import network.ClientNetwork;
 import dto.response.LoginResponse;
 import java.io.IOException;
 import com.iwish.client.App;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Session;
 
 public class SignInController implements Initializable {
@@ -65,13 +66,8 @@ private void handleSignIn() {
 
         if (response == null || !response.isSuccess()) {
 
-            App.showToast(
-                    response == null
-                            ? "Login failed. Please try again."
-                            : response.getMessage(),
-                    false
-            );
-
+            showError("Sign in failed",
+                    response == null ? "Login failed. Please try again." : response.getMessage());
             return;
         }
 
@@ -83,10 +79,7 @@ private void handleSignIn() {
 
     } catch (IOException e) {
 
-        App.showToast(
-                "Cannot connect to server. Please check the connection.",
-                false
-        );
+        showError("Cannot connect", "Check that the server is running, then try again.");
     }
 }
 
@@ -128,6 +121,12 @@ private void handleSignIn() {
         );
 
         passwordEyeIcon.setImage(eyeShowImage);
+    }
+    
+    private void showError(String title, String message) {
+        if (emailField.getScene() != null) {
+            AlertHelper.error(emailField.getScene().getWindow(), title, message);
+        }
     }
 }
 

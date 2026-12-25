@@ -5,6 +5,7 @@
 package com.iwish.client.controllers.friends;
 
 import com.iwish.client.services.FriendService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.shared.dto.FriendRequestActionResponse;
 import dto.response.CancelFriendRequestResponse;
 import java.net.URL;
@@ -12,7 +13,6 @@ import java.util.ResourceBundle;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -115,13 +115,13 @@ public class FriendRequestController implements Initializable {
                 }
             } else {
                 declineBtn.setDisable(false);
-                showAlert(Alert.AlertType.WARNING, "Cancel Request", response.getMessage());
+                showWarning("Cancel Request", response.getMessage());
             }
         });
 
         task.setOnFailed(event -> {
             declineBtn.setDisable(false);
-            showAlert(Alert.AlertType.ERROR, "Connection Error", "Could not cancel friend request.");
+            showError("Connection Error", "Could not cancel friend request.");
             task.getException().printStackTrace();
         });
 
@@ -150,15 +150,14 @@ public class FriendRequestController implements Initializable {
             } else {
                 acceptBtn.setDisable(false);
                 declineBtn.setDisable(false);
-                showAlert(Alert.AlertType.WARNING,
-                        "Accept Request", response.getMessage());
+                showWarning("Accept Request", response.getMessage());
             }
         });
 
         task.setOnFailed(event -> {
             acceptBtn.setDisable(false);
             declineBtn.setDisable(false);
-            showAlert(Alert.AlertType.ERROR, "Connection Error", "Could not accept friend request.");
+            showError("Connection Error", "Could not accept friend request.");
             task.getException().printStackTrace();
         });
 
@@ -187,25 +186,30 @@ public class FriendRequestController implements Initializable {
             } else {
                 acceptBtn.setDisable(false);
                 declineBtn.setDisable(false);
-                showAlert(Alert.AlertType.WARNING, "Decline Request", response.getMessage());
+                showWarning("Decline Request", response.getMessage());
             }
         });
 
         task.setOnFailed(event -> {
             acceptBtn.setDisable(false);
             declineBtn.setDisable(false);
-            showAlert(Alert.AlertType.ERROR, "Connection Error", "Could not decline friend request.");
+            showError("Connection Error", "Could not decline friend request.");
             task.getException().printStackTrace();
         });
 
         new Thread(task).start();
     }
 
-    private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(message);
-        alert.showAndWait();
+    private void showWarning(String title, String message) {
+        if (declineBtn.getScene() != null) {
+            AlertHelper.warning(declineBtn.getScene().getWindow(), title, message);
+        }
+    }
+
+    private void showError(String title, String message) {
+        if (declineBtn.getScene() != null) {
+            AlertHelper.error(declineBtn.getScene().getWindow(), title, message);
+        }
     }
 
     @Override

@@ -9,6 +9,7 @@ import com.iwish.client.utils.DialogHelper;
 import com.iwish.client.controllers.components.AddToListController;
 import com.iwish.client.services.ListService;
 import com.iwish.client.services.WishService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.ListDialogs;
 import dto.requests.CatalogRequest;
 import dto.response.AddWishResponse;
@@ -21,9 +22,6 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
@@ -55,9 +53,9 @@ public class GiftCatalogController {
     @FXML
     private void initialize(){
         productGrid.setPrefWrapLength(scrollPane.getWidth() - 48);
-        //priceField.setTextFormatter(new TextFormatter<String>(change ->
-        //        change.getControlNewText()
-        //                .matches("\\d{0,7}([.,]\\d{0,2})?") ? change : null));
+        priceField.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText()
+                        .matches("\\d{0,7}([.,]\\d{0,2})?") ? change : null));
         searchField.textProperty().addListener(
                 (obs, oldText, newText) -> applyFilter(newText));
         priceField.textProperty().addListener(
@@ -138,14 +136,13 @@ public class GiftCatalogController {
                     if(response.isSuccess()){
                         openAddDialog(product, response.getLists());
                     }else{
-                        showAlert(Alert.AlertType.WARNING,
-                                "Could not load your lists", response.getMessage());
+                        showWarning("Could not load your lists", response.getMessage());
                     }
                 });
             }catch (Exception e){
                 e.printStackTrace();
-                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR,
-                        "Could not load your lists", "Could not reach the server."));
+                Platform.runLater(() -> showError("Could not load your lists",
+                        "Could not reach the server."));
             }
         });
         thread.setDaemon(true);
@@ -158,7 +155,6 @@ public class GiftCatalogController {
     
     private void openAddDialog(CatalogProduct product, List<WishList> lists) {
         if (lists.isEmpty()) {
-            // no list yet: create one first, then continue
             ListDialogs.openNewList(window(), fresh -> {
                 if (!fresh.isEmpty()) {
                     openAddDialog(product, fresh);
@@ -192,29 +188,38 @@ public class GiftCatalogController {
                 AddWishResponse response = wishService.addWish(product.getId(), listId);
                 Platform.runLater(() -> {
                     if (response.isSuccess()) {
-                        showAlert(Alert.AlertType.INFORMATION, "Added to your list",
+                        showSuccess("Added to your list",
                                 product.getName() + " was added to " + listName + ".");
                     } else {
-                        showAlert(Alert.AlertType.WARNING,
-                                "Could not add the wish", response.getMessage());
+                        showWarning("Could not add the wish", response.getMessage());
                     }
                 });
             } catch (Exception e) {
                 e.printStackTrace();
-                Platform.runLater(() -> showAlert(Alert.AlertType.ERROR,
-                        "Could not add the wish", "Could not reach the server."));
+                Platform.runLater(() -> showError("Could not add the wish",
+                        "Could not reach the server."));
             }
         });
         thread.setDaemon(true);
         thread.start();
     }
     
-    private void showAlert(Alert.AlertType type, String title, String text) {
-        Alert alert = new Alert(type, text, ButtonType.OK);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.initOwner(window());
-        alert.show();
+    private void showSuccess(String title, String message) {
+        if (scrollPane.getScene() != null) {
+            AlertHelper.success(window(), title, message);
+        }
+    }
+    
+    private void showWarning(String title, String message) {
+        if (scrollPane.getScene() != null) {
+            AlertHelper.warning(window(), title, message);
+        }
+    }
+    
+    private void showError(String title, String message) {
+        if (scrollPane.getScene() != null) {
+            AlertHelper.error(window(), title, message);
+        }
     }
     
     private List<CatalogProduct> fetchProducts() throws Exception{
@@ -236,16 +241,13 @@ public class GiftCatalogController {
                 });
            }catch (Exception e){
                e.printStackTrace();
-               Platform.runLater(() -> showMessage("Could not load the catalog."));
+               Platform.runLater(() -> AlertHelper.error(
+                       scrollPane.getScene().getWindow(),
+                       "Catalog not loaded",
+                       "Check that the server is running."));
            }
         });
         thread.setDaemon(true);
         thread.start();
-    }
-    
-    private void showMessage(String text){
-        Label message = new Label(text);
-        message.getStyleClass().addAll("empty-state", "muted-text");
-        productGrid.getChildren().setAll(message);
     }
 }

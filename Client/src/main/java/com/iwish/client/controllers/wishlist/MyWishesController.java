@@ -1,5 +1,7 @@
 package com.iwish.client.controllers.wishlist;
 
+import com.iwish.client.utils.AlertHelper;
+import com.iwish.client.App;
 import com.iwish.client.controllers.components.EditWishController;
 import com.iwish.client.controllers.components.ListDialog;
 import com.iwish.client.controllers.components.WishCardController;
@@ -176,11 +178,18 @@ public class MyWishesController{
         }
     }
     
+    private void showError(String title, String message) {
+        if (scrollPane.getScene() != null) {
+            AlertHelper.error(window(), title, message);
+        }
+    }
+    
     private void showWishesError(String text) {
         Label message = new Label(text);
         message.getStyleClass().addAll("empty-state", "muted-text");
         wishesPane.getChildren().setAll(message);
         setEmpty(false);
+        showError("Wishes not loaded", text);
     }
     
     private void viewWish(Wish wish) {
@@ -327,11 +336,15 @@ public class MyWishesController{
                         showLists(response.getLists(), selectId);
                     } else {
                         listTitleLabel.setText(response.getMessage());
+                        showError("Lists not loaded", response.getMessage());
                     }
                 });
             } catch (Exception e) {
                 e.printStackTrace();
-                Platform.runLater(() -> listTitleLabel.setText("Could not load your lists."));
+                Platform.runLater(() -> {
+                    listTitleLabel.setText("Could not load your lists.");
+                    showError("Connection error", "Could not load your lists.");
+                });
             }
         });
         thread.setDaemon(true);
@@ -347,6 +360,7 @@ public class MyWishesController{
                     if (response.isSuccess()) {
                         dialog.close();
                         loadLists(listId);
+                        App.showToast("Your wishes were updated.", true);
                     } else {
                         dialog.setBusy(false);
                         dialog.showError(response.getMessage());

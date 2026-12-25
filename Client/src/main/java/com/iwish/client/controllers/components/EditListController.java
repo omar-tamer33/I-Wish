@@ -4,6 +4,7 @@
  */
 package com.iwish.client.controllers.components;
 
+import com.iwish.client.utils.AlertHelper;
 import java.util.Locale;
 import java.util.function.Consumer;
 import javafx.application.Platform;
@@ -12,6 +13,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
+import javafx.stage.Stage;
 
 /**
  *
@@ -127,12 +129,8 @@ public class EditListController implements ListDialog {
     
     @FXML
     private void handleDelete() {
-        if (!deleteArmed) {
-            deleteArmed = true;
-            deleteButton.setText("Click again to delete");
-            return;
-        }
-        onDelete.run();
+        AlertHelper.delete(deleteButton.getScene().getWindow(),
+                "Delete this list?", "This can't be undone.", onDelete);
     }
     
     @FXML

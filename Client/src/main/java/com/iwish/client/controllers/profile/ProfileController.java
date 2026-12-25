@@ -18,6 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import com.iwish.client.MainLayoutController;
+import com.iwish.client.utils.AlertHelper;
 
 public class ProfileController implements Initializable {
 
@@ -74,6 +75,7 @@ public class ProfileController implements Initializable {
                         : response.getMessage()
                 );
 
+                showError("Profile unavailable", birthdayLabel.getText());
                 return;
             }
 
@@ -201,4 +203,9 @@ public void setMainLayoutController(
     this.mainLayoutController = mainLayoutController;
 }
 
+private void showError(String title, String message) {
+        if (fullNameLabel.getScene() != null) {
+            AlertHelper.error(fullNameLabel.getScene().getWindow(), title, message);
+        }
+    }
 }

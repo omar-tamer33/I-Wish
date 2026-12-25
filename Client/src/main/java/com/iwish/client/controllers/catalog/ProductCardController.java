@@ -76,6 +76,9 @@ public class ProductCardController {
     }
     
     private String formatPrice(Double price, String currencyCode){
+        if (price == null) {
+            return "No price";
+        }
         String text = String.format(Locale.US, "%.2f", price);
         if(currencyCode != null && !currencyCode.isBlank()) {
             text += " " + currencyCode.trim();

@@ -4,6 +4,7 @@
  */
 package com.iwish.client.controllers.components;
 
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Money;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -78,12 +79,8 @@ public class EditWishController implements ListDialog {
 
     @FXML
     private void handleRemove() {
-        if (!removeArmed) {
-            removeArmed = true;
-            removeButton.setText("Click again");
-            return;
-        }
-        onRemove.run();
+        AlertHelper.delete(removeButton.getScene().getWindow(),
+                "Delete this wish?", "This can't be undone.", onRemove);
     }
 
     @FXML

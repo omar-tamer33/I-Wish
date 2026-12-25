@@ -4,6 +4,7 @@
  */
 package com.iwish.client.controllers.notifications;
 import com.iwish.client.services.ContributionService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.contribAsync;
 import dto.response.NotificationDTO;
 import java.io.File;
@@ -12,7 +13,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -24,6 +24,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
+import javafx.scene.media.MediaException;
 import javafx.scene.paint.Color;
 import javafx.stage.StageStyle;
 
@@ -62,19 +63,21 @@ public class NotifMyGiftCompletedController {
     @FXML
     private void onWatchMyGiftVideo() {
         if (downloading || data == null || data.getWishlistItemId() == null) return;
+        Scene owner = myCompletedGiftTitle.getScene();   // the list may refresh while downloading
         downloading = true;                                   
         long giftId = data.getWishlistItemId();
         contribAsync.run(() -> service.downloadVideo(giftId), file -> {
             downloading = false;
-            openPlayer(file);
+            openPlayer(file, owner);
         }, e -> {
             downloading = false;
             e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+            AlertHelper.error(owner.getWindow(),
+                    "Video not downloaded", "Please try again.");
         });
     }
 
-    private void openPlayer(File file) {
+    private void openPlayer(File file, Scene owner) {
     try {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(VIDEO_FXML));
         Parent card = loader.load();
@@ -90,7 +93,6 @@ public class NotifMyGiftCompletedController {
 
         Scene scene = new Scene(frame);
         scene.setFill(Color.TRANSPARENT);
-        Scene owner = myCompletedGiftTitle.getScene();
         scene.getStylesheets().addAll(owner.getStylesheets());
         scene.getStylesheets().addAll(owner.getRoot().getStylesheets());
 
@@ -106,9 +108,10 @@ public class NotifMyGiftCompletedController {
 
         video.setData(data.getGiftName(), data.getContributors(), file.toURI().toString());
         stage.show();
-    } catch (IOException e) {
+    } catch (IOException | MediaException e) {
         e.printStackTrace();
-        new Alert(Alert.AlertType.ERROR, "Could not open the video screen.").show();
+        AlertHelper.error(owner.getWindow(),
+                "Video problem", "Could not open the video screen.");
     }
 }
 

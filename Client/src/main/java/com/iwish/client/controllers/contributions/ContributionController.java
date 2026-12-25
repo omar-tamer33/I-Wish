@@ -5,6 +5,7 @@
 package com.iwish.client.controllers.contributions;
 
 import com.iwish.client.services.ContributionService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.contribAmountPicker;
 import com.iwish.client.utils.contribAsync;
 import com.iwish.client.utils.contribVideoPicker;
@@ -133,11 +134,12 @@ public class ContributionController {
     }
 
     private void showMessage(String text) {
-        new Alert(Alert.AlertType.INFORMATION, text).show();
+        AlertHelper.warning(customAmount.getScene().getWindow(), "Contribution", text);
     }
 
     private void showError(Throwable e) {
         e.printStackTrace();
-        new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+        String message = e.getMessage() == null ? "Please try again." : e.getMessage();
+        AlertHelper.error(customAmount.getScene().getWindow(), "Something went wrong", message);
     }
 }

@@ -6,6 +6,7 @@ package com.iwish.client.controllers.friends;
 
 import com.iwish.client.MainLayoutController;
 import com.iwish.client.services.FriendService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Session;
 import com.iwish.shared.dto.FriendDTO;
 import com.iwish.shared.dto.IncomingFriendRequestDTO;
@@ -27,7 +28,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -147,12 +147,7 @@ public class FriendsController implements Initializable {
 
     task.setOnFailed(event -> {
         task.getException().printStackTrace();
-
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Connection Error");
-        alert.setHeaderText("Unable to load outgoing requests");
-        alert.setContentText("Please try again.");
-        alert.showAndWait();
+        showError("Unable to load outgoing requests. Please try again.");
     });
 
     Thread thread = new Thread(task);
@@ -189,11 +184,11 @@ public class FriendsController implements Initializable {
         System.out.println("SEND BUTTON CLICKED");
         String email = emailField.getText().trim();
         if (email.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Invalid input");
-            alert.setHeaderText("Missing Email");
-            alert.setContentText("Please enter your friend's email");
-            alert.showAndWait();
+            if (friendsContainer.getScene() != null) {
+                AlertHelper.warning(friendsContainer.getScene().getWindow(),
+                        "Missing email", "Please enter your friend's email.");
+            }
+            return;
         }
         sendRequestBtn.setDisable(true);
         
@@ -206,29 +201,27 @@ public class FriendsController implements Initializable {
         
         task.setOnSucceeded(event -> {
             sendRequestBtn.setDisable(false);
-            Alert.AlertType alertType;
-            
+
             SendFriendRequestResponse response = task.getValue();
             if (response.isSuccess()) {
-                alertType = Alert.AlertType.INFORMATION;
                 emailField.clear();
-            } else{
-                alertType = Alert.AlertType.WARNING;
+                loadOutgoingRequests();
             }
-            
-            Alert alert = new Alert(alertType);
-            alert.setTitle("Freiend Request");
-            alert.setHeaderText(response.getMessage());
-            alert.showAndWait();
+            if (friendsContainer.getScene() == null) {
+                return;   
+            }
+            if (response.isSuccess()) {
+                AlertHelper.success(friendsContainer.getScene().getWindow(),
+                        "Request sent", response.getMessage());
+            } else {
+                AlertHelper.warning(friendsContainer.getScene().getWindow(),
+                        "Request not sent", response.getMessage());
+            }
         });
         
         task.setOnFailed(event -> {
             sendRequestBtn.setDisable(false);
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Connection Error");
-            alert.setHeaderText("Could not send friend request");
-            alert.setContentText("Please try again");
-            alert.showAndWait();
+            showError("Could not send friend request. Please try again.");
             task.getException().printStackTrace();
         });
         
@@ -294,12 +287,7 @@ private void filterFriends(String searchText) {
         task.setOnFailed(event -> {
             task.getException().printStackTrace();
             
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Connection Error");
-            alert.setHeaderText("Unable to load friends");
-            alert.setContentText("Please try again");
-            
-            alert.showAndWait();
+            showError("Unable to load friends. Please try again.");
         });
         
         Thread thread = new Thread(task);
@@ -326,11 +314,7 @@ private void filterFriends(String searchText) {
     task.setOnFailed(event -> {
         task.getException().printStackTrace();
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Connection Error");
-        alert.setHeaderText("Unable to load incoming requests");
-        alert.setContentText("Please try again.");
-        alert.showAndWait();
+        showError("Unable to load incoming requests. Please try again.");
     });
 
     Thread thread = new Thread(task);
@@ -549,4 +533,11 @@ private void filterFriends(String searchText) {
             }
         });
     }    
+    
+    private void showError(String message) {
+        if (friendsContainer.getScene() != null) {
+            AlertHelper.error(friendsContainer.getScene().getWindow(),
+                    "Connection error", message);
+        }
+    }
 }

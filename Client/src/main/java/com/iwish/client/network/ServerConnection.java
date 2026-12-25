@@ -8,7 +8,7 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 
 public final class ServerConnection {
-    private static final String HOST = "127.0.0.1"; // the server PC's IP if it is another PC
+    private static final String HOST = "10.191.241.49"; // the server PC's IP if it is another PC
     private static final int PORT = 5005;           // must match the server
 
     private static Socket socket;

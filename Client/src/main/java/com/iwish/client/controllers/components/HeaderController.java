@@ -21,6 +21,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import com.iwish.client.App;
+import com.iwish.client.utils.AlertHelper;
 import java.io.IOException;
 import com.iwish.client.utils.Session;
 
@@ -212,6 +213,12 @@ public class HeaderController implements Initializable {
 @FXML
 private void handleSignOut() {
 
+    AlertHelper.confirm(profileMenuButton.getScene().getWindow(),
+            "Sign out?", "You'll need to sign in again.",
+            "Sign out", this::signOut);
+}
+   private void signOut() {
+
     Session.clear();
 
     try {
@@ -224,6 +231,5 @@ private void handleSignOut() {
         e.printStackTrace();
     }
 }
-   
     
 }

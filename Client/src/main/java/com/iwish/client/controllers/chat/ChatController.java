@@ -26,6 +26,7 @@ import com.iwish.shared.dto.FriendDTO;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import com.iwish.client.services.FriendService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Session;
 import com.iwish.shared.dto.ChatMessageDTO;
 import dto.response.SendChatMessageResponse;
@@ -38,7 +39,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -132,11 +132,7 @@ if (avatarUrl != null && !avatarUrl.isBlank()
     task.setOnFailed(event -> {
         task.getException().printStackTrace();
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Connection Error");
-        alert.setHeaderText("Unable to load conversations");
-        alert.setContentText("Please try again.");
-        alert.showAndWait();
+        showError("Unable to load conversations. Please try again.");
     });
 
     Thread thread = new Thread(task);
@@ -236,11 +232,7 @@ if (avatarUrl != null && !avatarUrl.isBlank()
     task.setOnFailed(event -> {
         task.getException().printStackTrace();
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Chat Error");
-        alert.setHeaderText("Unable to load chat history");
-        alert.setContentText("Please try again.");
-        alert.showAndWait();
+        showError("Unable to load chat history. Please try again.");
     });
 
     Thread thread = new Thread(task);
@@ -260,11 +252,7 @@ if (avatarUrl != null && !avatarUrl.isBlank()
     }
 
     if (friend == null) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("No Conversation Selected");
-        alert.setHeaderText(null);
-        alert.setContentText("Please select a friend first.");
-        alert.showAndWait();
+        showWarning("No conversation selected", "Please select a friend first.");
         return;
     }
 
@@ -286,13 +274,9 @@ if (avatarUrl != null && !avatarUrl.isBlank()
         SendChatMessageResponse response = task.getValue();
 
         if (response == null || !response.isSuccess()) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Chat Error");
-            alert.setHeaderText("Message was not sent");
-            alert.setContentText(response != null
+            showError(response != null
                     ? response.getMessage()
-                    : "Please try again.");
-            alert.showAndWait();
+                    : "Message was not sent. Please try again.");
             return;
         }
 
@@ -308,11 +292,7 @@ if (avatarUrl != null && !avatarUrl.isBlank()
 
         task.getException().printStackTrace();
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Chat Error");
-        alert.setHeaderText("Unable to send message");
-        alert.setContentText("Please try again.");
-        alert.showAndWait();
+        showError("Unable to send message. Please try again.");
     });
 
     Thread thread = new Thread(task);
@@ -355,10 +335,8 @@ if (avatarUrl != null && !avatarUrl.isBlank()
                 return;
             }
         }
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setHeaderText(null);
-        alert.setContentText("Contribute to this gift first to join its secret chat.");
-        alert.show();
+        showWarning("Secret chat not available",
+                "Contribute to this gift first to join its secret chat.");
     }
 
     private void showSecretChats() {
@@ -430,5 +408,16 @@ if (avatarUrl != null && !avatarUrl.isBlank()
         Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();
+    }
+    private void showWarning(String title, String message) {
+        if (messagesContainer.getScene() != null) {
+            AlertHelper.warning(messagesContainer.getScene().getWindow(), title, message);
+        }
+    }
+
+    private void showError(String message) {
+        if (messagesContainer.getScene() != null) {
+            AlertHelper.error(messagesContainer.getScene().getWindow(), "Chat problem", message);
+        }
     }
 }

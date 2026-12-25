@@ -15,7 +15,6 @@ import java.util.function.Consumer;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -23,6 +22,8 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 import com.iwish.client.MainLayoutController;
+import com.iwish.client.utils.AlertHelper;
+import javafx.stage.Window;
 
 /**
  * FXML Controller class
@@ -90,16 +91,9 @@ public class FriendCardController implements Initializable {
 }
     }
     
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-
-    wishlistBtn.setOnAction(event -> {
-        if (onViewWishlist != null) {
-            onViewWishlist.accept(friend);
-        }
-    });
-
-    removeBtn.setOnAction(event -> {
+    private void removeFriend() {
+        Window owner = removeBtn.getScene().getWindow();
+        removeBtn.setDisable(true);
 
         Task<RemoveFriendResponse> task = new Task<>() {
             @Override
@@ -109,43 +103,45 @@ public class FriendCardController implements Initializable {
         };
 
         task.setOnSucceeded(e -> {
-
             RemoveFriendResponse response = task.getValue();
-
-            Alert alert;
-
             if (response.isSuccess()) {
-                alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Remove Friend");
-                alert.setHeaderText("Friend removed successfully");
-
                 removeBtn.getParent().setVisible(false);
                 removeBtn.getParent().setManaged(false);
-
+                AlertHelper.success(owner, "Friend removed",
+                        friend.getFullName() + " was removed.");
             } else {
-                alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Remove Friend");
-                alert.setHeaderText(response.getMessage());
+                removeBtn.setDisable(false);
+                AlertHelper.warning(owner, "Friend not removed", response.getMessage());
             }
-
-            alert.showAndWait();
         });
 
         task.setOnFailed(e -> {
-
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Connection Error");
-            alert.setHeaderText("Could not remove friend");
-            alert.setContentText("Please try again.");
-            alert.showAndWait();
-
+            removeBtn.setDisable(false);
+            AlertHelper.error(owner, "Connection error",
+                    "Could not remove friend. Please try again.");
             task.getException().printStackTrace();
         });
 
         Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+
+    wishlistBtn.setOnAction(event -> {
+        if (onViewWishlist != null) {
+            onViewWishlist.accept(friend);
+        }
     });
+
+    removeBtn.setOnAction(event -> AlertHelper.remove(
+            removeBtn.getScene().getWindow(),
+            "Remove friend?",
+            friend.getFullName() + " will be removed from your friends.",
+            "Remove",
+            this::removeFriend));
     
     messageBtn.setOnAction(event -> {
     if (mainLayoutController != null && friend != null) {

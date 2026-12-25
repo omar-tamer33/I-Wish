@@ -15,7 +15,7 @@ import java.net.Socket;
  * @author Hany
  */
 public class ServerClient {
-    private static final String HOST = "localhost";
+    private static final String HOST = "10.191.241.49";
     private static final int PORT = 5005;   
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int READ_TIMEOUT_MS = 15000;

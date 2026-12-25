@@ -5,6 +5,7 @@
 package com.iwish.client.controllers.contributions;
 
 import com.iwish.client.services.ContributionService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.contribAmountPicker;
 import com.iwish.client.utils.contribAsync;
 import com.iwish.client.utils.contribVideoPicker;
@@ -19,7 +20,6 @@ import java.util.Map;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -134,11 +134,12 @@ public class ContMultibleSelectionController {
     }
 
     private void showMessage(String text) {
-        new Alert(Alert.AlertType.INFORMATION, text).show();
+        AlertHelper.warning(totalAmount.getScene().getWindow(), "Contribution", text);
     }
 
     private void showError(Throwable e) {
         e.printStackTrace();
-        new Alert(Alert.AlertType.ERROR, e.getMessage()).show();
+        String message = e.getMessage() == null ? "Please try again." : e.getMessage();
+        AlertHelper.error(totalAmount.getScene().getWindow(), "Something went wrong", message);
     }
 }

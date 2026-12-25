@@ -22,6 +22,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
 import com.iwish.client.App;
+import com.iwish.client.utils.AlertHelper;
 import network.ClientNetwork;
 
 import dto.requests.RegisterRequest;
@@ -226,12 +227,8 @@ public class CreateAccountController implements Initializable {
 
             if (response == null || !response.isSuccess()) {
 
-                App.showToast(
-                        response == null
-                                ? "Registration failed."
-                                : response.getMessage(),
-                        false
-                );
+                showError("Account not created",
+                    response == null ? "Registration failed." : response.getMessage());
 
                 return;
             }
@@ -242,10 +239,13 @@ public class CreateAccountController implements Initializable {
 
         } catch (IOException e) {
 
-            App.showToast(
-                    "Cannot connect to server.",
-                    false
-            );
+            showError("Cannot connect", "Check that the server is running, then try again.");
+        }
+    }
+    
+    private void showError(String title, String message) {
+        if (emailField.getScene() != null) {
+            AlertHelper.error(emailField.getScene().getWindow(), title, message);
         }
     }
 }

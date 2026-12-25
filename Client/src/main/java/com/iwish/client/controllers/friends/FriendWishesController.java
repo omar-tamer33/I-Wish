@@ -3,6 +3,7 @@ package com.iwish.client.controllers.friends;
 import com.iwish.client.controllers.wishlist.FriendGiftCardController;
 import com.iwish.client.services.ListService;
 import com.iwish.client.services.WishService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.ContributionLauncher;
 import com.iwish.client.utils.Money;
 import com.iwish.shared.dto.FriendDTO;
@@ -75,7 +76,7 @@ public class FriendWishesController {
                 });
             } catch (IOException | ClassNotFoundException ex) {
                 ex.printStackTrace();
-                Platform.runLater(() -> privacyNoteLabel.setText("Could not load the wish lists."));
+                Platform.runLater(() -> showError("Could not load the wish lists."));
             }
         });
         thread.setDaemon(true);
@@ -99,7 +100,7 @@ public class FriendWishesController {
                 });
             } catch (IOException | ClassNotFoundException ex) {
                 ex.printStackTrace();
-                Platform.runLater(() -> privacyNoteLabel.setText("Could not load the wishes."));
+                Platform.runLater(() -> showError("Could not load the wishes."));
             }
         });
         thread.setDaemon(true);
@@ -165,6 +166,14 @@ public class FriendWishesController {
             }
         } catch (IOException e) {
             e.printStackTrace();
+            showError("Could not open the contribution window.");
+        }
+    }
+
+    private void showError(String message) {
+        if (wishesPane.getScene() != null) {
+            AlertHelper.error(wishesPane.getScene().getWindow(),
+                    "Something went wrong", message);
         }
     }
 

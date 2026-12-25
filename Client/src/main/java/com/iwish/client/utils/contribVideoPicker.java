@@ -10,7 +10,6 @@ package com.iwish.client.utils;
  */
 
 import java.io.File;
-import javafx.scene.control.Alert;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
@@ -27,7 +26,8 @@ public final class contribVideoPicker {
         File file = chooser.showOpenDialog(owner);
         if (file == null) return null;
         if (file.length() > MAX_BYTES) {
-            new Alert(Alert.AlertType.WARNING, "The video is bigger than 50 MB.").show();
+            AlertHelper.warning(owner, "Video too large", 
+                    "Choose a video that is 50 MB or smaller.");
             return null;
         }
         return file;

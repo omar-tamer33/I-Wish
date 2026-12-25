@@ -3,6 +3,7 @@ package com.iwish.client.controllers.profile;
 
 import com.iwish.client.App;
 import com.iwish.client.MainLayoutController;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Session;
 
 import dto.response.ProfileResponse;
@@ -172,12 +173,8 @@ private ListCell<String> createAvatarCell() {
                     !response.isSuccess() ||
                     response.getUser() == null) {
 
-                App.showToast(
-                        response == null
-                        ? "Unable to load profile."
-                        : response.getMessage(),
-                        false
-                );
+                showError("Profile problem",
+                    response == null ? "Unable to load profile." : response.getMessage());
 
                 return;
             }
@@ -186,11 +183,7 @@ private ListCell<String> createAvatarCell() {
         });
 
         task.setOnFailed(event -> {
-
-            App.showToast(
-                    "Failed to load profile.",
-                    false
-            );
+            showError("Connection error", "Could not load your profile.");
 
             task.getException().printStackTrace();
         });
@@ -318,13 +311,8 @@ private void handleSave() {
         UpdateProfileResponse response = task.getValue();
 
         if (response == null || !response.isSuccess()) {
-
-            App.showToast(
-                    response == null
-                    ? "Unable to update profile."
-                    : response.getMessage(),
-                    false
-            );
+            showError("Profile problem",
+                    response == null ? "Unable to update profile." : response.getMessage());
 
             return;
         }
@@ -340,12 +328,7 @@ private void handleSave() {
     });
 
     task.setOnFailed(event -> {
-
-        App.showToast(
-                "Failed to update profile.",
-                false
-        );
-
+    showError("Connection error", "Could not update your profile.");
         task.getException().printStackTrace();
     });
 
@@ -355,4 +338,9 @@ private void handleSave() {
     thread.start();
 }
 
+    private void showError(String title, String message) {
+        if (fullNameField.getScene() != null) {
+            AlertHelper.error(fullNameField.getScene().getWindow(), title, message);
+        }
+    }
 }

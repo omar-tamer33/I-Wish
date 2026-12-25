@@ -17,9 +17,9 @@
       </StackPane>
       <HBox alignment="CENTER_LEFT">
          <children>
-            <Label fx:id="nameLabel" styleClass="card-title" stylesheets="@../../css/iwish.css" text="name" />
+            <Label fx:id="nameLabel" styleClass="card-title" stylesheets="@../../css/iwish.css" text="name" wrapText="true" />
             <Region prefHeight="35.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-            <Label fx:id="priceLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="50$" />
+            <Label fx:id="priceLabel" styleClass="section-title" stylesheets="@../../css/iwish.css" text="50$" wrapText="true" />
          </children>
       </HBox>
       <Label fx:id="descriptionLabel" maxHeight="-Infinity" minHeight="40.0" prefHeight="40.0" styleClass="muted-text" stylesheets="@../../css/iwish.css" text="description" wrapText="true" />

@@ -1,6 +1,7 @@
 package com.iwish.client.controllers.notifications;
 
 import com.iwish.client.services.NotificationService;
+import com.iwish.client.utils.AlertHelper;
 import com.iwish.client.utils.Session;
 import dto.response.NotificationDTO;
 import dto.response.NotificationResponse;
@@ -17,7 +18,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -193,6 +193,9 @@ private static final String BADGE_CLASS = "unread-badge";
 
     private void showError(Throwable e) {
         e.printStackTrace();
-        new Alert(Alert.AlertType.ERROR, "Could not load notifications: " + e.getMessage()).show();
+        if (notificationList.getScene() != null) {
+            AlertHelper.error(notificationList.getScene().getWindow(),
+                    "Notifications problem", "Something went wrong. Please try again.");
+        }
     }
 }

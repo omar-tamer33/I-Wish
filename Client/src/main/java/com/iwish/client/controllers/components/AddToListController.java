@@ -51,8 +51,6 @@ public class AddToListController {
         closeButton.setOnAction(e -> close());
         cancelButton.setOnAction(e -> close());
         confirmButton.setOnAction(e -> confirm());
-
-        // the button stays disabled until a list is chosen
         confirmButton.disableProperty().bind(listCombo.valueProperty().isNull());
     }
     
@@ -88,7 +86,6 @@ public class AddToListController {
         close();
     }
 
-    // 19.5 and "USD" become "19.50 USD"
     private String formatPrice(Double price, String currencyCode) {
         if (price == null) return "";
         String text = String.format(Locale.US, "%.2f", price);

@@ -18,7 +18,7 @@ import java.net.Socket;
 
 public class ClientNetwork {
 
-    private static final String HOST = "127.0.0.1";
+    private static final String HOST = "10.191.241.49";
     private static final int PORT = 5005;
 
 private Object sendRequest(Object request) throws IOException {
